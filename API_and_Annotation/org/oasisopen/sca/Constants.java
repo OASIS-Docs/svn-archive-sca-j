@@ -10,7 +10,7 @@ package org.oasisopen.sca;
  */
 public interface Constants {
 
-    String SCA_NS = "http://docs.oasis-open.org/ns/opencsa/sca/200712";
+    String SCA_NS = "http://docs.oasis-open.org/ns/opencsa/sca/200903";
 
     String SCA_PREFIX = "{"+SCA_NS+"}";
 }
