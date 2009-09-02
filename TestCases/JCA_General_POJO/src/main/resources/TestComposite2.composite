@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!-- Invalid Composite - has 2 composite services with the same @name attribute value -->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TestComposite2">
+           
+	<service name="Service1" promote="TestComponent1/Service1">
+		<interface.java interface="org.oasisopen.sca.test.Service1"></interface.java>
+	</service>
+	
+	<service name="Service1" promote="TestComponent1/Service1">
+		<interface.java interface="org.oasisopen.sca.test.Service1"></interface.java>
+	</service>
+
+    <property name="serviceName" type="string"/>
+ 
+    <component name="TestComponent1">
+		<implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"></interface.java>
+        </service>
+        <property name="serviceName" source="$serviceName"/>
+    </component>
+
+</composite>

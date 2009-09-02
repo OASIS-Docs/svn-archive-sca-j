@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+	Test Client interface for client implementation 0001 
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TestClient_0001">
+
+	<service name="TestInvocation" promote="TestClient_0001/TestInvocation">
+		<interface.java interface="org.oasisopen.sca.test.TestInvocation"/>
+	</service>
+	
+	<property name="testName" type="string"/>
+           
+    <component name="TestClient_0001">
+		<implementation.java class="org.oasisopen.sca.test.ASM_0001_Client"/>
+		<service name="TestInvocation">
+			<interface.java interface="org.oasisopen.sca.test.TestInvocation"/>
+		</service>
+    </component>
+    
+</composite>

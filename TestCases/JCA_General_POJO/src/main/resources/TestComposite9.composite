@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!-- Composite that provides a single service with the extended
+     Service1Superset interface -->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TestComposite9">
+           
+	<service name="Service1Superset" promote="Composite9Component1/Service1Superset">
+		<interface.java interface="org.oasisopen.sca.test.Service1Superset"></interface.java>
+	</service>
+
+    <property name="serviceName" type="string"/>
+ 
+    <component name="Composite9Component1">
+		<implementation.java class="org.oasisopen.sca.test.service1SupersetImpl"/>
+        <service name="Service1Superset">
+        	<interface.java interface="org.oasisopen.sca.test.Service1Superset"></interface.java>
+        </service>
+        <property name="serviceName" source="$serviceName"/>
+    </component>
+
+</composite>
