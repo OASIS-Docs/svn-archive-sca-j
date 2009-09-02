@@ -23,8 +23,8 @@
         <property name="testName">JCA_2001</property>
     </component>
     
-    <!-- Component which uses a composite which has multiple <service/> elements
-         which have the same @name attribute value -->
+    <!-- Component which has a Java class as implementation, which uses a Java remotable service 
+         interface which has an overloaded service method -->
     <component name="TEST_JCA_2001Component1">
         <implementation.java class="org.oasisopen.sca.test.service1OverloadImpl"/>
         <service name="Service1Overload">
