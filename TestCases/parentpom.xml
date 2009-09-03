@@ -40,6 +40,18 @@
                <enabled>false</enabled>
            </snapshots>
        </repository>
+       <!-- Apache snapshot repository - use for Tuscany 2.0 snapshots for present -->
+       <!-- in future, change to use a stable release only                         -->
+       <repository>
+          <id>apache.snapshot</id>
+          <url>https://repository.apache.org/content/repositories/snapshots</url>
+           <releases>
+               <enabled>false</enabled>
+           </releases>
+           <snapshots>
+               <enabled>true</enabled>
+           </snapshots>
+       </repository>
     </repositories>
 
     <pluginRepositories>
