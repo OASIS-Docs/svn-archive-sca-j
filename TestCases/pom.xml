@@ -11,7 +11,7 @@
         <groupId>org.oasis-open.sca.j</groupId>
         <artifactId>testcases</artifactId>
         <version>1.0</version>
-        <relativePath>../pom.xml</relativePath>
+        <relativePath>./parentpom.xml</relativePath>
     </parent>
     <groupId>org.oasis-open.sca.j</groupId>
     <artifactId>javacaa-modules</artifactId>
