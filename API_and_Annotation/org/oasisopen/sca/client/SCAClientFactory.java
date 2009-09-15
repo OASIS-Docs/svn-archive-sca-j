@@ -17,7 +17,6 @@ import org.oasisopen.sca.client.impl.SCAClientFactoryFinderImpl;
  * lookup services that exist in a SCADomain.
  * 
  * @see SCAClientFactoryFinderImpl
- * @see SCAClient
  * 
  * @author OASIS Open
  */
@@ -66,11 +65,11 @@ public abstract class SCAClientFactory {
    
       
     /**
-     * Creates a new instance of the SCAClient that can be 
+     * Creates a new instance of the SCAClientFactory that can be 
      * used to lookup SCA Services.
      * 
-     * @param domainURI 	URI of the target domain for the SCAClient
-     * @return A new SCAClient 
+     * @param domainURI 	URI of the target domain for the SCAClientFactory
+     * @return A new SCAClientFactory 
      */
     public static SCAClientFactory newInstance( URI domainURI ) 
     	throws NoSuchDomainException {
@@ -78,13 +77,13 @@ public abstract class SCAClientFactory {
     }
     
     /**
-     * Creates a new instance of the SCAClient that can be 
+     * Creates a new instance of the SCAClientFactory that can be 
      * used to lookup SCA Services.
      *
      * @param properties   Properties that may be used when 
-     * creating a new instance of the SCAClient
-     * @param domainURI 	URI of the target domain for the SCAClient
-     * @return A new SCAClient instance
+     * creating a new instance of the SCAClientFactory
+     * @param domainURI 	URI of the target domain for the SCAClientFactory
+     * @return A new SCAClientFactory instance
      */
     public static SCAClientFactory newInstance(Properties properties,
     									URI domainURI) 
@@ -93,13 +92,13 @@ public abstract class SCAClientFactory {
     }
 
     /**
-     * Creates a new instance of the SCAClient that can be 
+     * Creates a new instance of the SCAClientFactory that can be 
      * used to lookup SCA Services.
      *
      * @param classLoader   ClassLoader that may be used when 
-     * creating a new instance of the SCAClient
-     * @param domainURI 	URI of the target domain for the SCAClient
-     * @return A new SCAClient instance
+     * creating a new instance of the SCAClientFactory
+     * @param domainURI 	URI of the target domain for the SCAClientFactory
+     * @return A new SCAClientFactory instance
      */
     public static SCAClientFactory newInstance(ClassLoader classLoader, 
     									URI domainURI) 
@@ -108,15 +107,15 @@ public abstract class SCAClientFactory {
     }
 
     /**
-     * Creates a new instance of the SCAClient that can be 
+     * Creates a new instance of the SCAClientFactory that can be 
      * used to lookup SCA Services.
      *
      * @param properties    Properties that may be used when 
-     * creating a new instance of the SCAClient
+     * creating a new instance of the SCAClientFactory
      * @param classLoader   ClassLoader that may be used when 
-     * creating a new instance of the SCAClient
-     * @param domainURI 	URI of the target domain for the SCAClient
-     * @return A new SCAClient instance
+     * creating a new instance of the SCAClientFactory
+     * @param domainURI 	URI of the target domain for the SCAClientFactory
+     * @return A new SCAClientFactory instance
      */
     public static SCAClientFactory newInstance(Properties properties, 
     		                            ClassLoader classLoader,
