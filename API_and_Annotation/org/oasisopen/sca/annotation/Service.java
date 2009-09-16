@@ -21,7 +21,7 @@ import java.lang.annotation.Target;
  * to have a @Service annotation.  If a class has no @Service annotation,
  * then the rules determining which services are offered and what
  * interfaces those services have are determined by the specific
- * implementation type.  .
+ * implementation type.
  */
 @Target(TYPE)
 @Retention(RUNTIME)
@@ -33,13 +33,13 @@ public @interface Service {
      *
      * @return the services of this component
      */
-    Class<?>[] interfaces() default {};
+    Class<?>[] value();
 
     /**
-     * A shortcut for the case when the class provides only a single
-     * service interface.
+     * The value is an array of strings which are used as the service names
+     * for each of the interfaces declared in the value array.
      *
-     * @return the service interface
+     * @return the service names
      */
-    Class<?> value() default Void.class;
+    String[] names() default {};
 }
