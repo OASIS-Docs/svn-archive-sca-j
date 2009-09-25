@@ -14,7 +14,7 @@
         <relativePath>../pom.xml</relativePath>
 	</parent>
 	<artifactId>JCA_2002</artifactId>
-	<name>OASIS Java CAA TestCases - Contribution JCA_2001</name>
+	<name>OASIS Java CAA TestCases - Contribution JCA_2002</name>
 	<packaging>jar</packaging>
 
 	<dependencies>

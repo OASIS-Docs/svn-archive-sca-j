@@ -24,6 +24,11 @@
         <module>JCA_2002</module>
         <module>JCA_3001</module>
         <module>JCA_3002</module>
+        <module>JCA_3003</module>
+        <module>JCA_3004</module>
+        <module>JCA_3005</module>
+        <module>JCA_3006</module>
+        <module>JCA_3007</module>
         <module>JCA_General_POJO</module>
         <module>Test_Client_JavaCAA</module>
     </modules>

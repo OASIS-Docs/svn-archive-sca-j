@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ JCA-TA-3003
+ Tests that callback interfaces specified in the composite match the callback interface
+ specified in the service interface class.
+  -->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_3006">
+           
+    <component name="TEST_JCA_3006Client">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_3006Component1/Service1" />
+        <property name="testName">JCA_3006</property>
+    </component>
+    
+    <component name="TEST_JCA_3006Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1CallbackImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <reference name="reference1" target="TEST_JCA_3006Component2">
+            <interface.java interface="org.oasisopen.sca.test.Service3WithCallback"
+                            callbackInterface="org.oasisopen.sca.test.Service3Callback"/>
+        </reference>
+        <property name="serviceName">service1</property>
+    </component> 
+
+    <component name="TEST_JCA_3006Component2">
+        <implementation.java class="org.oasisopen.sca.test.service3Impl1"/>
+        <service name="Service3WithCallback">
+            <interface.java interface="org.oasisopen.sca.test.Service3WithCallback"
+                            callbackInterface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service3</property>
+    </component> 
+</composite>
