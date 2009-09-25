@@ -21,6 +21,7 @@
 
     <modules>
         <module>JCA_2001</module>
+        <module>JCA_2002</module>
         <module>JCA_3001</module>
         <module>JCA_3002</module>
         <module>JCA_General_POJO</module>
@@ -46,18 +47,38 @@
     </dependencies>
 
     <build>
-        <!-- <pluginManagement> -->
+        <!-- Assembly plugin to generate ZIPs for all contributions -->
+		<pluginManagement>
+			<plugins>
+				<plugin>
+				   <groupId>org.apache.maven.plugins</groupId>
+				   <artifactId>maven-assembly-plugin</artifactId>
+				   <configuration>
+				      <descriptors>
+				         <descriptorRef>../tozip.xml</descriptorRef>
+				      </descriptors>
+				      <appendAssemblyId>false</appendAssemblyId>
+				   </configuration>
+				   <executions>
+				      <execution>
+				         <id>make-assembly</id> <!-- this is used for inheritance merges -->
+				         <phase>package</phase> <!-- append to the packaging phase. -->
+				         <goals>
+				            <goal>single</goal> <!-- goals == mojos -->
+				         </goals>
+				      </execution>
+				   </executions>
+				</plugin>
+			</plugins>
+		</pluginManagement>
             <plugins>
-               <plugin>
-                   <artifactId>maven-jar-plugin</artifactId>
-                   <configuration>
-                       <archive>
-                           <manifestFile>${basedir}/META-INF/MANIFEST.MF</manifestFile>
-                       </archive>
-                   </configuration>
-               </plugin>
+				<plugin>
+				    <artifactId>maven-jar-plugin</artifactId>
+				    <configuration>
+				    </configuration>
+				</plugin>
+
             </plugins>
-         <!-- </pluginManagement> -->
     </build>
     
 </project>

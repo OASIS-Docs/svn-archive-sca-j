@@ -13,29 +13,22 @@ import org.oasisopen.sca.test.Service1;
 /**
  * Java component implementation with
  * 1 service with interface Service1,
- * 1 reference (1..1) with interface Service5 which has a Callback
- * interface which is implemented by this class
- * reference gets called when service1 operation1 is invoked
- * @author MikeEdwards
+ * 1 reference (1..1) with interface ParallelService
+ * The reference gets called multiple times in parallel when service1 operation1 is invoked
  *
  */
 @Service(Service1.class)
-public class service1Callback9Impl implements Service1, Service9Callback {
+public class parallelServiceClientImpl implements Service1 {
 	
 	@Property
 	public String serviceName = "service1";
 	// Reference with an implied multiplicity of (1..1) since required=true is the default
 	@Reference
-	public Service9 reference1 = null;
+	public ParallelService reference1 = null;
 
 	public String operation1(String input) {
-		String result = reference1.operation1(input);
-		return serviceName + " operation1 invoked" + " " + result;
+		int parallelResult = reference1.operation1(input);
+		return serviceName + " operation1 invoked";
 	}
-	
-	public String callback1( String input ) {
-		String output = serviceName + " callback1 invoked";
-		return output;
-	} // end 
 
 }

@@ -15,7 +15,7 @@
 	</parent>
 	<artifactId>JCA_2001</artifactId>
 	<name>OASIS Java CAA TestCases - Contribution JCA_2001</name>
-	<packaging>zip</packaging>
+	<packaging>jar</packaging>
 
 	<dependencies>
         <!-- This is the SCA API bundle: in the long run it must be published by 
@@ -29,23 +29,12 @@
 
    <build>
       <finalName>${artifactId}</finalName>
-      <!-- section referencing the Tuscany zip plugin -->
+      <!-- section referencing the assembly plugin -->
       <plugins>
-         <plugin>
-            <groupId>org.apache.tuscany.maven.plugins</groupId>
-            <artifactId>maven-zip-plugin</artifactId>
-            <extensions>true</extensions>
-            <!-- Don't want dependency JAR files included in the output Contribution -->
-            <configuration>
-               <archive>
-                  <addMavenDescriptor>false</addMavenDescriptor>
-               </archive>
-               <packagingExcludes>*.jar</packagingExcludes>
-               <excludes>
-                  <exclude>*.jar</exclude>
-               </excludes>
-            </configuration>
-         </plugin>
+			<plugin>
+				   <groupId>org.apache.maven.plugins</groupId>
+				   <artifactId>maven-assembly-plugin</artifactId>
+			</plugin>
       </plugins>
    </build>
 

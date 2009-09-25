@@ -122,14 +122,14 @@
                 <activeByDefault>true</activeByDefault>
             </activation>
             <modules>
-                <module>modules</module>
+                <module>javacaa-modules</module>
             </modules>
         </profile>
 
         <profile>
             <id>sources</id>
             <modules>
-                <module>modules</module>
+                <module>javacaa-modules</module>
             </modules>
             <properties>
                 <maven.test.skip>true</maven.test.skip>
@@ -158,7 +158,7 @@
         <profile>
             <id>eclipse</id>
             <modules>
-                <module>assembly-modules</module>
+                <module>javacaa-modules</module>
             </modules>
            <build>
                 <defaultGoal>org.apache.tuscany.maven.plugins:maven-bundle-plugin:eclipse</defaultGoal>
