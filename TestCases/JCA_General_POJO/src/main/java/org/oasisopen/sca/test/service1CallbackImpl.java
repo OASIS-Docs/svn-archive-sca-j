@@ -6,9 +6,10 @@
  */
 package org.oasisopen.sca.test;
 
-import org.oasisopen.sca.annotation.*;
+import org.oasisopen.sca.annotation.Property;
+import org.oasisopen.sca.annotation.Reference;
+import org.oasisopen.sca.annotation.Service;
 import org.oasisopen.sca.test.Service1;
-
 
 /**
  * Java component implementation with
