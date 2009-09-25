@@ -29,6 +29,10 @@
         <module>JCA_3005</module>
         <module>JCA_3006</module>
         <module>JCA_3007</module>
+        <module>JCA_3008</module>
+        <module>JCA_3009</module>
+        <module>JCA_3010</module>
+        <module>JCA_3011</module>
         <module>JCA_General_POJO</module>
         <module>Test_Client_JavaCAA</module>
     </modules>
