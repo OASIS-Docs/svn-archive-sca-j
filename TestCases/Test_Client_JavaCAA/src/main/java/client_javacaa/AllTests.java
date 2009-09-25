@@ -8,7 +8,20 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 
 @RunWith(Suite.class)
-@Suite.SuiteClasses( { client_javacaa.JCA_2001_TestCase.class
+@Suite.SuiteClasses( { client_javacaa.JCA_2001_TestCase.class,
+client_javacaa.JCA_3001_TestCase.class,
+client_javacaa.JCA_3002_TestCase.class,
+client_javacaa.JCA_3003_TestCase.class,
+client_javacaa.JCA_3004_TestCase.class,
+client_javacaa.JCA_3005_TestCase.class,
+client_javacaa.JCA_3006_TestCase.class,
+client_javacaa.JCA_3007_TestCase.class,
+client_javacaa.JCA_3008_TestCase.class,
+client_javacaa.JCA_3009_TestCase.class,
+client_javacaa.JCA_3010_TestCase.class,
+client_javacaa.JCA_3011_TestCase.class,
+client_javacaa.JCA_3012_TestCase.class,
+client_javacaa.JCA_3013_TestCase.class
 })
 
 		
