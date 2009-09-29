@@ -20,6 +20,7 @@
     <name>OASIS SCA Java CAA TestCase Suite Modules</name>
 
     <modules>
+        <module>JCA_0000</module>
         <module>JCA_2001</module>
         <module>JCA_2002</module>
         <module>JCA_3001</module>
