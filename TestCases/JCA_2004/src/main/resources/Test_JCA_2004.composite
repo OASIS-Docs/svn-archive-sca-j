@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that where there is a Domain-level component implementation marked as COMPOSITE scope, 
+ that all its clients appear to interact with a single runtime instance of the class.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_2004">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_2004Component1/Service1" />
+        <property name="testName">JCA_2004</property>
+    </component>
+
+    <!-- Component which invokes the intermediate components and coordinates them -->
+    <component name="TEST_JCA_2004Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1CoordinatorImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">serviceCoordinator</property>
+        <reference name="reference1" 
+            target="TEST_JCA_2004Intermediate1/Service1 TEST_JCA_2004Intermediate2/Service1 TEST_JCA_2004Intermediate3/Service1 TEST_JCA_2004Intermediate4/Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>
+    </component>     
+
+    <!-- Intermediate Component #1 which invokes the Composite scoped component -->
+    <component name="TEST_JCA_2004Intermediate1">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl2"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TEST_JCA_2004CompositeComponent/Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>
+    </component> 
+    
+    <!-- Intermediate Component #2 which invokes the Composite scoped component -->
+    <component name="TEST_JCA_2004Intermediate2">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl2"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service2</property>
+        <reference name="reference1" target="TEST_JCA_2004CompositeComponent/Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>
+    </component>  
+    
+    <!-- Intermediate Component #3 which invokes the Composite scoped component -->
+    <component name="TEST_JCA_2004Intermediate3">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl2"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service3</property>
+        <reference name="reference1" target="TEST_JCA_2004CompositeComponent/Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>
+    </component>   
+       
+    <!-- Intermediate Component #4 which invokes the Composite scoped component -->
+    <component name="TEST_JCA_2004Intermediate4">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl2"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service4</property>
+        <reference name="reference1" target="TEST_JCA_2004CompositeComponent/Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>
+    </component>
+      
+    <!-- Component which is Domain level and which has an implementation which is marked COMPOSITE scope -->
+    <component name="TEST_JCA_2004CompositeComponent">
+        <implementation.java class="org.oasisopen.sca.test.service1CompositeImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">serviceComposite</property>
+    </component> 
+
+</composite>
