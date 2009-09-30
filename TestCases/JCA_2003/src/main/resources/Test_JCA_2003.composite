@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that an implementation instance is invoked only once through one business method 
+ during the lifetime of the implementation instance
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_2003">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_2003Component1/Service1" />
+        <property name="testName">JCA_2003</property>
+    </component>
+    
+    <!-- Component which is a client to the component with the stateless implementation 
+         and which invokes the reference to that component many times through all of its service operations -->
+    <component name="TEST_JCA_2003Component1">
+        <implementation.java class="org.oasisopen.sca.test.multipleServiceClientImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <!-- Property which controls the number of successive invocations -->
+        <property name="invocationCount">5000</property>
+        <reference name="reference1" target="TEST_JCA_2003Component2/MultipleService">
+            <interface.java interface="org.oasisopen.sca.test.MultipleService"/>
+        </reference>
+    </component> 
+
+    <!-- Component which has a stateless Java implementation, designed to be invoked multiple
+         times through multiple operations and which checks that no more than 1 invocation of
+         any method ever uses a particular instance of the implementation -->
+    <component name="TEST_JCA_2003Component2">
+        <implementation.java class="org.oasisopen.sca.test.multipleServiceImpl"/>
+        <service name="MultipleService">
+            <interface.java interface="org.oasisopen.sca.test.MultipleService"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component> 
+
+</composite>
