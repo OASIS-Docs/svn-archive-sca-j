@@ -17,8 +17,7 @@
 		<implementation.composite name="test:TestClient_0002"/>
 		<service name="TestInvocation">
 			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
-			<!-- binding.ws/ -->
-			<binding.ws uri="http://localhost:8080/TestClient/TestInvocation"/>
+			<binding.ws/>
 		</service>
 		<reference name="reference1" target="TEST_JCA_0000Component1" />
         <property name="testName">JCA_0000</property>

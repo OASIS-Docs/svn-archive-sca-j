@@ -52,7 +52,6 @@ public class ASM_0002_Client implements org.oasisopen.sca.test.TestInvocation {
 	 */
 	public String runTest( String input ){
 		String response = null;
-		
 		// Deals with cases where this component reference is not wired
 		if( reference1 != null ) {
 			String response1 = reference1.operation1(input);

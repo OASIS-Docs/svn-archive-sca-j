@@ -14,7 +14,7 @@
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_JCA_3003">
            
-    <component name="TEST_JCA_3003Client">
+    <component name="TestClient">
 		<implementation.composite name="test:TestClient_0002"/>
 		<service name="TestInvocation">
 			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
