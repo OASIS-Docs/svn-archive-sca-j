@@ -24,7 +24,7 @@ public class JCA_3005_TestCase extends BaseJAXWSTestCase {
     	TestConfiguration config = new TestConfiguration();
     	config.testName 		 = this.getClass().getSimpleName().substring(0, 8);
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "exception";
+    	config.output[0] 		 = "JCA_0005 request service1 operation1 invoked service3 operation1 invoked service1 callback1 invoked";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
     	config.contributionNames = new String[] { "JCA_3005", "JCA_General" + _Lang };

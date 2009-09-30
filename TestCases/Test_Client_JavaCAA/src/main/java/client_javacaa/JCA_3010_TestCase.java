@@ -23,7 +23,7 @@ public class JCA_3010_TestCase extends BaseJAXWSTestCase {
     	TestConfiguration config = new TestConfiguration();
     	config.testName 		 = this.getClass().getSimpleName().substring(0, 8);
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "exception";
+    	config.output[0] 		 = "JCA_0010 request service1 operation1 invoked";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
     	config.contributionNames = new String[] { "JCA_3010", "JCA_General" + _Lang };
