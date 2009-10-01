@@ -9,19 +9,18 @@ package org.oasisopen.sca.test;
 import org.oasisopen.sca.annotation.Property;
 import org.oasisopen.sca.annotation.Reference;
 import org.oasisopen.sca.annotation.Service;
-import org.oasisopen.sca.test.Service1;
 
 /**
  * Java component implementation with
- * 1 service with interface Service1,
- * 1 reference (1..1) with interface Service3WithCallback which has a Callback
+ * 1 service with interface serviceCallbackImpl,
+ * 1 reference (1..1) with interface serviceWithCallbackImpl which has a Callback
  * interface Service3Callback which is implemented by this class
  * reference gets called when service1 operation1 is invoked
  * @author DaveBooz
  *
  */
-@Service(Service1.class)
-public class serviceCallbackImpl implements Service1 {
+@Service(serviceCallbackImpl.class)
+public class serviceCallbackImpl {
 	
 	@Property
 	public String serviceName = "service1";

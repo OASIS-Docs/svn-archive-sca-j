@@ -12,7 +12,7 @@ import org.oasisopen.sca.annotation.Service;
 
 /**
  * Java component implementation
- * 1 service with interface Service3WithCallback
+ * 1 service with interface service3WithCallbackImpl
  * 1 callback using interface Service3Callback
  * 0 references
  *
@@ -20,13 +20,13 @@ import org.oasisopen.sca.annotation.Service;
  *
  */
 @Service(serviceWithCallbackImpl.class)
-@Callback(serviceCallbackImpl.class)
+@Callback(Service3Callback.class)
 public class serviceWithCallbackImpl {
 	
 	@Property
 	public String serviceName = "service3";
 	@Callback
-	public serviceCallbackImpl callback;
+	public Service3Callback callback;
 
 	/**
 	 * Service operation which also invokes an operation on the callback
