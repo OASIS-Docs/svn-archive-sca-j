@@ -6,24 +6,23 @@
  */
 package org.oasisopen.sca.test;
 
+import org.oasisopen.sca.annotation.Callback;
 import org.oasisopen.sca.annotation.Remotable;
-import org.oasisopen.sca.annotation.Property;
 
 /**
- * A remotable service interface which uses a forbidden annotation
- * from Service3
+ * A bi-directional service interface
  * @author DaveBooz
  *
  */
 @Remotable
-public interface Service3Callback {
+@Callback(JCA3012Service3Callback.class)
+public interface JCA3012Service3WithCallback {
 	
 	/**
-	 * Method 1 for invoking callback service
+	 * Method for invoking testcase service
 	 * @param input - input parameter(s) as a String
 	 * @return - output data as a String
 	 */
-	@Property
-	public String callback1( String input );
-	
-} // end interface
+	public String operation1( String input );
+
+}

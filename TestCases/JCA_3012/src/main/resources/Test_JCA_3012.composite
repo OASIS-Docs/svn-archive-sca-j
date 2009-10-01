@@ -36,11 +36,14 @@
         <property name="serviceName">service1</property>
     </component> 
 
+<!--
+  JCA3012Service3Callback interfaces uses an @Property annotation, which is illegal.
+  -->
     <component name="TEST_JCA_3012Component2">
-        <implementation.java class="org.oasisopen.sca.test.service3Impl1"/>
-        <service name="Service3WithCallback">
-            <interface.java interface="org.oasisopen.sca.test.Service3WithCallback"
-                            callbackInterface="org.oasisopen.sca.test.Service3Callback"/>
+        <implementation.java class="org.oasisopen.sca.test.JCA3012service3Impl1"/>
+        <service name="JCA3012Service3WithCallback">
+            <interface.java interface="org.oasisopen.sca.test.JCA3012Service3WithCallback"
+                            callbackInterface="org.oasisopen.sca.test.JCA3012Service3Callback"/>
         </service>
         <property name="serviceName">service3</property>
     </component> 
