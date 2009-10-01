@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ JCA-TA-3006
+ Tests that interfaces don't contain forbidden annotations
+  -->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_3011">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_3011Component1" />
+        <property name="testName">JCA_3011</property>
+    </component>
+    
+<!-- JCA_3011Service is local to this contribution and contains a forbidden annotation.
+     It is compatible with the Service1 interface from the General_POJO contribution.
+      -->
+    <component name="TEST_JCA_3011Component1">
+        <implementation.java class="org.oasisopen.sca.test.JCA3011serviceImpl"/>
+        <service name="JCA3011Service">
+            <interface.java interface="org.oasisopen.sca.test.JCA3011Service"/>
+        </service>
+        <property name="serviceName">JCA_3011Service</property>
+    </component> 
+
+</composite>
