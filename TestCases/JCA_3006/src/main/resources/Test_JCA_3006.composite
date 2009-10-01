@@ -36,7 +36,10 @@
         </reference>
         <property name="serviceName">service1</property>
     </component> 
-
+<!--
+ The callbackInterface on the service does not match the callback interface specified
+ in the Service3WithCallback java interface class.
+  -->
     <component name="TEST_JCA_3006Component2">
         <implementation.java class="org.oasisopen.sca.test.service3Impl1"/>
         <service name="Service3WithCallback">

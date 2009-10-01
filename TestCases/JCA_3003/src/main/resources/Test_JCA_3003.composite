@@ -29,7 +29,10 @@
         <service name="Service1">
             <interface.java interface="org.oasisopen.sca.test.Service1"/>
         </service>
-        <reference name="reference1" target="TEST_JCA_3003Component2"/>
+        <reference name="reference1" target="TEST_JCA_3003Component2">
+            <interface.java interface="org.oasisopen.sca.test.Service3WithCallback"
+                            callbackInterface="org.oasisopen.sca.test.Service3Callback"/>
+        </reference>
         <property name="serviceName">service1</property>
     </component> 
 
