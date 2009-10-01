@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that where a component implementation is marked with COMPOSITE scope and with @EagerInit, 
+ that the implementation instance is created and initialized when the component is started.
+-->
+<!-- 
+ The design principle of this testcase is that this composite contains a (stateless) client
+ interface component and 2 COMPOSITE scope components.  The first COMPOSITE scope component is 
+ marked @EagerInit and has an @Init method - this @Init method invokes the second COMPOSITE
+ scope component.  The second COMPOSITE scope component maintains state - the content of the response 
+ from its service operation depends on the previous invocation(s) of that operation. Invocation of
+ the client service (by the test runner) causes the second COMPOSITE scope component to be invoked 
+ - and the test is based on verifying that the second COMPOSITE scope component has already been 
+ invoked by the first COMPOSITE scope component BEFORE the client invocation occurs.  
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_2005">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_2005CompositeComponent2/Service1"/>
+        <property name="testName">JCA_2005</property>
+    </component>
+
+    <!-- Component which is Domain level with COMPOSITE scope and marked with @EagerInit
+         This component invokes the second COMPOSITE scope component during the processing
+         of its @Init method, before any services are invoked -->
+    <component name="TEST_JCA_2005CompositeComponent1">
+        <implementation.java class="org.oasisopen.sca.test.compositeEagerInitImpl"/>
+        <!-- Note that in this testcase this service is *never* invoked -->
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">serviceComposite1</property>
+        <reference name="reference1" target="TEST_JCA_2005CompositeComponent2/Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>
+    </component>     
+
+    <!-- Component which is Domain level and which has an implementation which is marked COMPOSITE scope
+         and which maintains internal state based on previous invocations of its service operations -->
+    <component name="TEST_JCA_2005CompositeComponent2">
+        <implementation.java class="org.oasisopen.sca.test.service1CompositeImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">serviceComposite2</property>
+    </component> 
+
+</composite>

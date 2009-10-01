@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that where a component implementation has a method marked with @Init, 
+ that this method is called when the implementation instance is created
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_2006">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_2006CompositeComponent1/Service1"/>
+        <property name="testName">JCA_2006</property>
+    </component>
+
+    <!-- Component which invokes the service of the component with an @Init method - it does
+         this in a loop for a number of times set by an SCA property and checks that the 
+         response is the expected response (each time) -->
+    <component name="TEST_JCA_2006CompositeComponent1">
+        <implementation.java class="org.oasisopen.sca.test.service1InitCheckerImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">serviceComposite1</property>
+        <property name="invocationCount">1000</property>
+        <property name="expectedResponse">serviceName operation1 Init was called</property>
+        <reference name="reference1" target="TEST_JCA_2006CompositeComponent2/Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>
+    </component>     
+
+    <!-- Component with an implementation which has a method marked with @Init, which responds
+         with different content from its operation1 service method depending on whether the @Init
+         method has been invoked before the operation1 operation is invoked -->
+    <component name="TEST_JCA_2006CompositeComponent2">
+        <implementation.java class="org.oasisopen.sca.test.service1InitImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">serviceComposite2</property>
+    </component> 
+
+</composite>
