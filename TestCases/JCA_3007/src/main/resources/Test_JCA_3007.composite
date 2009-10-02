@@ -8,7 +8,7 @@
 <!--
  JCA-TA-3003
  Tests that callback interfaces specified in the composite match the callback interface
- specified in the service interface class.
+ specified in the reference interface class.
   -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
