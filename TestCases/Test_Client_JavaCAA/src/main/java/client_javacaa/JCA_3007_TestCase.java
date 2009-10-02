@@ -14,7 +14,7 @@ import testClient.TestInvocation;
 /**
  * Client for JCA_3007_TestCase
  * Tests that callback interfaces specified in the composite match the callback interface
- * specified in the service interface class.
+ * specified in the reference interface class.
  * 
  * This testcase is expected to fail
  */

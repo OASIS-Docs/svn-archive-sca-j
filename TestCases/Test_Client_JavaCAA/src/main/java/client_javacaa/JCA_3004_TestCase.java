@@ -13,7 +13,7 @@ import testClient.TestInvocation;
 
 /**
  * Client for JCA_3004_TestCase
- * Tests that callback interfaces are specified in their fully qualified form
+ * Tests that callback interfaces are specified in their fully qualified form on a reference interface
  * 
  * This testcase is expected to fail
  */

@@ -13,7 +13,7 @@ import testClient.TestInvocation;
 
 /**
  * Client for JCA_3002_TestCase
- * Tests that a Java Interface is fully qualified on the service
+ * Tests that a Java Interface is fully qualified on a reference
  * 
  * This testcase is expected to fail
  */

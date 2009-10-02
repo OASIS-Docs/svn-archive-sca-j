@@ -15,9 +15,8 @@ import org.oasisopen.sca.test.Service4;
  * Java component implementation with
  * 1 service with interface Service1,
  * 1 reference (1..1) with interface Service4
- * reference gets called when service1 operation1 is invoked
- * @author MikeEdwards
- *
+ * - reference gets called when service1 operation1 is invoked
+ * - reference is marked with @AllowsPassByReference
  */
 @Service(Service1.class)
 public class service1Impl7 implements Service1 {
@@ -26,6 +25,7 @@ public class service1Impl7 implements Service1 {
 	public String serviceName = "service1";
 	// Reference with an implied multiplicity of (1..1) since required=true is the default
 	@Reference
+	@AllowsPassByReference
 	public Service4 reference1 = null;
 
 	public String operation1(String input) {
