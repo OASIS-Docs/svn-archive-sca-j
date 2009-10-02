@@ -23,7 +23,7 @@ public interface ParallelService {
 	 * @param input - input parameter(s) as a String
 	 * @return - output data as an int:
 	 * 0 = instance was not invoked more than once on different threads
-	 * 1 = instance was invoked more than once on different threads
+	 * n > 0 = instance was invoked more than once on different threads
 	 */
 	public int operation1( String input );
 

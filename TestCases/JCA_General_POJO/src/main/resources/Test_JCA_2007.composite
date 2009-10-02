@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that for a Java implementation with COMPOSITE scope, that multiple invocations of 
+ service operations which overlap in time can run within a single instance of the implementation 
+ on separate Java threads.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_2007">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_2007ClientComponent1/Service1"/>
+        <property name="testName">JCA_2007</property>
+    </component>
+
+    <!-- Component which invokes the service of the component with an @Init method - it does
+         this in a loop for a number of times set by an SCA property and checks that the 
+         response is the expected response (each time) -->
+    <component name="TEST_JCA_2007ClientComponent1">
+        <implementation.java class="org.oasisopen.sca.test.parallelCompositeClientImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">serviceCompositeClient</property>
+        <property name="invocationCount">2000</property>
+        <property name="maxWaitTime">5000</property>
+        <reference name="reference1" target="TEST_JCA_2007CompositeComponent2/ParallelService">
+            <interface.java interface="org.oasisopen.sca.test.ParallelService"/>
+        </reference>
+    </component>     
+
+    <!-- Component which has a COMPOSITE scoped Java implementation, designed to be invoked multiple
+         times in parallel on different threads and which returns a count of how many threads were
+         using the instance at the time the invocation ended -->
+    <component name="TEST_JCA_2007CompositeComponent2">
+        <implementation.java class="org.oasisopen.sca.test.parallelCompositeServiceImpl"/>
+        <service name="ParallelService">
+            <interface.java interface="org.oasisopen.sca.test.ParallelService"/>
+        </service>
+        <property name="serviceName">serviceComposite</property>
+        <!-- Property which controls the wait time for each invocation of the service in milliseconds -->
+        <property name="waitTime">1000</property>
+    </component> 
+</composite>

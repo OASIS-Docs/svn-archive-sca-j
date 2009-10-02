@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that for a Java implementation class with COMPOSITE scope offering a service, 
+ used as the implementation of a component within a composite which is itself the 
+ implementation of a Domain level component, all clients of the component service 
+ appear to interact with a single instance of the implementation class
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_2008">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_2008Component1/Service1"/>
+        <property name="testName">JCA_2008</property>
+    </component>
+
+    <!-- Component which has a composite as its implementation which has a component with a COMPOSITE scope 
+         implementation, which is used by multiple other components -->
+    <component name="TEST_JCA_2008Component1">
+        <implementation.composite name="test:CompositeScope"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">serviceComposite</property>
+    </component>     
+
+</composite>

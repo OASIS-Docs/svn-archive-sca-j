@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that where one component is a client of a service provided by a second component, 
+ both with Java implementations and which both run in the same JVM, but the service 
+ implementation methods are not marked "allows pass by reference" that invocations of 
+ the service use "pass by value" semantics.
+ 
+ This composite forces its component implementations to run in the same JVM through the
+ setting of @local="true" in the composite itself
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           local="true"
+           name="TEST_JCA_2009">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_2009Component1/Service1"/>
+        <property name="testName">JCA_2009</property>
+    </component>
+
+    <!-- Component which invokes the service of the second component using mutable parameters
+         and checks to see if those parameters get altered by the target service -->
+    <component name="TEST_JCA_2009Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl7"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TEST_JCA_2009Component2/Service4">
+            <interface.java interface="org.oasisopen.sca.test.Service4"/>
+        </reference>
+    </component>     
+
+    <!-- Component with an implementation which modifies the content of the mutable parameters
+         it receives in its service invocation -->
+    <component name="TEST_JCA_2009Component2">
+        <implementation.java class="org.oasisopen.sca.test.service4Impl"/>
+        <service name="Service4">
+            <interface.java interface="org.oasisopen.sca.test.Service4"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component> 
+
+</composite>
