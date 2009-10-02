@@ -20,13 +20,13 @@ import org.oasisopen.sca.annotation.Service;
  *
  */
 @Service(serviceWithCallbackImpl.class)
-@Callback(Service3Callback.class)
+@Callback(JCA3013Service3Callback.class)
 public class serviceWithCallbackImpl {
 	
 	@Property
 	public String serviceName = "service3";
 	@Callback
-	public Service3Callback callback;
+	public JCA3013Service3Callback callback;
 
 	/**
 	 * Service operation which also invokes an operation on the callback

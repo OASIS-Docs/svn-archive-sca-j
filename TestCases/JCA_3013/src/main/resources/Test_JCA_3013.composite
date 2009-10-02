@@ -32,7 +32,7 @@
         </service>
         <reference name="reference3013" target="TEST_JCA_3013Component2">
             <interface.java interface="org.oasisopen.sca.test.serviceWithCallbackImpl"
-                            callbackInterface="org.oasisopen.sca.test.service3Callback"/>
+                            callbackInterface="org.oasisopen.sca.test.JCA3013service3Callback"/>
         </reference>
         <property name="serviceName">service1</property>
     </component> 
@@ -41,7 +41,7 @@
         <implementation.java class="org.oasisopen.sca.test.serviceWithCallbackImpl"/>
         <service name="serviceWithCallbackImpl">
             <interface.java interface="org.oasisopen.sca.test.serviceWithCallbackImpl"
-                            callbackInterface="org.oasisopen.sca.test.service3Callback"/>
+                            callbackInterface="org.oasisopen.sca.test.JCA3013service3Callback"/>
         </service>
         <property name="serviceName">service3</property>
     </component> 

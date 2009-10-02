@@ -7,20 +7,23 @@
 package org.oasisopen.sca.test;
 
 import org.oasisopen.sca.annotation.Remotable;
+import org.oasisopen.sca.annotation.Property;
 
 /**
- * A local service interface used for a Callback
+ * A remotable service interface which uses a forbidden annotation
+ * from Service3
  * @author DaveBooz
  *
  */
-
-public interface Service3Callback {
+@Remotable
+public interface JCA3014Service3Callback {
 	
 	/**
 	 * Method 1 for invoking callback service
 	 * @param input - input parameter(s) as a String
 	 * @return - output data as a String
 	 */
+	@Property
 	public String callback1( String input );
 	
 } // end interface
