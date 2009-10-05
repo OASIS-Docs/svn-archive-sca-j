@@ -20,7 +20,10 @@ client_javacaa.JCA_3008_TestCase.class,
 client_javacaa.JCA_3009_TestCase.class,
 client_javacaa.JCA_3010_TestCase.class,
 client_javacaa.JCA_3011_TestCase.class,
-client_javacaa.JCA_3012_TestCase.class
+client_javacaa.JCA_3012_TestCase.class,
+client_javacaa.JCA_8001_TestCase.class,
+client_javacaa.JCA_8002_TestCase.class,
+client_javacaa.JCA_8003_TestCase.class
 })
 
 		
