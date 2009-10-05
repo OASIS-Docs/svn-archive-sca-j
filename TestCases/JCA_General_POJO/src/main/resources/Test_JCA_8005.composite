@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ JCA-TA-8002, JCA-TA-8003, JCA-TA-8004
+ Tests that intent annotations can be used to annotate every place that a reference
+ is allowed (setter methof, field, or constructor parameter).
+   -->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_8005">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_8005Component1" />
+        <property name="testName">JCA_8005</property>
+    </component>
+    
+    <component name="TEST_JCA_8005Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1GoodIntent"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <reference name="reference1" target="TEST_JCA_8005Component2" />
+        <reference name="reference2" target="TEST_JCA_8005Component3" />
+        <reference name="reference3" target="TEST_JCA_8005Component4" />
+        <property name="serviceName">service1</property>
+    </component> 
+
+    <component name="TEST_JCA_8005Component2">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component> 
+    
+    <component name="TEST_JCA_8005Component3">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service3</property>
+    </component> 
+    
+    <component name="TEST_JCA_8005Component4">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service4</property>
+    </component>
+    
+</composite>

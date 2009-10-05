@@ -25,9 +25,6 @@
         <property name="testName">JCA_8004</property>
     </component>
     
-<!-- 
- This component has an intent that is mutually exclusive with an intent in the implementation.
-  -->
     <component name="TEST_JCA_8004Component1">
         <implementation.java class="org.oasisopen.sca.test.service1BadIntent"/>
         <service name="Service1">
