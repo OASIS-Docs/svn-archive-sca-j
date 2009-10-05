@@ -38,6 +38,7 @@
         <module>JCA_8001</module>
         <module>JCA_8002</module>
         <module>JCA_8003</module>
+        <module>JCA_8004</module>
         <module>JCA_General_POJO</module>
         <module>Test_Client_JavaCAA</module>
     </modules>
