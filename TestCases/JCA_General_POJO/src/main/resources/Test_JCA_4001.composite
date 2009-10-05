@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that for a stateless Java implementation, that all lifecycle stages are performed 
+ in the correct sequence and that no stage occurs out of sequence.
+-->
+<!-- 
+   
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_4001">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_4001ControllerComponent/Service1"/>
+        <property name="testName">JCA_4001</property>
+    </component>
+
+    <!-- Component which drives the lifecycle component that is under test and retrieves result
+         data from the datastore -->
+    <component name="TEST_JCA_4001ControllerComponent">
+        <implementation.java class="org.oasisopen.sca.test.lifecycleControllerImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">serviceComposite1</property>
+        <property name="storeName">serviceLifecycle</property>
+        <reference name="reference1" target="TEST_JCA_4001LifecycleComponent/Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>
+        <reference name="dataStore" target="TEST_JCA_4001DataStoreComponent/DataStore"/>
+    </component>     
+
+    <!-- Component which has a STATELESS Java implementation which goes through all the
+         lifecycles stages and produces a complete report of all the stages in order -->
+    <component name="TEST_JCA_4001LifecycleComponent">
+        <implementation.java class="org.oasisopen.sca.test.service1StatelessLifecycleImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">serviceLifecycle</property>
+        <property name="property1" value="prop1"/>
+        <property name="property2" value="prop2"/>
+        <property name="property3" value="prop3"/>
+        <reference name="reference1" target="TEST_JCA_4001Component1/Service1"/>
+        <reference name="reference2" target="TEST_JCA_4001Component2/Service1"/>
+        <reference name="reference3" target="TEST_JCA_4001Component3/Service1"/>
+        <reference name="dataStore" target="TEST_JCA_4001DataStoreComponent/DataStore"/>
+    </component> 
+    
+    <!-- 1st target service component for the lifecycle component -->
+    <component name="TEST_JCA_4001Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component>     
+    
+    <!-- 2nd target service component for the lifecycle component -->
+    <component name="TEST_JCA_4001Component2">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>     
+    
+    <!-- 3rd target service component for the lifecycle component -->
+    <component name="TEST_JCA_4001Component3">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service3</property>
+    </component>     
+
+    <component name="TEST_JCA_4001DataStoreComponent">
+    	<implementation.java class="org.oasisopen.sca.test.dataStoreCompositeImpl"/>
+    	<service name="DataStore">
+    		<interface.java interface="org.oasisopen.sca.test.DataStore"/>
+    	</service>
+    </component>
+
+</composite>
