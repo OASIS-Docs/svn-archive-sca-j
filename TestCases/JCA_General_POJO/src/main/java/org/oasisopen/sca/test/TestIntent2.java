@@ -7,6 +7,9 @@
  */
 package org.oasisopen.sca.test;
 
+import static java.lang.annotation.ElementType.METHOD;
+import static java.lang.annotation.ElementType.FIELD;
+import static java.lang.annotation.ElementType.PARAMETER;
 import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
@@ -21,7 +24,7 @@ import org.oasisopen.sca.annotation.Intent;
  * 
  */
 @Inherited
-@Target({TYPE})
+@Target({METHOD,FIELD,PARAMETER,TYPE})
 @Retention(RUNTIME)
 @Intent(TestIntent2.TEST_INTENT2)
 public @interface TestIntent2 {
