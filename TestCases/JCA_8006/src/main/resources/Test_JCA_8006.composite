@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ JCA-TA-8005
+ Tests that intent annotations are merged together (unioned) when present on the same
+ Java element.  In this testcase, two mutually exclusive intents are placed on the
+ same Java element. When the runtime correctly merges them, an error should result.
+   -->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_8006">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_8006Component1" />
+        <property name="testName">JCA_8006</property>
+    </component>
+    
+    <component name="TEST_JCA_8006Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1BadIntent"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component> 
+
+</composite>
