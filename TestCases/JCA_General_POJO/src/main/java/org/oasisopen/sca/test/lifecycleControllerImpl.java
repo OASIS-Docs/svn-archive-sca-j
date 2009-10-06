@@ -37,12 +37,21 @@ public class lifecycleControllerImpl implements Service1 {
 
 	public String operation1(String input) {
 
-		reference1.operation1( input );
+		// Invoke the target lifecycle service
+		// This MAY generate an exception for some of the tests - absorb this here since
+		// the "real result" is placed into the data store and is retrieved from there
+		// irrespective of the exception
+		try {
+			reference1.operation1( input );
+		} catch (Exception e ) {
+			System.out.println("lifecycle controller got exception from lifecycle service: " + e.getMessage());
+			e.printStackTrace();
+		} // end try
+		
+		// TODO Probably need to wait here for the lifecycle to complete...
 		
 		// Retrieve result data from the data store
 		String result = dataStore.retrieveData( storeName );
-		
-		// TODO Probably need to wait here for the lifecycle to complete...
 		
 		return result;
 	}
