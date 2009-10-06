@@ -17,4 +17,9 @@ public interface Constants {
      * Prefix form of the namespace that can be prepended to intent declarations.
      */
     String TEST_PREFIX = '{' + TEST_NS + '}';
+    
+    /**
+     * PolicySet Qname constants.
+     */
+    String POLICYSET1 = TEST_PREFIX + "PolicySet1";
 }
