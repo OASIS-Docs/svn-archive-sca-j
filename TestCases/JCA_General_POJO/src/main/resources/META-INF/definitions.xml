@@ -17,4 +17,16 @@ Definitions file containing 2 intent definitions that are mutually exclusive
 
    <intent name="testIntent2" constrains="sca:implementation" intentType="implementation"/>
 
+   <intent name="testIntent3" constrains="sca:binding" intentType="interaction" excludes="test:testIntent4"/>
+
+   <intent name="testIntent4" constrains="sca:binding" intentType="interaction"/>
+
+   <intent name="testIntent5" constrains="sca:binding" intentType="interaction"/>
+
+   <policySet name="PolicySet1" provides="test:testIntent3" appliesTo="//binding.ws">
+      <!-- This policy intentionally left blank -->
+
+   </policySet>
+
+
 </definitions>

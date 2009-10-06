@@ -1,0 +1,28 @@
+/*
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+ */
+package org.oasisopen.sca.test;
+
+import org.oasisopen.sca.annotation.Remotable;
+
+/**
+ * A test service interface
+ * @author Dave Booz
+ *
+ */
+@Remotable
+@TestIntent4
+public interface Service5Intents {
+	
+	/**
+	 * Method for invoking testcase service
+	 * @param input - input parameter(s) as a String
+	 * @return - output data as a String
+	 */
+	@TestIntent3
+	public String operation1( String input );
+
+}
