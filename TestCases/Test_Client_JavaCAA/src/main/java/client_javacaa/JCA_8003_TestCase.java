@@ -13,8 +13,7 @@ import testClient.TestInvocation;
 
 /**
  * Client for JCA_8003_TestCase
- * Tests that intent annotations cannot be used on fields which are not reference
- * setter methods.
+ * Tests that intent annotations cannot be used on fields which are not references.
  *  
  * This testcase is expected to fail
  */

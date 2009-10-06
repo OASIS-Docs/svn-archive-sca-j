@@ -7,8 +7,7 @@
 -->
 <!--
  JCA-TA-8003
- Tests that intent annotations cannot be used on fields which are not reference
- setter methods.
+ Tests that intent annotations cannot be used on fields which are not references.
    -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"

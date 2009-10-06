@@ -13,8 +13,8 @@ import testClient.TestInvocation;
 
 /**
  * Client for JCA_8005_TestCase
- * Tests that intent annotations cannot be used on constructor parameters which 
- * are not references.
+ * Tests that intent annotations can be used to annotate every place that a reference
+ * is allowed (setter method, field, or constructor parameter).
  *  
  * This testcase is expected to fail
  */
