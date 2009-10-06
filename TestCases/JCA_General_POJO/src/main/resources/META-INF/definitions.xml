@@ -28,5 +28,9 @@ Definitions file containing 2 intent definitions that are mutually exclusive
 
    </policySet>
 
+   <policySet name="PolicySet2" provides="test:testIntent5" appliesTo="//binding.ws">
+      <!-- This policy intentionally left blank -->
+
+   </policySet>
 
 </definitions>

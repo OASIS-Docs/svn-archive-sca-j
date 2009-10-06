@@ -22,4 +22,5 @@ public interface Constants {
      * PolicySet Qname constants.
      */
     String POLICYSET1 = TEST_PREFIX + "PolicySet1";
+    String POLICYSET2 = TEST_PREFIX + "PolicySet2";
 }
