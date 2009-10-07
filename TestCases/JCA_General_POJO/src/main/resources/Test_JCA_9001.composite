@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that if an invocation of the getService() method of the ComponentContext API 
+ is made for a reference that is 0..n or 1..n multiplicity, that the caller receives 
+ an IllegalArgumentException
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_9001">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_9001ControllerComponent/Service1"/>
+        <property name="testName">JCA_9001</property>
+    </component>
+
+    <!-- Component which has a 1..n reference and which invokes the getService() method of
+         the ComponentContext API -->
+    <component name="TEST_JCA_9001ControllerComponent">
+        <implementation.java class="org.oasisopen.sca.test.service1ContextImpl1"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">invokerService</property>
+        <reference name="reference1" target="TEST_JCA_9001LifecycleComponent/Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>
+    </component>     
+
+    <!-- 1st target service component -->
+    <component name="TEST_JCA_9001Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component>     
+    
+    <!-- 2nd target service component -->
+    <component name="TEST_JCA_9001Component2">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>     
+    
+    <!-- 3rd target service component-->
+    <component name="TEST_JCA_9001Component3">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service3</property>
+    </component>     
+
+</composite>

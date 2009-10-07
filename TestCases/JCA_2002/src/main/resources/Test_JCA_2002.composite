@@ -32,7 +32,7 @@
         </service>
         <property name="serviceName">service1</property>
         <!-- Property which controls the number of parallel invocations -->
-        <property name="invocationCount">5000</property>
+        <property name="invocationCount">300</property>
         <!-- Property which controls the maximum wait time for the completion of the invocations
              in milliseconds -->
         <property name="maxWaitTime">7000</property>

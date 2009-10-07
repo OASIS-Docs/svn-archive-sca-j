@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that if an invocation of the getRequestContext() method of the ComponentContext API 
+ is made during the execution of a Java business method of a callback operation on the same 
+ Java thread used to invoke the business method, then a non-null value is returned for the RequestContext
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_9005">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_9005CallbackContextComponent/Service1"/>
+        <property name="testName">JCA_9005</property>
+    </component>
+
+    <!-- Component which has a reference with a callback and which accesses the getRequestContext()
+         method of the ComponentContext API during the processing of a callback method and checks that
+         returned RequestContext is not null -->
+    <component name="TEST_JCA_9005CallbackContextComponent">
+        <implementation.java class="org.oasisopen.sca.test.service1CallbackContextImpl2"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">serviceComposite1</property>
+        <reference name="reference1" target="TEST_JCA_9005CallbackComponent/Service3WithCallback">
+            <interface.java interface="org.oasisopen.sca.test.Service3WithCallback"
+                            callbackInterface="org.oasisopen.sca.test.Service3Callback"/>
+        </reference>
+    </component>     
+    
+    <!-- Service component with a callback -->
+    <component name="TEST_JCA_9005CallbackComponent">
+        <implementation.java class="org.oasisopen.sca.test.service3Impl1"/>
+        <service name="Service3WithCallback">
+            <interface.java interface="org.oasisopen.sca.test.Service3WithCallback"
+                            callbackInterface="org.oasisopen.sca.test.Service3Callback"/>
+        </service>
+        <property name="serviceName">callbackService</property>
+    </component>     
+
+</composite>
