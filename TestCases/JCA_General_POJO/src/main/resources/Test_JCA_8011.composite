@@ -6,7 +6,7 @@
  *   
 -->
 <!--
- JCA-TA-8006
+ JCA-TA-8010
  Tests that policySet annotations are correctly merged when they appear at different levels in a
  Java interface class. PolicySet1 satisfies testIntent3 and PolicySet2 satisfies testIntent5.
    -->
