@@ -42,7 +42,10 @@ client_javacaa.JCA_10007_TestCase.class,
 client_javacaa.JCA_10008_TestCase.class,
 client_javacaa.JCA_10009_TestCase.class,
 client_javacaa.JCA_10010_TestCase.class,
-client_javacaa.JCA_10011_TestCase.class
+client_javacaa.JCA_10011_TestCase.class,
+client_javacaa.JCA_10012_TestCase.class,
+client_javacaa.JCA_10013_TestCase.class,
+client_javacaa.JCA_10014_TestCase.class
 })
 
 public class AllTests {
