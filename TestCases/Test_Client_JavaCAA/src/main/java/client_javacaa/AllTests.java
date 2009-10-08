@@ -45,7 +45,9 @@ client_javacaa.JCA_10010_TestCase.class,
 client_javacaa.JCA_10011_TestCase.class,
 client_javacaa.JCA_10012_TestCase.class,
 client_javacaa.JCA_10013_TestCase.class,
-client_javacaa.JCA_10014_TestCase.class
+client_javacaa.JCA_10014_TestCase.class,
+client_javacaa.JCA_10015_TestCase.class,
+client_javacaa.JCA_10016_TestCase.class
 })
 
 public class AllTests {
