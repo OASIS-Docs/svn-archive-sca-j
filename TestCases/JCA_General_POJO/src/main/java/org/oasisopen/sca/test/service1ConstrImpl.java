@@ -22,7 +22,7 @@ import org.oasisopen.sca.test.Service1;
 public class service1ConstrImpl implements Service1 {
 	
 	@Constructor
-	public service1ConstrImpl(@Property(name="serviceName") String s) {
+	public service1ConstrImpl(@Property(name="serviceName",required=true) String s) {
 		serviceName = s;
 	}
 
