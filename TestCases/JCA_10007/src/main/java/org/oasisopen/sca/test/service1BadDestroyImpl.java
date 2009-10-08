@@ -15,7 +15,7 @@ import org.oasisopen.sca.test.Service1;
  * 1 service with interface Service1
  * 0 references
  *
- * @author MikeEdwards
+ * @author Dave Booz
  *
  */
 @Service(Service1.class)
