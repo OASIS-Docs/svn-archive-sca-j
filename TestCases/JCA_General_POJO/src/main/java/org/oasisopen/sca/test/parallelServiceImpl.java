@@ -46,7 +46,7 @@ public class parallelServiceImpl implements ParallelService {
 		} catch (InterruptedException e) {
 		} // end try
 		
-		int value = checkValue.getAndDecrement();
+		int value = checkValue.get();
 		// value should be 1 if no other thread has incremented the checkValue
 		if( value == 1) return 0;
 		return 1;

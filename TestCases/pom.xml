@@ -46,6 +46,13 @@
         <module>JCA_10001</module>
         <module>JCA_10002</module>
         <module>JCA_10003</module>
+        <module>JCA_10046</module>
+        <module>JCA_10047</module>
+        <module>JCA_10048</module>
+        <module>JCA_10049</module>
+        <module>JCA_10050</module>
+        <module>JCA_10051</module>
+        <module>JCA_10052</module>
         <module>JCA_General_POJO</module>
         <module>Test_Client_JavaCAA</module>
     </modules>
