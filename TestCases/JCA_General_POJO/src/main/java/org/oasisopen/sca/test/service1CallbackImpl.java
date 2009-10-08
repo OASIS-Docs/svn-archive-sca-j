@@ -25,6 +25,7 @@ public class service1CallbackImpl implements Service1, Service3Callback {
 	
 	@Property
 	public String serviceName = "service1";
+
 	// Reference with an implied multiplicity of (1..1) since required=true is the default
 	@Reference
 	public Service3WithCallback reference1 = null;
