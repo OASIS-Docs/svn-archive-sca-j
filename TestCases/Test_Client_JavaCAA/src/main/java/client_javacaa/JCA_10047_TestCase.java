@@ -12,7 +12,7 @@ import client.TestConfiguration;
 import testClient.TestInvocation;
 
 /**
- * Client for JCA_10044_TestCase
+ * Client for JCA_10047_TestCase
  * Tests that the @Scope annotation is only valid when applied to a component implementation class
  */
 public class JCA_10047_TestCase extends BaseJAXWSTestCase {

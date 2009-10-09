@@ -29,12 +29,11 @@
         <service name="Service1">
             <interface.java interface="org.oasisopen.sca.test.Service1"/>
         </service>
-        <property name="serviceName">
+        <property name="serviceName" many="true">
             <value>service1</value>
             <value>service2</value>
             <value>service3</value>
         </property>
-
     </component> 
 
 </composite>

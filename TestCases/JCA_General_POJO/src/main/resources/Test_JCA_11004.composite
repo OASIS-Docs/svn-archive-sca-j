@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that if a Java interface used as a service interface contains JAXB 2.1 datatypes 
+ and annotations, the SCA runtime is able to map the interface to WSDL.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_11004">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_11004Component1/Service1"/>
+        <property name="testName">JCA_11004</property>
+    </component>
+
+    <!-- Component which has a reference with an interface method which involves JAXB classes -->
+    <component name="TEST_JCA_11004Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1JAXBCallerImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TEST_JCA_11004Component2/ServiceJAXB">
+            <interface.java interface="org.oasisopen.sca.test.ServiceJAXB"/>
+        </reference>
+    </component>     
+
+ 	<!-- Component which has a service with an interface method which involves JAXB classes -->
+	<component name="TEST_JCA_11004Component2">
+        <implementation.java class="org.oasisopen.sca.test.serviceJAXBImpl"/>
+        <service name="ServiceJAXB">
+        	<interface.java interface="org.oasisopen.sca.test.ServiceJAXB"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>    
+
+</composite>

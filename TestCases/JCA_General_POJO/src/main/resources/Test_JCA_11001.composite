@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that a Java interface which does not have @WebService annotation 
+ which is mapped to WSDL by an SCA runtime is treated as if it did contain a 
+ @WebService annotation
+-->
+<!-- 
+ The design of this test is based on using a component with a service which is exposed as
+ a Web service using <binding.ws/>.
+ The component implementation uses a Java interface for the service which does not have a @WebService annotation
+ but the component configuration uses a WSDL interface in its configuration of the service which was produced 
+ from a version of the Java interface which DID contain a @WebService annotation, using the standard JAXWS tooling
+ present in the JDK.  The test is checking that the SCA runtime regards these two interfaces as compatible and
+ allows invocations of the service.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_11001">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_11001Component1/Service1"/>
+        <property name="testName">JCA_11001</property>
+    </component>
+
+    <component name="TEST_JCA_11001Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl2"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TEST_JCA_11001Component2/Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>
+    </component>     
+ 
+ 	<!-- Component with a service exposed using <binding.ws/>, where the component configuration for
+ 	     the service interface uses a WSDL generated from a Java interface containing @WebService, but
+ 	     the implementation uses a Java interface without a @WebService annotation -->
+	<component name="TEST_JCA_11001Component2">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+            <interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(service1ImplWS)"/>
+            <binding.ws/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>     
+</composite>
