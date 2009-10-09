@@ -6,6 +6,7 @@
  *   
 -->
 <!--
+ JCA-TA-10011
  Tests that the runtime raises an error when an @Property annotated field is marked as final.
   -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"

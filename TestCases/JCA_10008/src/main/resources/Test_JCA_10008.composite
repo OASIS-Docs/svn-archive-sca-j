@@ -6,6 +6,7 @@
  *   
 -->
 <!--
+ JCA-TA-10009
  Tests that the runtime raises an error when an @Init method has a non-void return and
  parameters.
   -->

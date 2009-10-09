@@ -6,6 +6,7 @@
  *   
 -->
 <!--
+ JCA-TA-10012
  Tests that @Property specifies a name when used with @Constructor.
   -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"

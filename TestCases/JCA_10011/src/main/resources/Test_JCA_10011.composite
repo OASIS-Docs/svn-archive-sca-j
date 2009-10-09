@@ -6,6 +6,7 @@
  *   
 -->
 <!--
+ JCA-TA-10013
  Tests that @Property is not required=true when used with @Constructor.
   -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"

@@ -6,6 +6,7 @@
  *   
 -->
 <!--
+ JCA-TA-10005
  Tests that @Constructor works correctly with annotated parameters.
   -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
