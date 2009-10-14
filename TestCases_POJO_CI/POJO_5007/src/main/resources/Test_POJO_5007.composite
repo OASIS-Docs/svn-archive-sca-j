@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that where a POJO implementation has no constructor annotated with @Constructor and no constructor 
+ with all its parameters either annotated with @Property or annotated with @Reference, but it has a no-arg constructor, 
+ that the no-arg constructor is invoked when the implementation class is instantiated
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_POJO_5007">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_5007Component1/Service1"/>
+        <property name="testName">POJO_5007</property>
+    </component>
+
+    <!-- Component with an implementation class that has 2 constructors not annotated with @Constructor but
+         where all the parameters are annotated with either @Property or with @Reference -->
+    <component name="TEST_POJO_5007Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1MultipleAnnotatedConstructorsImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <property name="secondProperty">aValue</property>
+        <property name="thirdProperty">aValue</property>
+    </component> 
+
+</composite>
