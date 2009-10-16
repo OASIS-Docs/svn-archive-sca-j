@@ -13,20 +13,22 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_8009_TestCase
- * Tests that policySets cannot be used on fields which are not references.
- *  
- * This testcase is expected to fail
+ * TTests that a POJO implementation with a @Property annotation which annotates a setter method 
+ * and the setter method parameter has a type which is not an array or a collection type has a 
+ * componentType <property/> element with @name set to the JavaBeans property name derived from 
+ * the name of the setter method and has @type set to the JAXB mapping of the parameter of the 
+ * setter method
  */
 public class POJO_8009_TestCase extends BaseJAXWSTestCase {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
-    	config.testName 		 = this.getClass().getSimpleName().substring(0, 8);
+    	config.testName 		 = "POJO_8009";
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "exception";
+    	config.output[0] 		 = "POJO_8009 request service1 operation1 invoked 2002.09.13 09:00:00";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_8009", "POJO_General" + _Lang };
+    	config.contributionNames = new String[] { "POJO_General" };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }

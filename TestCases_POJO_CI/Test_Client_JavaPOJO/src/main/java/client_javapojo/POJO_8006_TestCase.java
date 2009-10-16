@@ -13,22 +13,20 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_8006_TestCase
- * Tests that intent annotations are merged together (unioned) when present on the same 
- * Java element.  In this testcase, two mutually exclusive intents are placed on the
- * same Java element. When the runtime correctly merges them, an error should result.
- *
- * This testcase is expected to fail
+ * Tests that where a POJO implementation class has a @Reference annotation with the @name parameter, 
+ * that the componentType of the implementation has a <reference/> element with its @name attribute 
+ * set to the value of the @name parameter of the @Reference annotation
  */
 public class POJO_8006_TestCase extends BaseJAXWSTestCase {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
-    	config.testName 		 = this.getClass().getSimpleName().substring(0, 8);
+    	config.testName 		 = "POJO_8006";
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "exception";
+    	config.output[0] 		 = "POJO_8006 request service1 operation1 invoked service2 operation1 invoked";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_8006","POJO_General" + _Lang };
+    	config.contributionNames = new String[] { "POJO_General" };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }

@@ -14,7 +14,7 @@
         <relativePath>../pom.xml</relativePath>
 	</parent>
 	<artifactId>POJO_xxxx</artifactId>
-	<name>OASIS Java CAA TestCases - Contribution POJO_xxxx</name>
+	<name>OASIS Java POJO CI TestCases - Contribution POJO_xxxx</name>
 	<packaging>jar</packaging>
 
 	<dependencies>

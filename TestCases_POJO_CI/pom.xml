@@ -21,6 +21,9 @@
         <module>POJO_5005</module>
         <module>POJO_5006</module>
         <module>POJO_5007</module>
+        <module>POJO_8002</module>
+        <module>POJO_8003</module>
+        <module>POJO_8008</module>
         <module>POJO_General</module>
         <module>Test_Client_JavaPOJO</module>
     </modules>

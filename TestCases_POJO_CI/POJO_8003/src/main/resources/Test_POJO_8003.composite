@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that an SCA POJO implementation with an @Requires annotation on the class and a @Service annotation, 
+ has a <service/> element in its componentType which has a @requires attribute containing the set of intents 
+ contained in the @Requires annotation
+-->
+<!-- 
+ The design principle of this testcase is that the implementation has a @Requires annotation with an intent
+ which is mutually exclusive with an intent which is in the @requires attribute of the <service/> element of
+ the component using the implementation, which should cause an error to be thrown
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_POJO_8003">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_8003Component1/Service1"/>
+        <property name="testName">POJO_8003</property>
+    </component>
+
+    <!-- Component which has an @Requires annotation containing the propagatesTransaction intent while the
+         <component/> <service/> has an @requires attribute containing the suspendsTransaction intent which is
+         mutually exclusive - this should cause an error -->
+    <component name="TEST_POJO_8003Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1WithIntentImpl"/>
+        <service name="Service1" requires="suspendsTransaction">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component> 
+
+</composite>

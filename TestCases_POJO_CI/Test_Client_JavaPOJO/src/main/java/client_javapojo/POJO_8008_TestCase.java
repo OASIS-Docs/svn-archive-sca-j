@@ -13,22 +13,20 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_8008_TestCase
- * Tests that intent policySets cannot be used on methods which are not reference
- * setter methods.
-
- *  
- * This testcase is expected to fail
+ * Tests that where a POJO implementation has a @Reference annotation which annotates a field which 
+ * also has a @Requires annotation that the componentType of the implementation as a <reference/> 
+ * element with a @requires attribute set to the value of the @Requires annotation
  */
 public class POJO_8008_TestCase extends BaseJAXWSTestCase {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
-    	config.testName 		 = this.getClass().getSimpleName().substring(0, 8);
+    	config.testName 		 = "POJO_8008";
     	config.input 		 	 = "request";
     	config.output[0] 		 = "exception";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_8008", "POJO_General" + _Lang };
+    	config.contributionNames = new String[] { "POJO_8008", "POJO_General" };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }

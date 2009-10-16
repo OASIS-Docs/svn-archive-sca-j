@@ -13,7 +13,9 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_8003_TestCase
- * Tests that intent annotations cannot be used on fields which are not references.
+ * Tests that an SCA POJO implementation with an @Requires annotation on the class and a @Service annotation, 
+ * has a <service/> element in its componentType which has a @requires attribute containing the set of intents 
+ * contained in the @Requires annotation
  *  
  * This testcase is expected to fail
  */
@@ -21,12 +23,12 @@ public class POJO_8003_TestCase extends BaseJAXWSTestCase {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
-    	config.testName 		 = this.getClass().getSimpleName().substring(0, 8);
+    	config.testName 		 = "POJO_8003";
     	config.input 		 	 = "request";
     	config.output[0] 		 = "exception";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_8003", "POJO_General" + _Lang };
+    	config.contributionNames = new String[] { "POJO_8003", "POJO_General" };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }

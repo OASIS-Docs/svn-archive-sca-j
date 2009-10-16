@@ -13,21 +13,21 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_8002_TestCase
- * Tests that intent annotations cannot be used on methods which are not reference
- * setter methods.
- *  
- * This testcase is expected to fail
+ * Tests that when a POJO implementation class has a @Service annotation with a single interface class 
+ * in its value attribute and no name attribute, that its componentType has a <service/> subelement 
+ * with an <interface.java/> subelement with the @interface attribute set to the fully qualified name 
+ * of the interface class in the @Service annotation
  */
 public class POJO_8002_TestCase extends BaseJAXWSTestCase {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
-    	config.testName 		 = this.getClass().getSimpleName().substring(0, 8);
+    	config.testName 		 = "POJO_8002";
     	config.input 		 	 = "request";
     	config.output[0] 		 = "exception";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_8002", "POJO_General" + _Lang };
+    	config.contributionNames = new String[] { "POJO_8002", "POJO_General" };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }

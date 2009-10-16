@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that when a POJO implementation class has a @Service annotation with a single interface 
+ class in its value attribute and no name attribute, that its componentType has a <service/> 
+ subelement with an <interface.java/> subelement with the @interface attribute set to the fully 
+ qualified name of the interface class in the @Service annotation
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_POJO_8002">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_8002Component1/Service1Superset"/>
+        <property name="testName">POJO_8002</property>
+    </component>
+
+    <!-- Component which has a @Service annotation with a single interface class in its value attribute -->
+    <component name="TEST_POJO_8002Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1SupersetImpl"/>
+        <service name="Service1Superset">
+            <!-- This interface declaration only uses the simple name of the interface and not the fully
+                 qualified form - as a result it should fail to match the interface declared in the
+                 componentType of the implementation -->
+        	<interface.java interface="Service1Superset"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component> 
+
+</composite>

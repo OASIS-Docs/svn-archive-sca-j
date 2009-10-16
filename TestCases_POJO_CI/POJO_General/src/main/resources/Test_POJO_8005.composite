@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that where a POJO implementation class has no @Service annotations and does not implement 
+ an interface class which is annotated with @Remotable, that the componentType of the implementation 
+ has a single <service/> element with @name set to the simple name of the implementation class and 
+ an <interface.java/> sublement with @interface set to the fully qualified name of the implementation class
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_POJO_8005">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_8005Component1/plainClassImpl"/>
+        <property name="testName">POJO_8005</property>
+    </component>
+
+    <!-- Component with an implementation which has no @Service annotation and which does not implement
+         an interface class that has a @Remotable annotation -->
+    <component name="TEST_POJO_8005Component1">
+        <implementation.java class="org.oasisopen.sca.test.plainClassImpl"/>
+        <service name="plainClassImpl">
+        	<interface.java interface="org.oasisopen.sca.test.plainClassImpl"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component> 
+
+</composite>

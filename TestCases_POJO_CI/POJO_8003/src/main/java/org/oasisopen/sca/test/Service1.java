@@ -9,18 +9,18 @@ package org.oasisopen.sca.test;
 import org.oasisopen.sca.annotation.Remotable;
 
 /**
- * A remotable service interface containing 1 operation with a (Java) mutable parameter
+ * A test service interface
  * @author MikeEdwards
  *
  */
 @Remotable
-public interface Service4 {
+public interface Service1 {
 	
 	/**
-	 * Method 1 for invoking testcase service
+	 * Method for invoking testcase service
 	 * @param input - input parameter(s) as a String
 	 * @return - output data as a String
 	 */
-	public String operation1( StringBuffer input );
-	
+	public String operation1( String input );
+
 }

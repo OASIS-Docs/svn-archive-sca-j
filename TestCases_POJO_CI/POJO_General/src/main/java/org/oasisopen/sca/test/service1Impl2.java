@@ -15,7 +15,6 @@ import org.oasisopen.sca.test.Service1;
  * 1 service with interface Service1,
  * 1 reference (1..1) with interface Service1
  * reference gets called when service1 operation1 is invoked
- * @author MikeEdwards
  *
  */
 @Service(Service1.class)

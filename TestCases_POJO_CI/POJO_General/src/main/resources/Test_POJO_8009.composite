@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that a POJO implementation with a @Property annotation which annotates a setter method and 
+ the setter method parameter has a type which is not an array or a collection type has a componentType 
+ <property/> element with @name set to the JavaBeans property name derived from the name of the setter 
+ method and has @type set to the JAXB mapping of the parameter of the setter method
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+           name="TEST_POJO_8009">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_8009Component1/Service1"/>
+        <property name="testName">POJO_8009</property>
+    </component>
+
+    <!-- Component with an implementation which has a @Property annotation on a setter method -->
+    <component name="TEST_POJO_8009Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1PropertySetterImpl"/>
+        <service name="Service1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <property name="dateProperty" type="xsd:dateTime">2002-09-13T09:00:00</property>
+    </component> 
+
+</composite>
