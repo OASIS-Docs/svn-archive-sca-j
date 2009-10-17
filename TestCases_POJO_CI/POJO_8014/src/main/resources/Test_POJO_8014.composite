@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that a POJO implementation class with 2 setter methods annotated with @Reference have unique 
+ JavaBeans property names for the methods
+
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+           xmlns:sca="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           name="TEST_POJO_8014">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_8014Component1/Service1"/>
+        <property name="testName">POJO_8014</property>
+    </component>
+
+    <!-- Component with an implementation which has 2 setter methods which are annotated with @Reference but which
+         have the *same* Javabeans property name -->
+    <component name="TEST_POJO_8014Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1DupReferenceSettersImpl"/>
+        <service name="Service1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component>
+</composite>
