@@ -22,7 +22,7 @@ import org.oasisopen.sca.test.Service1;
  * @author Dave Booz
  *
  */
-@Service(interfaces={Service1.class, Unmappable.class})
+@Service({Service1.class, Unmappable.class})
 public class unmappableServiceImpl implements Service1, Unmappable {
 
 	@Property
