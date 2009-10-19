@@ -27,7 +27,7 @@ public class JCA_11007_TestCase extends BaseJAXWSTestCase {
     	config.output[0] 		 = "JCA_11007 request service1 operation1 invoked service2 operation1 invoked";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "JCA_General" + _Lang };
+    	config.contributionNames = new String[] { "JCA_11007", "JCA_General" + _Lang };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }
