@@ -18,7 +18,7 @@ import org.oasisopen.sca.test.Service1Superset;
  * This class has a @Service annotation with a list of Service interface classes and a list of names, but
  * the size of the interface class list is different from the size of the names list
  */
-@Service({Service1.class, Service1Superset.class}, names={"Service1", "AnotherService", "YetAnotherService"})
+@Service(value={Service1.class, Service1Superset.class}, names={"Service1", "AnotherService", "YetAnotherService"})
 public class serviceNamesMismatchImpl implements Service1 {
 
 	@Property
