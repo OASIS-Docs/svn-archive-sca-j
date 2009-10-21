@@ -14,7 +14,7 @@ import testClient.TestInvocation;
 /**
  * Client for JCA_4002_TestCase
  * Tests that where a stateless Java implementation throws an exception from its Constructor 
- * method, that the implementation transitions to the Terminatiing state
+ * method, that the implementation transitions to the Terminating state
  */
 public class JCA_4002_TestCase extends BaseJAXWSTestCase {
 
