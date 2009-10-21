@@ -7,7 +7,7 @@
 -->
 <!--
  Tests that where a stateless Java implementation throws an exception from its 
- Constructor method, that the implementation transitions to the Terminatiing state
+ Constructor method, that the implementation transitions to the Terminating state
 -->
 <!-- 
    
@@ -43,7 +43,7 @@
     </component>     
 
     <!-- Component which has a STATELESS Java implementation which goes through all the
-         lifecycles stages and which throws an exception at a point indicated via an SCA
+         lifecycle stages and which throws an exception at a point indicated via an SCA
          property.  It produces a complete report of the stages it completed, in order -->
     <component name="TEST_JCA_4002LifecycleComponent">
         <implementation.java class="org.oasisopen.sca.test.service1LifecycleExceptionsImpl"/>

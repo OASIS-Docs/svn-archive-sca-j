@@ -63,7 +63,7 @@ public class service1LifecycleExceptionsImpl implements Service1 {
 			                                @Reference(name="uninitRef") Service1 uninitRefParm ) throws Exception {
 		if( exceptionParm != null ) exceptionPoint = exceptionParm;
 		if( serviceNameParm != null ) serviceName = serviceNameParm;
-		//if( uninitRefParm != null ) uninitRef = uninitRefParm;
+		if( uninitRefParm != null ) uninitRef = uninitRefParm;
 		dataStore = dataStoreParm;
 		
 		lifecycleState = Lifecycle.Constructing;
