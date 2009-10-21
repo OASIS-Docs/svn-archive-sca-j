@@ -23,6 +23,8 @@
         <module>JCA_0000</module>
         <module>JCA_2001</module>
         <module>JCA_2002</module>
+        <module>JCA_2003</module>
+        <module>JCA_2004</module>
         <module>JCA_3001</module>
         <module>JCA_3002</module>
         <module>JCA_3003</module>
@@ -62,6 +64,10 @@
         <module>JCA_10050</module>
         <module>JCA_10051</module>
         <module>JCA_10052</module>
+        <module>JCA_11005</module>
+        <module>JCA_11006</module>
+        <module>JCA_11007</module>
+        <module>JCA_11008</module>
         <module>JCA_General_POJO</module>
         <module>Test_Client_JavaCAA</module>
     </modules>
