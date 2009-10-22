@@ -25,7 +25,7 @@ public class JCA_4004_TestCase extends BaseJAXWSTestCase {
     	config.input 		 	 = "request";
     	config.output[0] 		 = "JCA_4004 request Constructing" + 
     	                           " property1 injected reference1 injected property2 injected reference2 injected" + 
-    	                           " Init invoked  calling uninitialized service ServiceUnavailable exception received Init completed" +
+    	                           " Init invoked calling uninitialized service ServiceUnavailable exception received Init completed" +
     	                           " serviceLifecycle operation1 invoked" +
     	                           " service1 operation1 invoked service2 operation1 invoked service3 operation1 invoked" +
     	                           " prop1 prop2 prop3" +
