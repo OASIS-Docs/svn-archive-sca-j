@@ -30,7 +30,7 @@ public class POJO_9004_TestCase extends BaseJAXWSTestCase {
     	                           " ContributionC";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_9004", "ContributionB", "ContributionC", "POJO_General" };
+    	config.contributionNames = new String[] { "POJO_9004", "POJO_ContributionB", "POJO_ContributionC", "POJO_General" };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }

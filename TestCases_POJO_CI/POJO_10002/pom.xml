@@ -13,8 +13,8 @@
         <version>1.0</version>
         <relativePath>../pom.xml</relativePath>
 	</parent>
-	<artifactId>ContributionB</artifactId>
-	<name>OASIS Java POJO CI TestCases - Contribution ContributionB</name>
+	<artifactId>POJO_10002</artifactId>
+	<name>OASIS Java POJO CI TestCases - Contribution POJO_10002</name>
 	<packaging>jar</packaging>
 
 	<dependencies>

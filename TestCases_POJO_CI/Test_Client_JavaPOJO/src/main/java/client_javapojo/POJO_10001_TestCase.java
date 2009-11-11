@@ -13,22 +13,20 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_10001_TestCase
- * Tests that Java annotations are not used in improper locations. This testcase
- * has an @Property annotation on a method parameter where the method is not a
- * constructor.
- *  
- * This testcase is expected to fail
+ * Tests that where an sca-contribution.xml file contains multiple <import.java/> elements, 
+ * that the value of the @package attribute of each element is unique across all the 
+ * <import.java/> elements
  */
 public class POJO_10001_TestCase extends BaseJAXWSTestCase {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
-    	config.testName 		 = this.getClass().getSimpleName().substring(0, 9);
+    	config.testName 		 = "POJO_10001";
     	config.input 		 	 = "request";
     	config.output[0] 		 = "exception";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_10001" , "POJO_General" + _Lang };
+    	config.contributionNames = new String[] { "POJO_10001" , "POJO_General" };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }

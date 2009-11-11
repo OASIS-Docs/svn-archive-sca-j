@@ -31,6 +31,10 @@
         <module>POJO_9003</module>
         <module>POJO_9004</module>
         <module>POJO_9005</module>
+        <module>POJO_10001</module>
+        <module>POJO_10002</module>
+        <module>POJO_ContributionB</module>
+        <module>POJO_ContributionC</module>
         <module>POJO_General</module>
         <module>Test_Client_JavaPOJO</module>
     </modules>

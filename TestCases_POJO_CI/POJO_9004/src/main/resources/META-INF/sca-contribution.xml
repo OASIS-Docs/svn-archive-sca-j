@@ -10,6 +10,6 @@
 
 	<import namespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"/> 	<!-- Contributions namespace 1 -->
 	<import namespace="http://test.sca.oasisopen.org/"/> 			            	<!-- WSDL namespace -->
-	<import.java package="org.oasisopen.sca.test" location="ContributionC"/>		<!-- Java package - with @location specified -->
+	<import.java package="org.oasisopen.sca.test" location="POJO_ContributionC"/>	<!-- Java package - with @location specified -->
 	
 </contribution>
