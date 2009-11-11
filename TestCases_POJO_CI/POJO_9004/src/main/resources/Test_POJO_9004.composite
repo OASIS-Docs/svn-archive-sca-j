@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that for an <implementation.java/> element in a composite file that specifies the name of a Java POJO class 
+ in its @class attribute, where a Java class of that fully qualified name exists a) in the same contribution (A) 
+ as the composite file b) in two other contributions in the Domain (B & C), both of which export the namespace 
+ of the Java class and where contribution A imports the namespace with <import.java/> specifying @location 
+ referencing only one of the Contributions (C) that the Java class is loaded from Contribution C.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_POJO_9004">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_9004Component1/Service1" />
+        <property name="testName">POJO_9004</property>
+    </component>
+    
+    <!-- Component which has a <implementation.java/> subelement with an implementation class that
+         should be imported from a second contribution -->
+    <component name="TEST_POJO_9004Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1ContributionImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component> 
+
+</composite>

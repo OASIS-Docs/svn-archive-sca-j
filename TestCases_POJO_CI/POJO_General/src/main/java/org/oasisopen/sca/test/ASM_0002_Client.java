@@ -19,7 +19,7 @@ import org.oasisopen.sca.test.TestInvocation;
  * @author MikeEdwards
  *
  */
-@Service(TestInvocation.class)
+@Service({TestInvocation.class})
 public class ASM_0002_Client implements org.oasisopen.sca.test.TestInvocation {
 	
 	@Property

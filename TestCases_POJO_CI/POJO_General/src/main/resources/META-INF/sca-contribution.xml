@@ -9,7 +9,8 @@
 <contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903">
 
 	<export namespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"/> 	<!-- Contributions namespace 1 -->
-	<export namespace="http://test.sca.oasisopen.org/"/> 			            <!-- WSDL namespace -->
-	<export.java package="org.oasisopen.sca.test"/> 				      <!-- Java package -->
+	<export namespace="http://test.sca.oasisopen.org/"/> 			            	<!-- WSDL namespace -->
+	<export.java package="org.oasisopen.sca.test"/> 				      			<!-- Java package -->
+	<export.java package="org.oasisopen.sca.test.x"/> 				      			<!-- Java extension package -->
 	
 </contribution>
