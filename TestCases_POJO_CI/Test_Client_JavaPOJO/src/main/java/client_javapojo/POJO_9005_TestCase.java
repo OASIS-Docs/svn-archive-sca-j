@@ -13,24 +13,26 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_9005_TestCase
- * Tests that if an invocation of the getRequestContext() method of the ComponentContext API 
- * is made during the execution of a Java business method of a callback operation on the same 
- * Java thread used to invoke the business method, then a non-null value is returned for the RequestContext
+ * Tests that for an <implementation.java/> element in a composite file that specifies the name of a Java POJO 
+ * class in its @class attribute, where a Java class of that fully qualified name exists a) in the same 
+ * contribution (A) as the composite file b) in two other contributions in the Domain (B & C), both of which 
+ * export the namespace of the Java class and where contribution A has a classpath declaration in the archive 
+ * manifest of Contribution A which references the class in Contribution A, that the Java class is loaded from 
+ * Contribution A.
  */
 public class POJO_9005_TestCase extends BaseJAXWSTestCase {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
     	config.testName 		 = this.getClass().getSimpleName().substring(0, 8);
+    	config.testName 		 = "POJO_9005";
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "POJO_9005 request serviceComposite1 operation1 invoked" +
-                                   " callbackService operation1 invoked" + 
-                                   " serviceComposite1 callback1 invoked" + 
-                                   " RequestContext - serviceName:" + 
-                                   " reference1";
+    	config.output[0] 		 = "POJO_9005 request service1 operation1 invoked" +
+    	                           " ContributionA";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_General" + _Lang };
+    	config.contributionNames = new String[] { "POJO_9005", "ContributionB", "ContributionC", "POJO_General" };
+
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }

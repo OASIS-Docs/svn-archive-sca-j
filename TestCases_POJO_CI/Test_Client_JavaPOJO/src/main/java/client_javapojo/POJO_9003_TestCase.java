@@ -13,21 +13,21 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_9003_TestCase
- * Tests that if an invocation of the getServiceReference() method of the RequestContext API 
- * is made during the execution of a Java business method, then the method returns a ServiceReference 
- * object that represents the service that was invoked
+ * Tests that if an <implementation.java/> element has a @class attribute which references a 
+ * Java POJO implementation class and that class is imported by the contribution containing the composite 
+ * from a second contribution, the version of the class from the second contribution is loaded and used 
+ * even where a version of the same class is available in the contribution containing the composite
  */
 public class POJO_9003_TestCase extends BaseJAXWSTestCase {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
-    	config.testName 		 = this.getClass().getSimpleName().substring(0, 8);
+    	config.testName 		 = "POJO_9003";
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "POJO_9003 request service1 operation1 invoked ServiceReference obtained: " +
-    	                           "service1 checkService operation2 invoked";
+    	config.output[0] 		 = "POJO_9003 request service1 operation1 invoked";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_General" + _Lang };
+    	config.contributionNames = new String[] { "POJO_9003", "POJO_General" };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }

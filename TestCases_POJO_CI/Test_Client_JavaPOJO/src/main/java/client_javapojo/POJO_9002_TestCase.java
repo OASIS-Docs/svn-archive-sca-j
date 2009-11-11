@@ -13,20 +13,20 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_9002_TestCase
- * Tests that if an invocation of the getRequestContext() method of the ComponentContext API 
- * is made during the executing of a Java business method of a service operation on the same 
- * Java thread used to invoke the business method, then a non-null value is returned for the RequestContext
+ * Tests that where a <component/> has an <implementation.java/> subelement with a @class attribute 
+ * that has the fully qualified name of a Java class that is contained in the same contribution as 
+ * the composite file containing the <component/>, that the Java class is found and instantiated
  */
 public class POJO_9002_TestCase extends BaseJAXWSTestCase {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
-    	config.testName 		 = this.getClass().getSimpleName().substring(0, 8);
+    	config.testName 		 = "POJO_9002";
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "POJO_9002 request service1 operation1 invoked RequestContext - serviceName: Service1";
+    	config.output[0] 		 = "POJO_9002 request service1 operation1 invoked";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_General" + _Lang };
+    	config.contributionNames = new String[] { "POJO_General" };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }

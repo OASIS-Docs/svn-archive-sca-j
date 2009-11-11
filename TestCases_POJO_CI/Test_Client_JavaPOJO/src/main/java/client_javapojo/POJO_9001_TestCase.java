@@ -13,20 +13,19 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_9001_TestCase
- * Tests that if an invocation of the getService() method of the ComponentContext API 
- * is made for a reference that is 0..n or 1..n multiplicity, that the caller receives 
- * an IllegalArgumentException
+ * Tests that if an SCA <component/> element has an <implementation.java/> subelement, 
+ * that the <implementation.java/> element conforms to the sca-implementation-java.xsd schema
  */
 public class POJO_9001_TestCase extends BaseJAXWSTestCase {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
-    	config.testName 		 = this.getClass().getSimpleName().substring(0, 8);
+    	config.testName 		 = "POJO_9001";
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "POJO_9001 request invokerService operation1 invoked IllegalArgumentException received";
+    	config.output[0] 		 = "exception";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_General" + _Lang };
+    	config.contributionNames = new String[] { "POJO_9001", "POJO_General" };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }
