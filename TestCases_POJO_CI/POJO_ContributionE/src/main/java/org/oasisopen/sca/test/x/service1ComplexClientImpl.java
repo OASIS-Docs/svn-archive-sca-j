@@ -31,6 +31,8 @@ public class service1ComplexClientImpl implements Service1 {
 	public String operation1(String input) {
  		// Invoke the ServiceComplex1 service
 		ComplexClass complex = new ComplexClass();
+		complex.setValue1("input_data");
+		complex.setValue2(1);
 		String result = reference1.operation1(complex);
 		return serviceName + " operation1 invoked" + " " + result;
 	}

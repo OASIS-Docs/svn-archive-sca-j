@@ -12,6 +12,7 @@
 	<import namespace="http://test.sca.oasisopen.org/"/> 			            	<!-- WSDL namespace -->
 	<import.java package="org.oasisopen.sca.test.z"/> 				      	<!-- Java package #3 -->
 
+	<export namespace="http://docs.oasis-open.org/ns/opencsa/scatests/2009032"/> 	<!-- Contributions namespace 2 -->
 	<export.java package="org.oasisopen.sca.test.x"/> 				      	<!-- Java package #1 -->
 	<export.java package="org.oasisopen.sca.test.y"/> 						<!-- Java package #2 -->
 	

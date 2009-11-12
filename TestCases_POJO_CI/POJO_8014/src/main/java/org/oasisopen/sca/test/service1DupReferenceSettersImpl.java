@@ -20,7 +20,6 @@ import org.oasisopen.sca.test.Service1;
  * is the same - which is an error
  */
 @Service(Service1.class)
-@Requires(ManagedTransaction.MANAGEDTRANSACTION)
 public class service1DupReferenceSettersImpl implements Service1 {
 	
 	@Property

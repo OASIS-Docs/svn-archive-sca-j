@@ -11,7 +11,20 @@ package org.oasisopen.sca.test.z;
  */
 public class ComplexClass {
 	
-	private String    value1;
-	private int		value2;
+	private String   	value1;
+	private int			value2;
+	
+	public void setValue2(int value2) {
+		this.value2 = value2;
+	}
+	public int getValue2() {
+		return value2;
+	}
+	public void setValue1(String value1) {
+		this.value1 = value1;
+	}
+	public String getValue1() {
+		return value1;
+	}
 
 }

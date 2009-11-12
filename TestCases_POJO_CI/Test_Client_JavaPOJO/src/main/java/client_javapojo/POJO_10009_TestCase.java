@@ -13,20 +13,20 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_10009_TestCase
- * Tests that the runtime raises an error when an @Property annotated field is marked as final.
- *  
- * This testcase is expected to fail
+ * Tests that the thread context classloader of the thread used to invoke an operation 
+ * of a Java POJO component implementation is the class loader of the contribution that 
+ * contains the POJO implementation class.
  */
 public class POJO_10009_TestCase extends BaseJAXWSTestCase {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
-    	config.testName 		 = this.getClass().getSimpleName().substring(0, 9);
+    	config.testName 		 = "POJO_10009";
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "exception";
+    	config.output[0] 		 = "POJO_10009 request service1 operation1 invoked thread context classloader is correct";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_10009" , "POJO_General" + _Lang };
+    	config.contributionNames = new String[] { "POJO_General" };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }

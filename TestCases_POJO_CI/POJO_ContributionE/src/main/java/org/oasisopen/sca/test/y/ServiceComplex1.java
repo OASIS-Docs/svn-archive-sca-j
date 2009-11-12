@@ -10,8 +10,9 @@ import org.oasisopen.sca.annotation.Remotable;
 import org.oasisopen.sca.test.z.ComplexClass;
 
 /**
- * A service interface with an operation which uses a Java class 
- * as input parameter
+ * A service interface with:
+ * 1) operation which uses a Java class as input parameter
+ * 2) operation which has a void input parameter
  */
 @Remotable
 public interface ServiceComplex1 {
@@ -22,5 +23,11 @@ public interface ServiceComplex1 {
 	 * @return - output data as a String
 	 */
 	public String operation1( ComplexClass input );
+	
+	/**
+	 * Second method for invoking testcase service
+	 * @return - output data as a String
+	 */
+	public String operation2( );
 
 }

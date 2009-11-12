@@ -27,8 +27,12 @@ public class serviceComplex1Impl implements ServiceComplex1 {
 	public String serviceName = "service1";
 	
 	/**
-	 * Operation which checks the classloaders of this class, the service interface class
-	 * and the input parameter class
+	 * Operation which checks the 3 classloaders of:
+	 * 1) this class
+	 * 2) the service interface class
+	 * 3) the input parameter class
+	 * @return - a String containing a reponse meessage which depends on the relationships
+	 * of the 3 classloaders
 	 */
 	public String operation1(ComplexClass input) {
 		String msg1 = " Service interface classloader same as Impl class classloader";
@@ -39,6 +43,15 @@ public class serviceComplex1Impl implements ServiceComplex1 {
 		if( cl1 != cl2 ) msg1 = " Service interface classloader not same as Impl class classloader";
 		if( cl1 == cl3 ) msg2 = " ComplexClass classloader is the same as Impl class classloader";
 		return serviceName + " operation1 invoked" + msg1 + msg2;
+	}
+	
+	/**
+	 * Operation which returns the hashcode of the classloader used to load this class
+	 * @return
+	 */
+	public String operation2() {
+		ClassLoader cl1 = this.getClass().getClassLoader();
+		return String.valueOf( cl1.hashCode() );
 	}
 
 }

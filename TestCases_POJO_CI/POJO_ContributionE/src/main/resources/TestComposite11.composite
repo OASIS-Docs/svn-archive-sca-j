@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Composite wrapper for the service1Complex1Impl implementation
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/2009032"
+           name="TestComposite11">
+           
+	<service name="ServiceComplex1" promote="TestComposite1Component2/ServiceComplex1">
+		<interface.java interface="org.oasisopen.sca.test.y.ServiceComplex1"/>
+	</service>
+	
+	<property name="serviceName" type="string"/>
+
+    <!-- Component which tests classloaders -->
+    <component name="TestComposite1Component2">
+        <implementation.java class="org.oasisopen.sca.test.x.serviceComplex1Impl"/>
+        <service name="ServiceComplex1">
+            <interface.java interface="org.oasisopen.sca.test.y.ServiceComplex1"/>
+        </service>
+        <property name="serviceName" source="$serviceName"/>
+    </component> 
+</composite>
