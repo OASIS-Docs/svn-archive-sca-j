@@ -13,21 +13,23 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_10003_TestCase
- * Tests that Java annotations are not used on static fields. This testcase
- * has an @Property annotation on a static field.
- *  
- * This testcase is expected to fail
+ * Tests that where a contribution A contains a component with an implementation from a 
+ * Java package not found in contribution A and where the sca-contribution.xml has an 
+ * <import.java/> for that package with a @location attribute pointing at a contribution B 
+ * and contribution B both contains classes for that Java package and also exports that 
+ * package, that the classes from contribution B satisfy the import from contribution A 
+ * and that the component is instantiated.
  */
 public class POJO_10003_TestCase extends BaseJAXWSTestCase {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
-    	config.testName 		 = this.getClass().getSimpleName().substring(0, 9);
+    	config.testName 		 = "POJO_10003";
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "exception";
+    	config.output[0] 		 = "POJO_10003 request service1 operation1 invoked ContributionB";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_10003" , "POJO_General" + _Lang };
+    	config.contributionNames = new String[] { "POJO_10003" , "POJO_ContributionB" , "POJO_General" };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }

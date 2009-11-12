@@ -13,7 +13,8 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_10005_TestCase
- * Tests that @Constructor works correctly with annotated parameters.
+ * Tests that where a contribution has an sca-contribution.xml file with multiple 
+ * <export.java/> elements, that the @package attribute value of each element is unique
  *  
  * This testcase is expected to succeed
  */
@@ -21,12 +22,12 @@ public class POJO_10005_TestCase extends BaseJAXWSTestCase {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
-    	config.testName 		 = this.getClass().getSimpleName().substring(0, 9);
+    	config.testName 		 = "POJO_10005";
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "POJO_10005 request service1 operation1 invoked";
+    	config.output[0] 		 = "exception";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
-    	config.contributionNames = new String[] { "POJO_General" + _Lang };
+    	config.contributionNames = new String[] { "POJO_10005", "POJO_General" };
     	config.serviceInterface  = TestInvocation.class;
     	return config;
     }

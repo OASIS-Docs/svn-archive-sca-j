@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that where a contribution A contains a component with an implementation from a Java package 
+ not found in contribution A and where the sca-contribution.xml has an <import.java/> for that package 
+ with a @location attribute pointing at a contribution B and contribution B both contains classes for 
+ that Java package and also exports that package, that the classes from contribution B satisfy the 
+ import from contribution A and that the component is instantiated.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_POJO_10003">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_10003Component1/Service1" />
+        <property name="testName">POJO_10003</property>
+    </component>
+    
+    <!-- Component which is a client to the component with the stateless implementation 
+         and which invokes the reference to that component multiple times in parallel -->
+    <component name="TEST_POJO_10003Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1ContributionImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component> 
+
+</composite>

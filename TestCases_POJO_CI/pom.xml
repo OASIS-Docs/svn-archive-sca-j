@@ -33,6 +33,10 @@
         <module>POJO_9005</module>
         <module>POJO_10001</module>
         <module>POJO_10002</module>
+        <module>POJO_10003</module>
+        <module>POJO_10004</module>
+        <module>POJO_10005</module>
+        <module>POJO_10006</module>
         <module>POJO_ContributionB</module>
         <module>POJO_ContributionC</module>
         <module>POJO_General</module>
