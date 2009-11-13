@@ -21,7 +21,7 @@ public class POJO_2002_TestCase extends BaseJAXWSTestCase {
     	TestConfiguration config = new TestConfiguration();
     	config.testName 		 = "POJO_2002";
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "POJO_2002 request service1 parallel service invocation successful";
+    	config.output[0] 		 = "POJO_2002 request service1 operation1 invoked";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
     	config.contributionNames = new String[] { "POJO_General" };

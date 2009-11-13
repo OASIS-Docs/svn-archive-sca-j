@@ -8,7 +8,7 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 
 @RunWith(Suite.class)
-@Suite.SuiteClasses( { client_javapojo.POJO_2001_TestCase.class,
+@Suite.SuiteClasses( { 
 client_javapojo.POJO_2001_TestCase.class,
 client_javapojo.POJO_2002_TestCase.class,
 client_javapojo.POJO_2003_TestCase.class,
