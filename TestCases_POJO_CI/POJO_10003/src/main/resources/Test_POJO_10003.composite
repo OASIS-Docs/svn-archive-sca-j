@@ -27,8 +27,8 @@
         <property name="testName">POJO_10003</property>
     </component>
     
-    <!-- Component which is a client to the component with the stateless implementation 
-         and which invokes the reference to that component multiple times in parallel -->
+    <!-- Component which has an implementation which reports the name of the contribution
+         from which it is loaded -->
     <component name="TEST_POJO_10003Component1">
         <implementation.java class="org.oasisopen.sca.test.service1ContributionImpl"/>
         <service name="Service1">
