@@ -59,7 +59,7 @@
 
     <!-- Component which is implemented by a composite that is imported from a seconds contribution -->
     <component name="TEST_POJO_10008Component2">
-        <implementation.composite name="test2:TestComposite1"/>
+        <implementation.composite name="test2:TestComposite11"/>
         <service name="ServiceComplex1">
             <interface.java interface="org.oasisopen.sca.test.y.ServiceComplex1"/>
         </service>
