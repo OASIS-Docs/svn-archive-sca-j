@@ -10,8 +10,8 @@
 <contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903">
 
 	<import namespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"/> 	<!-- Contributions namespace 1 -->
-	<import namespace="http://test.sca.oasisopen.org/"/> 			            <!-- WSDL namespace -->
-	<import.java package="org.oasisopen.sca.test" location="POJO_General"/> 	<!-- Java package 1 -->
-	<import.java package="org.oasisopen.sca.test" location="POJO_5007"/> 		<!-- Java package 2 -->
+	<import namespace="http://test.sca.oasisopen.org/"/> 			            	<!-- WSDL namespace -->
+	<import.java package="org.oasisopen.sca.test" location="POJO_General"/> 		<!-- Java package 1 -->
+	<import.java package="org.oasisopen.sca.test" location="POJO_ContributionD"/> 	<!-- Java package 2 -->
 	
 </contribution>
