@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -20,7 +20,7 @@ import testClient.TestInvocation;
  * <import.java/> specifying @location referencing only one of the Contributions (C) that the Java class is 
  * loaded from Contribution C.
  */
-public class POJO_9004_TestCase extends BaseJAXWSTestCase {
+public class POJO_9004_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -16,7 +16,7 @@ import testClient.TestInvocation;
  * JCA-TA-6002POJO implementation annotated with @Scope("COMPOSITE") runs with the 
  * operational characteristics of a COMPOSITE scoped implementation.
  */
-public class POJO_6002_TestCase extends BaseJAXWSTestCase {
+public class POJO_6002_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

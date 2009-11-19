@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -17,7 +17,7 @@ import testClient.TestInvocation;
  * the annotation annotates a field with an interface type, that the componentType of the implementation 
  * has a <reference/> element with @multiplicity set to "0..1"
  */
-public class POJO_8007_TestCase extends BaseJAXWSTestCase {
+public class POJO_8007_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

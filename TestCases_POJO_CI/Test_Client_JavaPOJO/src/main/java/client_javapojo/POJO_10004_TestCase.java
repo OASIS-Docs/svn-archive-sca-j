@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -21,7 +21,7 @@ import testClient.TestInvocation;
  * The testcase is setup so that the imported version of Y does NOT match the version in the uses clause of
  * the export of X with the result that test should fail
  */
-public class POJO_10004_TestCase extends BaseJAXWSTestCase {
+public class POJO_10004_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

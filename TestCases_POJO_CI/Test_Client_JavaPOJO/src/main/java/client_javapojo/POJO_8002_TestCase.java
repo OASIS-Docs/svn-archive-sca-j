@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -18,7 +18,7 @@ import testClient.TestInvocation;
  * with an <interface.java/> subelement with the @interface attribute set to the fully qualified name 
  * of the interface class in the @Service annotation
  */
-public class POJO_8002_TestCase extends BaseJAXWSTestCase {
+public class POJO_8002_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

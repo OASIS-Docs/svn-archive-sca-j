@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -17,7 +17,7 @@ import testClient.TestInvocation;
  * also has a @Requires annotation that the componentType of the implementation as a <reference/> 
  * element with a @requires attribute set to the value of the @Requires annotation
  */
-public class POJO_8008_TestCase extends BaseJAXWSTestCase {
+public class POJO_8008_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

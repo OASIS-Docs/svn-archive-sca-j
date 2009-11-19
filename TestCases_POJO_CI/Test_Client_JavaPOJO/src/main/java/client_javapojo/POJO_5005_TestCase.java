@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -17,7 +17,7 @@ import testClient.TestInvocation;
  * with all its parameters either annotated with @Property or annotated with @Reference and does not have 
  * a no-arg constructor, that no constructor is invoked and an error is thrown by the SCA runtime
  */
-public class POJO_5005_TestCase extends BaseJAXWSTestCase {
+public class POJO_5005_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -37,7 +37,7 @@ import testClient.TestInvocation;
  * a) the hashcode of the classloader for its implementation class (should be different)
  * b) the hashcode of the classloader for the service interface class (should be the same)
  */
-public class POJO_10008_TestCase extends BaseJAXWSTestCase {
+public class POJO_10008_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

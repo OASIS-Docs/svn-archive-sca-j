@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -16,7 +16,7 @@ import testClient.TestInvocation;
  * Tests that a POJO implementation annotated with @Scope("STATELESS") runs with the 
  * operational characteristics of a STATELESS scoped implementation.
  */
-public class POJO_6001_TestCase extends BaseJAXWSTestCase {
+public class POJO_6001_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

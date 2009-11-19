@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -16,7 +16,7 @@ import testClient.TestInvocation;
  * Tests that if an SCA <component/> element has an <implementation.java/> subelement, 
  * that the <implementation.java/> element conforms to the sca-implementation-java.xsd schema
  */
-public class POJO_9001_TestCase extends BaseJAXWSTestCase {
+public class POJO_9001_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

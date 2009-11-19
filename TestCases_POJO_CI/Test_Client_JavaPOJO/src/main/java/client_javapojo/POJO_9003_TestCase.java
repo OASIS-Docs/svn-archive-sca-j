@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -18,7 +18,7 @@ import testClient.TestInvocation;
  * from a second contribution, the version of the class from the second contribution is loaded and used 
  * even where a version of the same class is available in the contribution containing the composite
  */
-public class POJO_9003_TestCase extends BaseJAXWSTestCase {
+public class POJO_9003_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

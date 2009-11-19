@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -20,7 +20,7 @@ import testClient.TestInvocation;
  * that the SCA component can be instantiated and that it uses the Java classes from the 
  * second contribution.
  */
-public class POJO_10002_TestCase extends BaseJAXWSTestCase {
+public class POJO_10002_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

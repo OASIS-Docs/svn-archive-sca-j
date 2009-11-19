@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -15,7 +15,7 @@ import testClient.TestInvocation;
  * Client for POJO_2002_TestCase
  * Tests that a Java POJO implementation can define a service interface using a Java class
  */
-public class POJO_2002_TestCase extends BaseJAXWSTestCase {
+public class POJO_2002_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

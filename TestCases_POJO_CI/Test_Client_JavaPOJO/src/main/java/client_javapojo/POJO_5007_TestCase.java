@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -19,7 +19,7 @@ import testClient.TestInvocation;
  * 
  * This testcase is expected to fail
  */
-public class POJO_5007_TestCase extends BaseJAXWSTestCase {
+public class POJO_5007_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

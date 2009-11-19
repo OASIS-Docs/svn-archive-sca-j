@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -17,7 +17,7 @@ import testClient.TestInvocation;
  * that has the fully qualified name of a Java class that is contained in the same contribution as 
  * the composite file containing the <component/>, that the Java class is found and instantiated
  */
-public class POJO_9002_TestCase extends BaseJAXWSTestCase {
+public class POJO_9002_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

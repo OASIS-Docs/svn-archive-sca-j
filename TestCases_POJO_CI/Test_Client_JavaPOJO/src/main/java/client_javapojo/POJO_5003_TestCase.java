@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -17,7 +17,7 @@ import testClient.TestInvocation;
  * a constructor with all its parameters either annotated with @Property or annotated with @Reference, 
  * that this constructor is invoked when the implementation class is instantiated
  */
-public class POJO_5003_TestCase extends BaseJAXWSTestCase {
+public class POJO_5003_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

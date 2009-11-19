@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -20,7 +20,7 @@ import testClient.TestInvocation;
  * package, that the classes from contribution B satisfy the import from contribution A 
  * and that the component is instantiated.
  */
-public class POJO_10003_TestCase extends BaseJAXWSTestCase {
+public class POJO_10003_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

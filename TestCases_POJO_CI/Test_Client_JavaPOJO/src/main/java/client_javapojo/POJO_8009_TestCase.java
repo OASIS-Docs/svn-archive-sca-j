@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -19,7 +19,7 @@ import testClient.TestInvocation;
  * the name of the setter method and has @type set to the JAXB mapping of the parameter of the 
  * setter method
  */
-public class POJO_8009_TestCase extends BaseJAXWSTestCase {
+public class POJO_8009_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

@@ -7,7 +7,7 @@ package client_javapojo;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -32,7 +32,7 @@ import testClient.TestInvocation;
  * then X compares the classloader of X with the classloader of Z and expects inequality - X reports
  * its findings in the response to the invoked operation.
  */
-public class POJO_10007_TestCase extends BaseJAXWSTestCase {
+public class POJO_10007_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
