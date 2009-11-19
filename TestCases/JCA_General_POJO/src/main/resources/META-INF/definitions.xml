@@ -25,7 +25,7 @@ Definitions file containing intent definitions for all the testcases
 
    <intent name="testIntent6" constrains="sca:binding" intentType="interaction" mutuallyExclusive="true">
       <qualifier name="qual1" default="true"/>
-      <qualifier name="qual1"/>
+      <qualifier name="qual2"/>
    </intent>
 
    <policySet name="PolicySet1" provides="test:testIntent3" appliesTo="//binding.ws">
