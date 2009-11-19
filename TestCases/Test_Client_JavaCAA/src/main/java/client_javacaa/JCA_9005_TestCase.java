@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -17,7 +17,7 @@ import testClient.TestInvocation;
  * is made during the execution of a Java business method of a callback operation on the same 
  * Java thread used to invoke the business method, then a non-null value is returned for the RequestContext
  */
-public class JCA_9005_TestCase extends BaseJAXWSTestCase {
+public class JCA_9005_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

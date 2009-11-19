@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -18,7 +18,7 @@ import testClient.TestInvocation;
  * by JAX-WS, that the introspected reference element in the component type for that implementation 
  * has an interface that does not contain the additional asynchronous polling and callback methods.
  */
-public class JCA_11007_TestCase extends BaseJAXWSTestCase {
+public class JCA_11007_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -16,7 +16,7 @@ import testClient.TestInvocation;
  * Tests that a Java interface containing a @org.oasisopen.sca.annotation.OneWay annotation is 
  * mapped to WSDL as if it contained a @javax.jws.OneWay annotation
  */
-public class JCA_11002_TestCase extends BaseJAXWSTestCase {
+public class JCA_11002_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

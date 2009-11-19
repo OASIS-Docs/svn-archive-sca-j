@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -17,7 +17,7 @@ import testClient.TestInvocation;
  * is made during the execution of a Java business method of a callback, then the method 
  * returns a ServiceReference object that represents the callback that was invoked
  */
-public class JCA_9004_TestCase extends BaseJAXWSTestCase {
+public class JCA_9004_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

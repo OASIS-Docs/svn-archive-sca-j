@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -16,7 +16,7 @@ import testClient.TestInvocation;
  * Tests that where a component reference with multiplicity of 0..n is not wired, 
  * that the reference injected into the implementation is an empty array or collection
  */
-public class JCA_10045_TestCase extends BaseJAXWSTestCase {
+public class JCA_10045_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

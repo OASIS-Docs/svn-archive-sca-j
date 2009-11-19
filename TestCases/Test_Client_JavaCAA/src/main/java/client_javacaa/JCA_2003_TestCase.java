@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -16,7 +16,7 @@ import testClient.TestInvocation;
  * Tests that an implementation instance is invoked only once through one business method 
  * during the lifetime of the implementation instance
  */
-public class JCA_2003_TestCase extends BaseJAXWSTestCase {
+public class JCA_2003_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

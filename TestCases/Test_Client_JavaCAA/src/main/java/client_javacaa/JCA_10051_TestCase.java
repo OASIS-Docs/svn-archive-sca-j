@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -15,7 +15,7 @@ import testClient.TestInvocation;
  * Client for JCA_10051_TestCase
  * Tests that a @Service annotation has at least one element in its @value array
  */
-public class JCA_10051_TestCase extends BaseJAXWSTestCase {
+public class JCA_10051_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

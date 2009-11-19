@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -16,7 +16,7 @@ import testClient.TestInvocation;
  * Tests that if a Java interface mapped from a WSDL interface by an SCA runtime contains 
  * a @WebService annotation, the interface is treated as if it had a @Remotable annotation
  */
-public class JCA_11003_TestCase extends BaseJAXWSTestCase {
+public class JCA_11003_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

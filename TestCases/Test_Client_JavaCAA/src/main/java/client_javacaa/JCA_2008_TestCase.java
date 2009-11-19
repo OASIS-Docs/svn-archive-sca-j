@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -18,7 +18,7 @@ import testClient.TestInvocation;
  * implementation of a Domain level component, all clients of the component service 
  * appear to interact with a single instance of the implementation class
  */
-public class JCA_2008_TestCase extends BaseJAXWSTestCase {
+public class JCA_2008_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -18,7 +18,7 @@ import testClient.TestInvocation;
  * 
  * This testcase is expected to succeed
  */
-public class JCA_3005_TestCase extends BaseJAXWSTestCase {
+public class JCA_3005_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

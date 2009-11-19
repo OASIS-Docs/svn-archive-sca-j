@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -16,7 +16,7 @@ import testClient.TestInvocation;
  * Tests that where a component implementation is marked with COMPOSITE scope and with @EagerInit, 
  * that the implementation instance is created and initialized when the component is started.
  */
-public class JCA_2005_TestCase extends BaseJAXWSTestCase {
+public class JCA_2005_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

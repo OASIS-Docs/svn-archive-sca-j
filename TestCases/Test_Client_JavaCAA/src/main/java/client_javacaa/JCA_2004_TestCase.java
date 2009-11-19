@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -16,7 +16,7 @@ import testClient.TestInvocation;
  * Tests that where there is a Domain-level component implementation marked as COMPOSITE scope, 
  * that all its clients appear to interact with a single runtime instance of the class.
  */
-public class JCA_2004_TestCase extends BaseJAXWSTestCase {
+public class JCA_2004_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

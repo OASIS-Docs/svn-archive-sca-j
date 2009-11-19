@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -19,7 +19,7 @@ import testClient.TestInvocation;
  * is not marked with @AllowsPassByReference that invocations of the service use "pass by value" 
  * semantics.
  */
-public class JCA_2010_TestCase extends BaseJAXWSTestCase {
+public class JCA_2010_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();

@@ -7,7 +7,7 @@ package client_javacaa;
 import org.junit.Test;
 import org.junit.Ignore;
 
-import client.BaseJAXWSTestCase;
+import client.BaseJAXWSTestRunner;
 import client.TestConfiguration;
 import testClient.TestInvocation;
 
@@ -16,7 +16,7 @@ import testClient.TestInvocation;
  * Tests that if a Java interface used as a service interface contains JAXB 2.1 datatypes and annotations, 
  * the SCA runtime is able to map the interface to WSDL.
  */
-public class JCA_11004_TestCase extends BaseJAXWSTestCase {
+public class JCA_11004_TestCase extends BaseJAXWSTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
