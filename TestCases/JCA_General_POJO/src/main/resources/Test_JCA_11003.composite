@@ -9,7 +9,7 @@
  Tests that if a Java interface mapped from a WSDL interface by an SCA runtime contains 
  a @WebService annotation, the interface is treated as if it had a @Remotable annotation
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_JCA_11003">

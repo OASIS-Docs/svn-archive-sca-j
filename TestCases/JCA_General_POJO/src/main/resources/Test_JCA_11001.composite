@@ -19,7 +19,7 @@
  present in the JDK.  The test is checking that the SCA runtime regards these two interfaces as compatible and
  allows invocations of the service.
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_JCA_11001">

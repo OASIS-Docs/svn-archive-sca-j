@@ -9,7 +9,7 @@
  Tests that if a Java interface used as a service interface contains JAXB 2.1 datatypes 
  and annotations, the SCA runtime is able to map the interface to WSDL.
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_JCA_11004">

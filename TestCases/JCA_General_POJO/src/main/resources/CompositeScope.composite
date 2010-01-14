@@ -9,7 +9,7 @@
  Composite which has 1 component with a COMPOSITE scope implementation, which is used by multiple other components
  - offers a single service Service1 which has the interface Service1 
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="CompositeScope">

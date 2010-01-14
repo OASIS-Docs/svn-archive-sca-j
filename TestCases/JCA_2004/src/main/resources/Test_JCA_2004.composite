@@ -9,7 +9,7 @@
  Tests that where there is a Domain-level component implementation marked as COMPOSITE scope, 
  that all its clients appear to interact with a single runtime instance of the class.
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_JCA_2004">

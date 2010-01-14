@@ -10,7 +10,7 @@
  is made during the execution of a Java business method of a callback operation on the same 
  Java thread used to invoke the business method, then a non-null value is returned for the RequestContext
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_JCA_9005">

@@ -6,7 +6,7 @@
  *    
 -->
 <!-- sca-contribution for JCA_General_POJO contribution -->
-<contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903">
+<contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912">
 
 	<export namespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"/> 	<!-- Contributions namespace 1 -->
 	<export namespace="http://test.sca.oasisopen.org/"/> 			            <!-- WSDL namespace -->

@@ -11,7 +11,7 @@
  Java element.  In this testcase, two mutually exclusive intents are placed on the
  same Java element. When the runtime correctly merges them, an error should result.
    -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_JCA_8006">

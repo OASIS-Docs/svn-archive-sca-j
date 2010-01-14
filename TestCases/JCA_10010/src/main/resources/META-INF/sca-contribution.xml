@@ -6,7 +6,7 @@
  *    
 -->
 <!-- sca-contribution for JCA_10010 contribution -->
-<contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903">
+<contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912">
 
 	<import namespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"/> 	<!-- Contributions namespace 1 -->
 	<import namespace="http://test.sca.oasisopen.org/"/> 			            <!-- WSDL namespace -->

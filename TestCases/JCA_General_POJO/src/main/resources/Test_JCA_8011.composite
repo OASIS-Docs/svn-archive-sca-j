@@ -10,7 +10,7 @@
  Tests that policySet annotations are correctly merged when they appear at different levels in a
  Java interface class. PolicySet1 satisfies testIntent3 and PolicySet2 satisfies testIntent5.
    -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_JCA_8011">

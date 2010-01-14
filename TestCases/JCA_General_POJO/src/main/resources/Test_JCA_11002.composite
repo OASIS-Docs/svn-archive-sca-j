@@ -20,7 +20,7 @@
  with an @org.oasisopen.sca.annotation.OneWay annotation with a WSDL interface generated from a @javax.jws.OneWay 
  annotation, both between componentType and component and also on the wire between reference and service.
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_JCA_11002">

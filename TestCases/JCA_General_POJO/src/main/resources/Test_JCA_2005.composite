@@ -19,7 +19,7 @@
  - and the test is based on verifying that the second COMPOSITE scope component has already been 
  invoked by the first COMPOSITE scope component BEFORE the client invocation occurs.  
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_JCA_2005">

@@ -10,7 +10,7 @@
  Tests that where a class is annotated with a @Service annotation which declares a set of services, 
  that the implementation class implements all of the methods of all the declared service interfaces
    -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_JCA_10048">
