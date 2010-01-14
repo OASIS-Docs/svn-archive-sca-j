@@ -11,7 +11,7 @@
  subelement with an <interface.java/> subelement with the @interface attribute set to the fully 
  qualified name of the interface class in the @Service annotation
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_POJO_8002">

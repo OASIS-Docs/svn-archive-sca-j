@@ -26,7 +26,7 @@
  So the imports of POJO_10004 can both be satisfied, but not in a way that obeys the uses directive of
  the export on POJO_ContributionD - hence the test should fail
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_POJO_10004">

@@ -10,7 +10,7 @@
  the annotation annotates a field with an interface type, that the componentType of the implementation 
  has a <reference/> element with @multiplicity set to "0..1"
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_POJO_8007">

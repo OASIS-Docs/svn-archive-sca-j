@@ -16,11 +16,11 @@
  @requires which declares the "noManagedTransaction" intent - the intents are mutually exclusive and
  so the configuration of the component as a whole is invalid and must result in an error being raised
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-           xmlns:sca="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+           xmlns:sca="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            name="TEST_POJO_8012">
            
     <component name="TestClient">

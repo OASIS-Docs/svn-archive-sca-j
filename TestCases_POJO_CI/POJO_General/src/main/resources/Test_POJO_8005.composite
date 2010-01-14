@@ -11,7 +11,7 @@
  has a single <service/> element with @name set to the simple name of the implementation class and 
  an <interface.java/> sublement with @interface set to the fully qualified name of the implementation class
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_POJO_8005">

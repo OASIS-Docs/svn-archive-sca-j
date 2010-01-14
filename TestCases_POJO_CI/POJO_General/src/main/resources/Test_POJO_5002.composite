@@ -9,7 +9,7 @@
  Tests that where a POJO implementation has a constructor annotated with @Constructor, 
  that this constructor is invoked when the implementation class is instantiated
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_POJO_5002">

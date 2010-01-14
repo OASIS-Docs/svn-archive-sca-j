@@ -12,7 +12,7 @@
  of the Java class and where contribution A imports the namespace with <import.java/> specifying @location 
  referencing only one of the Contributions (C) that the Java class is loaded from Contribution C.
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_POJO_9004">

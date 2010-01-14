@@ -9,7 +9,7 @@
  Tests that if an SCA <component/> element has an <implementation.java/> subelement, 
  that the <implementation.java/> element conforms to the sca-implementation-java.xsd schema
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_POJO_9001">

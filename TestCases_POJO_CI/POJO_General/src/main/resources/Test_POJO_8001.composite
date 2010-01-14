@@ -10,7 +10,7 @@
  in its value attribute and no name attribute, that its componentType has a <service/> subelement 
  with a @name attribute which is the simple name of the Java interface class
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_POJO_8001">

@@ -10,7 +10,7 @@
  that has the fully qualified name of a Java class that is contained in the same contribution as 
  the composite file containing the <component/>, that the Java class is found and instantiated
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:xsd="http://www.w3.org/2001/XMLSchema"

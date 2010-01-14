@@ -10,7 +10,7 @@
  with all its parameters either annotated with @Property or annotated with @Reference, but it has a no-arg constructor, 
  that the no-arg constructor is invoked when the implementation class is instantiated
 -->
-<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200903"
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TEST_POJO_5004">
