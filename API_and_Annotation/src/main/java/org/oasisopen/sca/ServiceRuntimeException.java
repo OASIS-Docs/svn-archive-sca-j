@@ -1,12 +1,11 @@
 /*
- * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2005,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
  */
 package org.oasisopen.sca;
 
 /**
- * This exception signals problems in the management of SCA component
- * execution.
+ * This exception signals problems in the management of SCA component execution.
  */
 public class ServiceRuntimeException extends RuntimeException {
     /**

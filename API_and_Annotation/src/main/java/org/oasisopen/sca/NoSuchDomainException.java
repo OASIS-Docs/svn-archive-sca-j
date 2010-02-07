@@ -1,12 +1,11 @@
 /*
- * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2005,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
  */
 package org.oasisopen.sca;
 
 /**
- * This exception signals that the given SCA Domain does not
- * exist. 
+ * This exception signals that the given SCA Domain does not exist. 
  */
 
 public class NoSuchDomainException extends Exception {

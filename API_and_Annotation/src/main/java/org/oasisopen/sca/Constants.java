@@ -1,5 +1,5 @@
 /*
- * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2005,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
  */
 package org.oasisopen.sca;
@@ -10,7 +10,7 @@ package org.oasisopen.sca;
  */
 public interface Constants {
 
-    String SCA_NS = "http://docs.oasis-open.org/ns/opencsa/sca/200903";
+    String SCA_NS = "http://docs.oasis-open.org/ns/opencsa/sca/200912";
 
     String SCA_PREFIX = "{"+SCA_NS+"}";
     

@@ -1,5 +1,5 @@
 /*
- * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2005,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
  */
 package org.oasisopen.sca.client.impl;
@@ -118,7 +118,7 @@ public class SCAClientFactoryFinderImpl implements SCAClientFactoryFinder {
             return providerClassName;
         }
         
-        providerClassName = checkMETAINFServicesForSIPClassName(classLoader);
+        providerClassName = checkMETAINFServicesForSPIClassName(classLoader);
         if (providerClassName == null) {
             throw new ServiceRuntimeException(
             	"Failed to find implementation for SCAClientFactory");
@@ -156,7 +156,7 @@ public class SCAClientFactoryFinderImpl implements SCAClientFactoryFinder {
      * @return The class name for the SCAClientFactorySPI implementation or
      * <code>null</code> if not found.
      */
-    private static String checkMETAINFServicesForSIPClassName(ClassLoader cl) 
+    private static String checkMETAINFServicesForSPIClassName(ClassLoader cl) 
     {
         final URL url = 
         	cl.getResource(SCA_CLIENT_FACTORY_PROVIDER_META_INF_SERVICE);

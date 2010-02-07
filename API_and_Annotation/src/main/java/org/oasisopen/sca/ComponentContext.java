@@ -1,5 +1,5 @@
 /*
- * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2005,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.
  */
 package org.oasisopen.sca;
@@ -39,7 +39,8 @@ public interface ComponentContext {
      * @exception IllegalArgumentException if the reference has multiplicity
      *            greater than one
      */
-    <B> B getService(Class<B> businessInterface, String referenceName);
+    <B> B getService(Class<B> businessInterface, String referenceName)
+    		throws IllegalArgumentException;
 
     /**
      * Returns a ServiceReference defined by the current component.
@@ -57,7 +58,8 @@ public interface ComponentContext {
      *            greater than one
      */
     <B> ServiceReference<B> getServiceReference(Class<B> businessInterface, 
-                                                String referenceName);
+                                                String referenceName)
+            throws IllegalArgumentException;
 
     /**
      * Returns a list of typed service proxies for a business interface type
@@ -72,7 +74,8 @@ public interface ComponentContext {
      *            type and a reference name
      */
     <B> Collection<B> getServices(Class<B> businessInterface,
-                                  String referenceName); 
+                                  String referenceName)
+     		throws IllegalArgumentException; 
 
     /**
      * Returns a list typed service references for a business interface type
@@ -87,7 +90,8 @@ public interface ComponentContext {
      *            interface type and a reference name
      */
     <B> Collection<ServiceReference<B>> getServiceReferences(
-                       Class<B> businessInterface, String referenceName); 
+                       Class<B> businessInterface, String referenceName)
+     		throws IllegalArgumentException; 
 
     /**
      * Returns a ServiceReference that can be used to invoke this component
@@ -100,7 +104,8 @@ public interface ComponentContext {
      * @return    a ServiceReference that can be used to invoke this
      *            component over the designated service
      */
-    <B> ServiceReference<B> createSelfReference(Class<B> businessInterface);
+    <B> ServiceReference<B> createSelfReference(Class<B> businessInterface)
+     		throws IllegalArgumentException;
 
     /**
      * Returns a ServiceReference that can be used to invoke this component
@@ -116,7 +121,8 @@ public interface ComponentContext {
      *            component over the designated service
      */
     <B> ServiceReference<B> createSelfReference(Class<B> businessInterface, 
-                                                String serviceName);
+                                                String serviceName)
+     		throws IllegalArgumentException;
 
     /**
      * Returns the value of an SCA property defined by this component.
@@ -126,7 +132,8 @@ public interface ComponentContext {
      * @param     propertyName the property name
      * @return    The value of an SCA property defined by this component
      */
-    <B> B getProperty(Class<B> type, String propertyName);
+    <B> B getProperty(Class<B> type, String propertyName)
+		    throws IllegalArgumentException;
 
     /**
      * Casts a type-safe reference to a ServiceReference.
@@ -137,8 +144,8 @@ public interface ComponentContext {
      * @return    a ServiceReference
      * @exception IllegalArgumentException
      */
-    <B, R extends ServiceReference<B>> R cast(B target) 
-                      throws IllegalArgumentException;
+    <B> ServiceReference<B> cast(B target) 
+            throws IllegalArgumentException;
 
     /**
      * Returns the context for the current SCA service request, or null
