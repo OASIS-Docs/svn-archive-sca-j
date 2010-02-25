@@ -24,8 +24,20 @@ import java.lang.annotation.Target;
 @Retention(RUNTIME)
 @Intent(Authentication.AUTHENTICATION)
 public @interface Authentication {
+	/**
+	 * The serialized QName of the authentication policy intent,
+	 * for use with the SCA @Requires annotation.
+	 */
     String AUTHENTICATION = SCA_PREFIX + "authentication";
+    /**
+	 * The serialized QName of the authentication.message policy
+	 * intent, for use with the SCA @Requires annotation.
+	 */
     String AUTHENTICATION_MESSAGE = AUTHENTICATION + ".message";
+    /**
+	 * The serialized QName of the authentication.transport policy
+	 * intent, for use with the SCA @Requires annotation.
+	 */
     String AUTHENTICATION_TRANSPORT = AUTHENTICATION + ".transport";
 
     /**

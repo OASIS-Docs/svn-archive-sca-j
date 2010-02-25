@@ -24,5 +24,9 @@ import java.lang.annotation.Target;
 @Retention(RUNTIME)
 @Intent(Authorization.AUTHORIZATION)
 public @interface Authorization {
+	/**
+	 * The serialized QName of the authorization policy intent,
+	 * for use with the SCA @Requires annotation.
+	 */
     String AUTHORIZATION = SCA_PREFIX + "authorization";
 }

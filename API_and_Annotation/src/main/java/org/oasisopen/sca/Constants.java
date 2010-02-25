@@ -9,11 +9,10 @@ package org.oasisopen.sca;
  * that are used in the SCA Java APIs and Annotations.
  * 
  * <p> The serialized QNames are used with the @Requires annotation 
- * to specify a policy intent. However, for SCA defined intents, it is
- * recommended that the corresponding intent annotation is used instead.
- * The serialized form in these constants should only be used when
- * specifying these standard intents in combination with non-standard SCA
- * intents on the @Requires annotation.
+ * to specify a policy intent. The policy intent strings in this
+ * interface do not have a corresponding Java annotation, so these
+ * policy intents have ot be specified through the use of the
+ * @Requires annotation.
  */
 public interface Constants {
 

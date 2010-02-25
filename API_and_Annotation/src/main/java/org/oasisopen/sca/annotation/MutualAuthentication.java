@@ -24,5 +24,9 @@ import java.lang.annotation.Target;
 @Retention(RUNTIME)
 @Intent(MutualAuthentication.MUTUALAUTHENTICATION)
 public @interface MutualAuthentication {
+	/**
+	 * The serialized QName of the mutualAuthentication policy intent,
+	 * for use with the SCA @Requires annotation.
+	 */
     String MUTUALAUTHENTICATION = SCA_PREFIX + "mutualAuthentication";
 }

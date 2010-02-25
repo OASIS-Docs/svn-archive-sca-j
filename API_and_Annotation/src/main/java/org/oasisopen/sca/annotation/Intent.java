@@ -19,7 +19,7 @@ import java.lang.annotation.Target;
 public @interface Intent {
     /**
      * The qualified name of the intent, in the form defined by 
-     * {@link javax.xml.namespace.QName#toString}.
+     * javax.xml.namespace.QName.toString().
      * @return the qualified name of the intent
      */
     String value() default "";

@@ -24,5 +24,9 @@ import java.lang.annotation.Target;
 @Retention(RUNTIME)
 @Intent(NoManagedTransaction.NOMANAGEDTRANSACTION)
 public @interface NoManagedTransaction {
+	/**
+	 * The serialized QName of the noManagedTransaction policy intent,
+	 * for use with the SCA @Requires annotation.
+	 */
     String NOMANAGEDTRANSACTION = SCA_PREFIX + "noManagedTransaction";
 }

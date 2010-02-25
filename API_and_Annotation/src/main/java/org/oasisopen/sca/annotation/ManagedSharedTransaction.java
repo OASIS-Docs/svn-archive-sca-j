@@ -24,5 +24,9 @@ import java.lang.annotation.Target;
 @Retention(RUNTIME)
 @Intent(ManagedSharedTransaction.MANAGEDSHAREDTRANSACTION)
 public @interface ManagedSharedTransaction {
+	/**
+	 * The serialized QName of the managedSharedTransaction policy intent,
+	 * for use with the SCA @Requires annotation.
+	 */
     String MANAGEDSHAREDTRANSACTION = SCA_PREFIX + "managedSharedTransaction";
 }

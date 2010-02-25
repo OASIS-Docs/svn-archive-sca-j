@@ -25,8 +25,20 @@ import java.lang.annotation.Target;
 @Retention(RUNTIME)
 @Intent(Integrity.INTEGRITY)
 public @interface Integrity {
+	/**
+	 * The serialized QName of the integrity policy intent,
+	 * for use with the SCA @Requires annotation.
+	 */
     String INTEGRITY = SCA_PREFIX + "integrity";
+    /**
+	 * The serialized QName of the integrity.message policy intent,
+	 * for use with the SCA @Requires annotation.
+	 */
     String INTEGRITY_MESSAGE = INTEGRITY + ".message";
+    /**
+	 * The serialized QName of the integrity.transport policy intent,
+	 * for use with the SCA @Requires annotation.
+	 */
     String INTEGRITY_TRANSPORT = INTEGRITY + ".transport";
 
     /**

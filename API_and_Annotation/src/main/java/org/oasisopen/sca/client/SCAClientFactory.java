@@ -14,7 +14,7 @@ import org.oasisopen.sca.client.impl.SCAClientFactoryFinderImpl;
 
 /**
  * The SCAClientFactory can be used by non-SCA managed code to 
- * lookup services that exist in a SCADomain.
+ * lookup services that exist in a SCA Domain.
  * 
  * @see SCAClientFactoryFinderImpl
  * 
