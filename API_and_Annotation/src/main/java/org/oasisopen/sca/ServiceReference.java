@@ -5,7 +5,8 @@
 package org.oasisopen.sca;
 
 /**
- * ServiceReferences can be injected using the @Reference annotation
+ * The ServiceReference interface represents a component reference.
+ * It can be injected using the @Reference annotation
  * on a field, a setter method, or constructor parameter taking the
  * type ServiceReference.
  *
@@ -20,7 +21,7 @@ public interface ServiceReference<B> extends java.io.Serializable {
      * to the target that implements the business interface associated
      * with this reference.
      * 
-     * @return a type-safe reference to the target of this reference
+     * @return a type-safe reference to the target of this reference.
      */
     B getService();
 
@@ -29,7 +30,7 @@ public interface ServiceReference<B> extends java.io.Serializable {
      * with this reference.
      * 
      * @return the Java class for the business interface associated
-     *         with this reference
+     *         with this reference.
      */
     Class<B> getBusinessInterface();
 }
