@@ -1,2 +1,4 @@
 org.oasisopen.sca
 org.oasisopen.sca.annotation
+org.oasisopen.sca.client
+org.oasisopen.sca.client.impl
