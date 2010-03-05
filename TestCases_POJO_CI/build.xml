@@ -1,0 +1,30 @@
+<!--
+ * Copyright(C) OASIS(R) 2005,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+-->
+<project name="scaj-pojo-tests" default="run">
+    <property name="sample.name" value="${ant.project.name}"/>
+    <property name="tuscany.home" value="C:/tuscany-sca-2.0-SNAPSHOT" />
+    <property name="junit.home" value="C:/temp" />
+    <property name="testjar.home" value="C:/temp" />
+    <property name="testname" value="POJO_2001" />
+    <property name="test.class.location" value="client_javapojo.${testname}_TestCase"/>  
+
+    <path id="test.classpath">
+        <pathelement location=".\Test_Client_JavaPOJO\target\classes" />
+        <pathelement location="${junit.home}\junit-4.5.jar" />
+        <pathelement location="${testjar.home}\Test_Client-1.0.jar" />
+        <pathelement location="${tuscany.home}\modules\tuscany-node-launcher-equinox-2.0-SNAPSHOT.jar"/>
+        <pathelement location="${tuscany.home}\modules\tuscany-node-api-2.0-SNAPSHOT.jar" />
+        <pathelement location="${tuscany.home}\modules\tuscany-sca-api-2.0-SNAPSHOT.jar" />
+    </path>
+
+    <target name="run">
+        <junit fork="yes" haltonfailure="yes">
+            <test name="${test.class.location}" />
+            <formatter type="plain" usefile="false" />
+            <classpath refid="test.classpath" />
+        </junit>
+    </target>
+
+</project>
