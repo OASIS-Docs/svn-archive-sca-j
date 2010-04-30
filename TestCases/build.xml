@@ -4,9 +4,9 @@
 -->
 <project name="scaj-caa-tests" default="run">
     <property name="sample.name" value="${ant.project.name}"/>
-    <property name="tuscany.home" value="C:/tuscany-sca-2.0-SNAPSHOT" />
-    <property name="junit.home" value="C:\temp" />
-    <property name="testjar.home" value="C:\temp" />
+    <property name="tuscany.home" value="C:/tuscany-dist/tuscany-sca-2.0-SNAPSHOT" />
+    <property name="junit.home" value="C:\Documents and Settings\Administrator\.m2\repository\junit\junit\4.5" />
+    <property name="testjar.home" value="C:\Documents and Settings\Administrator\.m2\repository\org\oasis-open\sca\assembly\Test_Client\1.0" />
     <property name="testname" value="JCA_2001" />
     <property name="test.class.location" value="client_javacaa.${testname}_TestCase"/>  
 

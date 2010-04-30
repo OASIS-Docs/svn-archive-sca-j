@@ -8,6 +8,7 @@
 <!-- Invalid Composite - has 2 composite services with the same @name attribute value -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:xsd="http://www.w3.org/2001/XMLSchema"
            xmlns:sample="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="TestComposite2">
            
@@ -19,7 +20,7 @@
 		<interface.java interface="org.oasisopen.sca.test.Service1"></interface.java>
 	</service>
 
-    <property name="serviceName" type="string"/>
+    <property name="serviceName" type="xsd:string"/>
  
     <component name="TestComponent1">
 		<implementation.java class="org.oasisopen.sca.test.service1Impl"/>

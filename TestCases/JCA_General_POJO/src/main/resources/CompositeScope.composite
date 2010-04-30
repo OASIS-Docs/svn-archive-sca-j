@@ -11,6 +11,7 @@
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:xsd="http://www.w3.org/2001/XMLSchema"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            name="CompositeScope">
            
@@ -18,7 +19,7 @@
 		<interface.java interface="org.oasisopen.sca.test.Service1"/>
     </service>
 	
-	<property name="serviceName" type="string"/>
+	<property name="serviceName" type="xsd:string"/>
 
     <!-- Component which invokes the intermediate components and coordinates them -->
     <component name="CompositeScopeComponent1">
