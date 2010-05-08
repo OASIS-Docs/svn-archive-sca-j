@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="ASCII"?>
 <!--
  *
- * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2005,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.    
  *   
 -->
@@ -30,12 +30,18 @@ Definitions file containing intent definitions for all the testcases
 
    <policySet name="PolicySet1" provides="test:testIntent3" appliesTo="//binding.ws">
       <!-- This policy intentionally left blank -->
-
    </policySet>
 
    <policySet name="PolicySet2" provides="test:testIntent5" appliesTo="//binding.ws">
       <!-- This policy intentionally left blank -->
+   </policySet>
 
+   <policySet name="PolicySet3" provides="test:testIntent2" appliesTo="//binding.ws">
+      <!-- This policy intentionally left blank -->
+   </policySet>
+   
+   <policySet name="PolicySet4" provides="test:testIntent4" appliesTo="//binding.ws">
+      <!-- This policy intentionally left blank -->
    </policySet>
 
 </definitions>
