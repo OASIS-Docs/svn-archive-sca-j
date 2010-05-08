@@ -29,7 +29,7 @@
         <property name="testName" source="$testName"/>
     </component>
     
-    <reference name="reference1" promote="TestClient_0002TestClient/reference1">
+    <reference name="reference1" multiplicity="1..1" promote="TestClient_0002TestClient/reference1">
     	<interface.java interface="org.oasisopen.sca.test.Service1"/>
     </reference>
 
