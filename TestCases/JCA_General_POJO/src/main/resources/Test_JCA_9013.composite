@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+Tests invocations of the ComponentContext.getProperty method:
+o invocation returns an object of the type specified by the type parameter containing the value in the component configuration 
+  for the property named by the propertyName parameter
+o method returns null for a property which has no value specified in the component configuration
+o method throws an IllegalArgumentException if the component does not have a property with the name specified in the propertyName parameter
+o method throws an IllegalArgumentException if the property named in the  propertyName parameter does not have a type compatible 
+  with the supplied type parameter
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+           name="TEST_JCA_9013">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_9013Component1/Service1"/>
+        <property name="testName">JCA_9013</property>
+    </component>
+
+    <!-- Component which performs invocations of the ComponentContext.getProperty() API -->
+    <component name="TEST_JCA_9013Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1CCgetPropertyImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <property name="floatProperty" type="xsd:float">2.456</property>
+        <!-- The implementation ALSO has another property with the name 'optionalProperty' which is not
+             required - and intentionally no value is supplied for this property -->
+    </component>    
+    
+</composite>

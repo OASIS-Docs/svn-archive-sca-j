@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests invocations of the ComponentContext.getService() method:
+o method throws an IllegalArgumentException if the referenceName reference has multiplicity 0..n
+o method returns a proxy object with the businessInterface for the reference referenceName, 
+  where that reference has a target service configured
+o method returns null for a 0..1 reference with no target service configured
+o method throws an IllegalArgumentException where the component does not have a reference with the name referenceName
+o method throws an IllegalArgumentException where the the referenceName reference does not have the interface 
+  defined in the businessInterface parameter
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_9009">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_9009Component1/Service1"/>
+        <property name="testName">JCA_9009</property>
+    </component>
+
+    <!-- Component which performs invocations of the ComponentContext.getServices() API -->
+    <component name="TEST_JCA_9009Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1CCgetServicesImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="requiredRef" target="TEST_JCA_9009Component2/Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>
+        <reference name="singleRef"/>   <!-- unwired 0..1 reference -->
+        <reference name="multiRef" target="TEST_JCA_9009Component2/Service1 TEST_JCA_9009Component3/Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>    
+        <reference name="multiRef2"/>   <!-- unwired 0..n reference -->
+    </component>     
+
+    <!-- Component which provides a target service for the "multiRef" of Component1 -->
+    <component name="TEST_JCA_9009Component2">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component> 
+    
+    <!-- Component which provides a target service for the "multiRef" of Component1 -->
+    <component name="TEST_JCA_9009Component3">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service3</property>
+    </component> 
+
+</composite>

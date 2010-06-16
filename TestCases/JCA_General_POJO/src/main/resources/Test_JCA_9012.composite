@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests invocations of the ComponentContext.createSelfReference(businessInterface, serviceName) method:
+ o invocation returns a ServiceReference typed by the interface of the businessInterface parameter for the service offered by the 
+   component that has that interface and has the name specified by serviceName
+ o method throws an IllegalArgumentException if the service named in the serviceName parameter does not have the interface 
+   specified by the businessInterface parameter
+ o method throws an IllegalArgumentException if the component does not have a service with the name specified 
+   in the serviceName parameter
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_9012">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_9012Component1/Service1Superset"/>
+        <property name="testName">JCA_9012</property>
+    </component>
+
+    <!-- Component which performs invocations of the ComponentContext.createSelfReference() API -->
+    <component name="TEST_JCA_9012Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1CCcreateSelfReferenceBImpl"/>
+        <service name="Service1Superset">
+            <interface.java interface="org.oasisopen.sca.test.Service1Superset"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component>    
+    
+</composite>
