@@ -85,6 +85,11 @@ public class service1LifecycleExceptionsImpl implements Service1 {
 		lifecycleState = Lifecycle.Injecting;
 	} // end service1StatelessLifecycleImpl constructor
 	
+	/**
+	 * Setter for property2 property
+	 * @param property2Parm - property value
+	 * @throws Exception
+	 */
 	@Property(required=true)
 	public void setproperty2( String property2Parm ) throws Exception {
 		if(property2Parm == null) return;
@@ -105,11 +110,17 @@ public class service1LifecycleExceptionsImpl implements Service1 {
 	 * Setter for reference2 reference
 	 */
 	@Reference(required=true)
-	public void setreference2( Service1 reference2Parm ) {
+	public void setreference2( Service1 reference2Parm ) throws Exception {
 		if(reference2Parm == null) return;
 		reference2 = reference2Parm;
-		
 		actionSequence += " reference2 injected";
+		
+		if( "referenceinjection".equals(exceptionPoint) ) {
+			actionSequence += " exception thrown";
+			dataStore.storeData( serviceName, actionSequence );
+			throw new Exception("Exception thrown during reference injection by service1LifecycleExceptionsImpl");
+		} // end if
+		
 		dataStore.storeData( serviceName, actionSequence );
 		lifecycleState = Lifecycle.Initializing;
 	} // end setReference2

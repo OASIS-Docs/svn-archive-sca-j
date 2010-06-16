@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ JCA-TA-7002
+ Tests that where a Java implementation offers a bidirectional service and has fields and setter methods 
+ annotated with @Callback, when the bidirectional service is invoked, a callback reference object is 
+ injected into those fields and setter methods which have a type which is the interface for the callback service 
+ but null is injected into fields and setter methods which have a different type.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_7002">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_7002Component1/Service1" />
+        <property name="testName">JCA_7002</property>
+    </component>
+    
+    <component name="TEST_JCA_7002Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl2"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <reference name="reference1" target="TEST_JCA_7002Component2/Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>
+        <property name="serviceName">service1</property>
+    </component> 
+
+<!-- Component which doesn't specify the fully qualified callback interface name -->
+    <component name="TEST_JCA_7002Component2">
+        <implementation.java class="org.oasisopen.sca.test.MultipleCallbacksImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <service name="Service3WithCallback">
+            <interface.java interface="org.oasisopen.sca.test.Service3WithCallback"
+                            callbackInterface="org.oasisopen.sca.test.Service3Callback"/>
+        </service>
+        <service name="Service7WithCallback">
+            <interface.java interface="org.oasisopen.sca.test.Service7WithCallback"
+                            callbackInterface="org.oasisopen.sca.test.Service7Callback"/>
+        </service> 
+        <property name="serviceName">service2</property>
+    </component> 
+</composite>

@@ -30,7 +30,7 @@ public class service3Impl1 implements Service3WithCallback {
 	/**
 	 * Service operation which also invokes an operation on the callback
 	 */
-	public String operation1(String input) {
+	public String operation3(String input) {
 		String callbackResult = callback.callback1("callback");
 		return serviceName + " operation1 invoked" + " " + callbackResult;
 	}

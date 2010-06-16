@@ -47,7 +47,7 @@ public class service1CallbackContextImpl2 implements Service1, Service3Callback 
 	} // end method setContext
 
 	public String operation1(String input) {
-		String result = reference1.operation1(input);
+		String result = reference1.operation3(input);
 		return serviceName + " operation1 invoked" + " " + result;
 	}
 	

@@ -31,7 +31,7 @@ public class service1CallbackImpl implements Service1, Service3Callback {
 	public Service3WithCallback reference1 = null;
 
 	public String operation1(String input) {
-		String result = reference1.operation1(input);
+		String result = reference1.operation3(input);
 		return serviceName + " operation1 invoked" + " " + result;
 	}
 	

@@ -23,6 +23,6 @@ public interface Service3WithCallback {
 	 * @param input - input parameter(s) as a String
 	 * @return - output data as a String
 	 */
-	public String operation1( String input );
+	public String operation3( String input );
 
 }
