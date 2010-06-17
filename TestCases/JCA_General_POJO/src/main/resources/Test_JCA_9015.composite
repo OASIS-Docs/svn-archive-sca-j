@@ -42,6 +42,10 @@ o method returns null when called from a thread not processing a service operati
         </service>        
         <property name="serviceName">service1</property>
         <reference name="singleRef" target="TEST_JCA_9015Component2/Service1"/>
+        <reference name="callback3Ref" target="TEST_JCA_9015Component3/Service3WithCallback">
+        	<interface.java interface="org.oasisopen.sca.test.Service3WithCallback"
+        	                callbackInterface="org.oasisopen.sca.test.Service3Callback"/>
+        </reference>
     </component>    
 
     <!-- Component which performs invocations of a callback service on Component1 -->
@@ -56,5 +60,14 @@ o method returns null when called from a thread not processing a service operati
         </reference>        
         <property name="serviceName">service2</property>
     </component>    
-   
+  
+    <!-- Component which performs provides a bidirectional service that makes a callback -->
+    <component name="TEST_JCA_9015Component3">
+        <implementation.java class="org.oasisopen.sca.test.service3Impl1"/>
+        <service name="Service3WithCallback">
+            <interface.java interface="org.oasisopen.sca.test.Service3WithCallback"
+                            callbackInterface="org.oasisopen.sca.test.Service3Callback" />
+        </service>      
+        <property name="serviceName">service3</property>
+    </component>     
 </composite>

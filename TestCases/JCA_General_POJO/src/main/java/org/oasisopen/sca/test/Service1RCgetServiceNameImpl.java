@@ -27,7 +27,7 @@ import org.oasisopen.sca.test.Service1;
  * checks that the results conform to a series of specification requirements
  */
 @Service({Service1.class, Service2.class, Service3WithCallback.class})
-public class Service1RCgetServiceNameImpl implements Service1, Service2, Service3WithCallback {
+public class Service1RCgetServiceNameImpl implements Service1, Service2, Service3WithCallback, Service3Callback {
 	
 	// Marked "volatile" due to sharing between multiple threads - synchonization not an issue since the test is
 	// organized so that only one thread can possibly be updating these fields at any one time
@@ -41,7 +41,9 @@ public class Service1RCgetServiceNameImpl implements Service1, Service2, Service
 	@Property
 	public String serviceName = "service1";
 	@Reference
-	public Service1 singleRef;			
+	public Service1 singleRef;
+	@Reference
+	public Service3WithCallback callback3Ref;
 
 	public Service1RCgetServiceNameImpl() {
 		super();
@@ -95,8 +97,27 @@ public class Service1RCgetServiceNameImpl implements Service1, Service2, Service
 			responseAccumulator += " unexpected other exception received from getCallbackReference: " + e.toString();
 		} // end try
 		
+		// JCA-TA-9045 - getCallback returns null when called from a thread processing an operation of 
+		// a non-bidirectional service
+		try {
+		    Object callbackReference = requestContext.getCallback();
+		    if ( callbackReference != null ) {
+			    responseAccumulator += " unexpected non-null reference proxy from getCallback";
+		    } else {
+			    responseAccumulator += " expected null reference proxy from getCallback";
+		    }
+		} catch ( IllegalArgumentException e ) {
+			responseAccumulator += " unexpected IllegalArgumentException received from getCallback";	
+		} catch ( Exception e ) {
+			responseAccumulator += " unexpected other exception received from getCallback: " + e.toString();
+		} // end try
+		
 		// Invoke the singleRef reference which will cause an invocation of the Service3WithCallback service...
 		responseAccumulator += singleRef.operation1("start callback");
+		
+		// Invoke the callback3Ref which invokes a Service3WithCallback service and results in the Service3Callback method of
+		// this class to be invoked as a callback
+		responseAccumulator += callback3Ref.operation3("invoke callback service");
 		
 		runSeparateThreadTests();
 
@@ -137,7 +158,8 @@ public class Service1RCgetServiceNameImpl implements Service1, Service2, Service
 	}
 
 	/**
-	 * An inner class which acts as a runnable task for invoking APIs
+	 * An inner class which acts as a runnable task for invoking APIs on threads that are not processing
+	 * either a service operation or a callback operation
 	 */
 	private class separateThreadInvoker implements Runnable {
 				
@@ -176,6 +198,36 @@ public class Service1RCgetServiceNameImpl implements Service1, Service2, Service
 				responseAccumulator += " unexpected other exception received from getCallbackReference: " + e.toString();
 			} // end try			
 
+			// JCA-TA-9046 - getCallback returns null when called from a thread not processing an operation of 
+			// a service
+			try {
+				Object callbackReference = requestContext.getCallback();
+			    if ( callbackReference != null ) {
+				    responseAccumulator += " unexpected non-null reference proxy from getCallback";
+			    } else {
+				    responseAccumulator += " expected null reference proxy from getCallback";
+			    }
+			} catch ( IllegalArgumentException e ) {
+				responseAccumulator += " unexpected IllegalArgumentException received from getCallback";	
+			} catch ( Exception e ) {
+				responseAccumulator += " unexpected other exception received from getCallback: " + e.toString();
+			} // end try			
+			
+			// JCA-TA-9048 - getServiceReference returns null when called from a thread not processing an operation of
+			//               a service or of a callback
+			try {
+			    ServiceReference<?> callbackReference = requestContext.getServiceReference();
+			    if ( callbackReference != null ) {
+			    	responseAccumulator += " unexpected non-null ServiceReference from getServiceReference";
+			    } else {
+			    	responseAccumulator += " expected null ServiceReference from getServiceReference";
+			    }
+			} catch ( IllegalArgumentException e ) {
+				responseAccumulator += " unexpected IllegalArgumentException received from getServiceReference";	
+			} catch ( Exception e ) {
+				responseAccumulator += " unexpected other exception received from getServiceReference: " + e.toString();
+			} // end try
+			
 			// Signal completion
 			completionLock.lock();
 			completionCondition.signalAll();
@@ -186,6 +238,7 @@ public class Service1RCgetServiceNameImpl implements Service1, Service2, Service
 
     /**
      * Service operation for Service3WithCallback
+     * - used to test API methods called from code processing an operation of a bidirectional service
      */
 	public String operation3(String input) {
 		String response = "";
@@ -212,8 +265,64 @@ public class Service1RCgetServiceNameImpl implements Service1, Service2, Service
 		} catch ( Exception e ) {
 			response += " unexpected other exception received from getCallbackReference: " + e.toString();
 		} // end try
+
+		// JCA-TA-9044 - getCallback returns a reference proxy typed by the interface of the callback when called from a thread 
+		//               processing an operation of a bidirectional service
+		try {
+			Object callbackReference = requestContext.getCallback();
+		    if ( callbackReference != null ) {
+			    response += " expected non-null reference proxy from getCallback";
+			    if ( callbackReference instanceof Service3Callback ) {
+			    	response += " expected reference proxy has the callback business interface";
+			    	// Invoke the callback...
+			    	Service3Callback callback = (Service3Callback) callbackReference;
+			    	response += callback.callback1("callback");
+			    } else {
+			    	response += " unexpected reference proxy does not have the callback business interface";
+			    }
+		    } else {
+			    response += " unexpected null reference proxy from getCallback";
+		    }
+		} catch ( IllegalArgumentException e ) {
+			response += " unexpected IllegalArgumentException received from getCallback";	
+		} catch ( Exception e ) {
+			response += " unexpected other exception received from getCallback: " + e.toString();
+		} // end try
 		
 		return response;
 	} // end method operation3
+
+	/**
+	 * Callback operation for the Service3Callback callback interface
+	 * - used to test API calls made from code executing a callback operation
+	 * @param input - input String
+	 * @return - returned string
+	 */
+	public String callback1(String input) {
+		String response = "";
+		
+		// JCA-TA-9047 - getServiceReference returns ServiceReference typed by the interface of the callback when called from a thread 
+		//               processing an operation of the callback for a bidirectional service
+		try {
+		    ServiceReference<?> callbackReference = requestContext.getServiceReference();
+		    if ( callbackReference != null ) {
+			    response += " expected non-null ServiceReference from getServiceReference";
+			    Object interfaze = callbackReference.getService();
+			    if ( interfaze instanceof Service3Callback ) {
+			    	response += " expected ServiceReference has the callback business interface";
+			    } else {
+			    	response += " unexpected ServiceReference does not have the callback business interface";
+			    }
+		    } else {
+			    response += " unexpected null ServiceReference from getServiceReference";
+		    }
+		} catch ( IllegalArgumentException e ) {
+			response += " unexpected IllegalArgumentException received from getServiceReference";	
+		} catch ( Exception e ) {
+			response += " unexpected other exception received from getServiceReference: " + e.toString();
+		} // end try
+		
+		return response;
+	} // end method callback1
 
 } // end class

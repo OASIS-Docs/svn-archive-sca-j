@@ -28,12 +28,21 @@ public class JCA_9015_TestCase extends BaseJAXWSTestRunner {
     	                           " expected non-null serviceName from getServiceName" +
     	                           " expected value for returned serviceName" +
     	                           " expected null ServiceReference from getCallbackReference" +
+    	                           " expected null reference proxy from getCallback" +
     	                           "service2 operation1 invoked " +
     	                           " expected non-null ServiceReference from getCallbackReference" +
     	                           " expected ServiceReference has the callback business interface" +
-    	                           "service2 callback1 invoked " +
+    	                           "service2 callback1 invoked" +
+    	                           " expected non-null reference proxy from getCallback" +
+    	                           " expected reference proxy has the callback business interface" +
+    	                           "service2 callback1 invoked" +
+    	                           "service3 operation1 invoked " +
+    	                           " expected non-null ServiceReference from getServiceReference" +
+    	                           " expected ServiceReference has the callback business interface" +
     	                           " expected null from getServiceName" +
-    	                           " expected null ServiceReference from getCallbackReference" ;
+    	                           " expected null ServiceReference from getCallbackReference" +
+    	                           " expected null reference proxy from getCallback" +
+    	                           " expected null ServiceReference from getServiceReference" ;
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
     	config.contributionNames = new String[] { "JCA_General" + _Lang };
