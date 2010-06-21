@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ * Tests invocations of the SCAClientFactory API class:
+ * o invocation of newInstance( URI ) with a valid URI value returns an object which implements the SCAClientFactory class for the 
+ *   SCA Domain identified by the domainURI parameter
+ * o invocation of newInstance( URI ) with an invalid URI value causes a NoSuchDomainException to be thrown
+ * o invocation of newInstance( Properties, URI ) with a valid URI value returns an object which implements the SCAClientFactory class 
+ *   for the SCA Domain identified by the domainURI parameter
+ * o invocation of newInstance( Properties, URI ) with an invalid URI value causes a NoSuchDomainException to be thrown
+ * o invocation of newInstance( Classloader, URI ) with a valid URI value returns an object which implements the SCAClientFactory class 
+ *   for the SCA Domain identified by the domainURI parameter
+ * o invocation of newInstance( Classloader, URI ) with an invalid URI value causes a NoSuchDomainException to be thrown
+ * o invocation of newInstance( Properties, Classloader, URI ) with a valid URI value returns an object which implements the SCAClientFactory 
+ *   class for the SCA Domain identified by the domainURI parameter
+ * o invocation of newInstance( Properties, Classloader, URI ) with an invalid URI value causes a NoSuchDomainException to be thrown
+ * o invocation of getService with a serviceURI that identifies a service in the Domain which has the business interface identified 
+ *   by the interfaze parameter returns a reference proxy object which can be used to invoke operations on the identified service
+ * o invocation of getService with a serviceURI for which there is no service in the domain throws a NoSuchServiceException
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+           name="TEST_JCA_9016">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_9016Component1/Service1"/>
+        <property name="testName">JCA_9016</property>
+    </component>
+
+    <!-- Component which performs invocations of the SCAClient API -->
+    <component name="TEST_JCA_9016Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1SCAClientImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <!-- Valid & invalid Domain URIs for the SCAClient API tests -->
+        <property name="validDomainURIString">http://Domain1</property>
+        <property name="invalidDomainURIString">foo://RandomName</property>
+    </component>    
+    
+    <!-- Component which performs offers a service for a dynamic invocation via the Client API -->
+    <component name="TEST_JCA_9016Component2">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>    
+    
+</composite>
