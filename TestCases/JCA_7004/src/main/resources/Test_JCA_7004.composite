@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ JCA-TA-7004
+ Tests that where a Java interface class is an asynchronous service mapping of a WSDL portType containing 
+ request/response operations that the class is annotated with the "asyncInvocation" intent 
+ - this is the negative version of JCA_7003_Testcase where the asyncInvocation intent is left off the interface class
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_7004">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_7004Component1/Service1AsyncServerError" />
+        <property name="testName">JCA_7004</property>
+    </component>
+    
+    <component name="TEST_JCA_7004Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1AsyncServerErrorImpl"/>
+        <service name="Service1AsyncServerError">
+            <interface.java interface="org.oasisopen.sca.test.Service1AsyncServerError"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component> 
+
+</composite>
