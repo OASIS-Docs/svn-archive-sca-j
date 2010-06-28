@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that where two Java interfaces are otherwise compatible, every method present in both interfaces 
+ where annotated with @OneWay in one interface is also annotated with @OneWay in the other interface
+-->
+<!--
+ The design principle of this test is that a pair of components are linked via a reference/service pair
+ that uses an interface containing a OneWay method and a request/response method - and that the service
+ implementation is COMPOSITE scoped and has state that remembers whether the OneWay method was ever called
+ - and reports this in the response to the request/response operation.  However, the reference side of this
+ wire has an interface that is MISSING the @OneWay annotation on the one way method.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_3013">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_3013Component1/Service1"/>
+        <property name="testName">JCA_3013</property>
+    </component>
+
+    <!-- Component which has a reference with a OneWay method and a request/response method -->
+    <component name="TEST_JCA_3013Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1OneWayMissingCallerImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TEST_JCA_3013Component2/ServiceOneWay">
+            <interface.java interface="org.oasisopen.sca.test.ServiceOneWayMissing"/>
+        </reference>
+    </component>     
+
+ 	<!-- Component which has a COMPOSITE scope implementation and which implements a service which
+ 	     has both a OneWay method and a request/response method.  The request/response method returns
+ 	     a response which indicates whether the OneWay method has ever been called previously -->
+	<component name="TEST_JCA_3013Component2">
+        <implementation.java class="org.oasisopen.sca.test.serviceOneWayImpl"/>
+        <service name="ServiceOneWay">
+        	<interface.java interface="org.oasisopen.sca.test.ServiceOneWay"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>    
+</composite>
