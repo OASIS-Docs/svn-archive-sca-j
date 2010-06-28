@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that  where a Java implementation class has an @WebService annotation with the @endpointInterface attribute 
+ has its (Java) service interface defined by the interface referenced by the @endpointInterface attribute 
+-->
+<!--
+ The design principle of this test is that a client reference is wired to a service but the service declares its interface
+ using a @WebService annotation with an endpointInterface attribute rather than an SCA @Service annotation
+ 
+ It is expected that Component1 will be able to invoke Component2 over the service declared using @WebService. 
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_11009">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_11009Component1/Service1"/>
+        <property name="testName">JCA_11009</property>
+    </component>
+
+    <!-- Component which has a reference with a Java interface with 3 operations -->
+    <component name="TEST_JCA_11009Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1Calls3OperationsImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TEST_JCA_11009Component2/Service3OperationsWSDL">
+            <interface.java interface="org.oasisopen.sca.test.Service3Operations"/>
+        </reference>
+    </component>     
+
+ 	<!-- Component which has a service with a Java interface with 3 operations but which has a
+ 	     @WebService annotation which references a WSDL with a portType with only 2 operations... -->
+	<component name="TEST_JCA_11009Component2">
+        <implementation.java class="org.oasisopen.sca.test.Service3OperationsWebServiceImpl"/>
+        <service name="Service3Operations">
+        	<interface.java interface="org.oasisopen.sca.test.Service3Operations"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>    
+</composite>

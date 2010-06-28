@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ JCA-TA-7006
+ Tests that when an asynchronous service implementation invokes the sendFault method of the supplied ResponseDispatch.object 
+ that the exception is sent to the client of the service operation and if the sendFault method is subsequently invoked a 
+ second time when that method has already been called once for a given ResponseDispatch object, the method throws an IllegalStateException
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_7006">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_7006ControllerComponent/Service1" />
+        <property name="testName">JCA_7006</property>
+    </component>
+    
+    <!-- Component which drives the asynchronous service implementation that is under test and retrieves result
+         data from the datastore -->
+    <component name="TEST_JCA_7006ControllerComponent">
+        <implementation.java class="org.oasisopen.sca.test.asyncControllerWithFaultsImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <property name="storeName">asyncService</property>
+        <reference name="reference1" target="TEST_JCA_7006Component2/Service1WithFaultsAsyncServer">
+            <interface.java interface="org.oasisopen.sca.test.Service1WithFaults"/>
+        </reference>
+        <reference name="dataStore" target="TEST_JCA_7006DataStoreComponent/DataStore"/>
+    </component>     
+    
+    <component name="TEST_JCA_7006Component2">
+        <implementation.java class="org.oasisopen.sca.test.Service1AsyncServerMultiFaultImpl"/>
+        <service name="Service1WithFaultsAsyncServer">
+            <interface.java interface="org.oasisopen.sca.test.Service1WithFaultsAsyncServer"/>
+        </service>
+        <property name="serviceName">asyncService</property>
+        <reference name="dataStore" target="TEST_JCA_7006DataStoreComponent/DataStore"/>
+    </component> 
+
+    <!--  Data Store used to accumulate asynchronous messages -->
+    <component name="TEST_JCA_7006DataStoreComponent">
+    	<implementation.java class="org.oasisopen.sca.test.dataStoreCompositeImpl"/>
+    	<service name="DataStore">
+    		<interface.java interface="org.oasisopen.sca.test.DataStore"/>
+    	</service>
+    </component>
+</composite>
