@@ -55,19 +55,13 @@ public class Service1AsyncServerImpl implements Service1AsyncServer {
 		
 		int invocationCount = 2;	// # of threads to use
 		long maxWaitTime = 5000;	// Max wait time for completion = 5sec
-		long pauseTime = 1000;		// Pause interval to allow initiating thread to complete
 		
 		// Run the tests using a ThreadPoolExecutor
 		ThreadPoolExecutor theExecutor = new ThreadPoolExecutor( 	invocationCount, invocationCount,
 													                maxWaitTime, TimeUnit.MILLISECONDS,
 													                new ArrayBlockingQueue<Runnable>( invocationCount ) );
 		
-		// Wait for a short time to ensure that the invoking thread has time to return
-		try {
-			this.wait(pauseTime);
-		} catch (InterruptedException e) {
-			// Nothing to do here...
-		}
+
 		
 		// Perform the invocations on separate thread...
 		theExecutor.execute( new separateThreadInvoker() );
@@ -79,6 +73,8 @@ public class Service1AsyncServerImpl implements Service1AsyncServer {
 	 * either a service operation or a callback operation
 	 */
 	private class separateThreadInvoker implements Runnable {
+		
+		private long pauseTime = 1000;		// Pause interval to allow initiating thread to complete
 				
 		public separateThreadInvoker() {
 			super();
@@ -86,6 +82,13 @@ public class Service1AsyncServerImpl implements Service1AsyncServer {
 
 		public void run() {
 
+			// Wait for a short time to ensure that the invoking thread has time to return
+			try {
+				Thread.sleep(pauseTime);
+			} catch (InterruptedException e) {
+				// Nothing to do here...
+			}
+			
 			// Invoke the reponse dispatch object to return the response
 			responseHandler.sendResponse( serviceName + " operation1 invoked asynchronously");
 

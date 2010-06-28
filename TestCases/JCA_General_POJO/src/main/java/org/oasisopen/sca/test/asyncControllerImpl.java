@@ -1,6 +1,6 @@
 /*
  *
- * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.    
  *     
  */
@@ -50,7 +50,7 @@ public class asyncControllerImpl implements Service1 {
 		
 		// Wait here for the async service to complete...	
 		try {
-			this.wait(2000);
+			Thread.sleep(2000);
 		} catch (InterruptedException e) {
 			// Nothing to do here...
 		}

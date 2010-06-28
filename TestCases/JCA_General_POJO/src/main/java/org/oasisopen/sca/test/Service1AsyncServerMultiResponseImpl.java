@@ -64,13 +64,6 @@ public class Service1AsyncServerMultiResponseImpl implements Service1AsyncServer
 													                maxWaitTime, TimeUnit.MILLISECONDS,
 													                new ArrayBlockingQueue<Runnable>( invocationCount ) );
 		
-		// Wait for a short time to ensure that the invoking thread has time to return
-		try {
-			this.wait(pauseTime);
-		} catch (InterruptedException e) {
-			// Nothing to do here...
-		}
-		
 		// Perform the invocations on separate thread...
 		theExecutor.execute( new separateThreadInvoker() );
 
@@ -80,6 +73,8 @@ public class Service1AsyncServerMultiResponseImpl implements Service1AsyncServer
 	 * An inner class which performs operations on the ResponseDispatch on a separate thread
 	 */
 	private class separateThreadInvoker implements Runnable {
+		
+		long pauseTime = 1000;		// Pause interval to allow initiating thread to complete
 				
 		public separateThreadInvoker() {
 			super();
@@ -87,6 +82,13 @@ public class Service1AsyncServerMultiResponseImpl implements Service1AsyncServer
 
 		public void run() {
 
+			// Wait for a short time to ensure that the invoking thread has time to return
+			try {
+				Thread.sleep(pauseTime);
+			} catch (InterruptedException e) {
+				// Nothing to do here...
+			} // end try
+			
 			// Invoke the reponseHandler object to return the response
 			responseHandler.sendResponse( serviceName + " operation1 invoked asynchronously");
 
