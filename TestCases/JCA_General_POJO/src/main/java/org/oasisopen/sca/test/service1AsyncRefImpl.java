@@ -43,7 +43,7 @@ public class service1AsyncRefImpl implements Service1 {
 	public Service1WithAsyncMethods reference1 = null;
 	
 	private CallbackHandler callback = new CallbackHandler();
-	private String asyncResponse = null;
+	private volatile String asyncResponse = null;
 	private CountDownLatch theLatch = new CountDownLatch(1);
 	private class CallbackHandler implements AsyncHandler<String> {
 
@@ -77,12 +77,20 @@ public class service1AsyncRefImpl implements Service1 {
 		
 		if( invokeMethods.equals("asyncCallback")) {
 			Future<?> theFuture = reference1.operation1Async(input, callback);
+			if( theFuture == null ) {
+				System.out.println("async Callback method returned a null Future");
+				result = "No Future returned ";
+			} else {
+				System.out.println("async Callback method returned a Future: " + theFuture.isDone());
+				result = "Future returned ";
+			} // end if
+			// Wait for the (asynchronous) return of the response data from the invoked service operation
 			try {
 				theLatch.await(10, TimeUnit.SECONDS);
 			} catch (InterruptedException e) {
 				// Do nothing
 			} // end try
-			result = asyncResponse;
+			result += asyncResponse;
 		} // end if
 		
 		return serviceName + " operation1 invoked" + " " + result;
