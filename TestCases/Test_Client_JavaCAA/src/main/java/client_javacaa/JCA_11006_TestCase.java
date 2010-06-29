@@ -13,7 +13,8 @@ import testClient.TestInvocation;
 
 /**
  * Client for JCA_11006_TestCase
- * Tests that the @Scope annotation is only valid when applied to a component implementation class
+ * Tests that where a Java interface used to declare an SCA reference interface contains the additional client side 
+ * asynchronous polling and callback methods defined by JAX-WS, that the interface is treated as valid and is used for the reference.
  */
 public class JCA_11006_TestCase extends BaseJAXWSTestRunner {
 
