@@ -24,7 +24,8 @@ public class JCA_11008_TestCase extends BaseJAXWSTestRunner {
     	TestConfiguration config = new TestConfiguration();
     	config.testName 		 = "JCA_11008";
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "JCA_11008 request service1 operation1 invoked service2 operation1 invoked service3 operation1 invoked";
+    	config.output[0] 		 = "JCA_11008 request service1 operation1 invoked" + 
+    	                           " service2 operation1 invoked Future returned service3 operation1 invoked";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
     	config.contributionNames = new String[] { "JCA_11008", "JCA_General" + _Lang };
