@@ -33,7 +33,7 @@
        <repository>
           <id>local.release</id>
           <name>My Local Distribution Repository</name>
-          <url>file:\\C:\Strategy\SCA\OASIS-Java\Release</url>
+          <url>file:\\C:\Strategy\SCA\OASIS-Java\OASIS_Code\sca-j\Release</url>
        </repository>
     </distributionManagement>
 
