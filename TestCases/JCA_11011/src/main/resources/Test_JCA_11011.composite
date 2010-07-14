@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that  where a Java service interface contains a @WebResult annotation with its @header attribute set to "true", 
+ that the interface is treated as if it had the SOAP intent applied
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_11011">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_11011Component1/Service1"/>
+        <property name="testName">JCA_11011</property>
+    </component>
+
+    <!-- Component which has a service which is declared using a Java interface that has JAX-WS annotations
+         applied that imply that the SOAP intent is applied - but where the mutually exclusive test:antiSoap
+         intent is also applied, which should result in an exception -->
+    <component name="TEST_JCA_11011Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1" requires="test:antiSoap" policySets="test:PolicySetAntiSOAP">
+            <interface.java interface="org.oasisopen.sca.test.Service1WithWebResult"/>
+            <binding.ws/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component>    
+
+</composite>
