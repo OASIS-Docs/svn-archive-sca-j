@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that where a client component Java implementation has a reference that uses the async callback client API to invoke a service
+ which is an "asyncInvocation" service, where the response to an operation is received some arbitrary time after the request is
+ made, the the client is able to make the invocation successfully and get back the result.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_11017">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_11017Component1/Service1"/>
+        <property name="testName">JCA_11017</property>
+    </component>
+
+    <!-- Component which has a reference which is declared with a Java interface that includes the
+         additional asynchronous client side methods defined by JAXWS and which invokes the
+         reference methods using async callback -->
+    <component name="TEST_JCA_11017Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1AsyncRefImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <property name="invokeMethods">asyncCallback asyncCallback</property>
+        <property name="invokeParm">request exception</property>
+        <reference name="reference1" target="TEST_JCA_11017Component2/Service1AsyncServer">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </reference>
+    </component>     
+
+    <component name="TEST_JCA_11017Component2">
+        <implementation.java class="org.oasisopen.sca.test.Service1AsyncServerImpl"/>
+        <service name="Service1AsyncServer">
+            <interface.java interface="org.oasisopen.sca.test.Service1AsyncServer"/>
+            <binding.ws/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component> 
+
+</composite>
