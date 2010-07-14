@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
  *
- * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.    
  *   
 -->
@@ -37,6 +37,8 @@
         <module>JCA_3010</module>
         <module>JCA_3011</module>
         <module>JCA_3012</module>
+        <module>JCA_3013</module>
+        <module>JCA_3014</module>
         <module>JCA_7004</module>
         <module>JCA_8001</module>
         <module>JCA_8002</module>
@@ -69,6 +71,13 @@
         <module>JCA_11006</module>
         <module>JCA_11007</module>
         <module>JCA_11008</module>
+        <module>JCA_11010</module>
+        <module>JCA_11011</module>
+        <module>JCA_11012</module>
+        <module>JCA_11013</module>
+        <module>JCA_11014</module>
+        <module>JCA_11015</module>
+        <module>JCA_11016</module>
         <module>JCA_General_POJO</module>
         <module>Test_Client_JavaCAA</module>
     </modules>

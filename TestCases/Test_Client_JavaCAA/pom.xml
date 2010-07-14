@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
  *
- * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.    
  *   
 -->
@@ -17,12 +17,11 @@
 	<name>OASIS Java CAA TestCases - Test Client</name>
 
 	<dependencies>
-        <!-- This is the SCA API bundle: in the long run it must be published by 
-             OASIS, but for the present, this is using the Apache Tuscany version -->
+        <!-- This is the SCA API bundle: published by OASIS -->
         <dependency>
-            <groupId>org.apache.tuscany.sca</groupId>
-            <artifactId>tuscany-sca-api</artifactId>
-            <version>2.0-SNAPSHOT</version>
+            <groupId>org.oasis-open.sca.j</groupId>
+            <artifactId>sca-caa-apis</artifactId>
+            <version>1.1-CD04</version>
         </dependency>
 
         <!-- The base test client from the SCA Assembly test suite-->
