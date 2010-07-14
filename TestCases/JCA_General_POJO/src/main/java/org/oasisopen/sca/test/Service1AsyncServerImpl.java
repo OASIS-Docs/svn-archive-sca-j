@@ -42,7 +42,7 @@ public class Service1AsyncServerImpl implements Service1AsyncServer {
 		
 		// Now kick off processing on a separate thread that will dispatch the response some time after this
 		// initial method returns...
-		runResponseThread();
+		runResponseThread( input );
 		
 		// return
 		return;
@@ -51,7 +51,7 @@ public class Service1AsyncServerImpl implements Service1AsyncServer {
 	/**
 	 * Method used to run a separate thread, to invoke the ResponseDispatch
 	 */
-	private void runResponseThread() {
+	private void runResponseThread( String input ) {
 		
 		int invocationCount = 2;	// # of threads to use
 		long maxWaitTime = 5000;	// Max wait time for completion = 5sec
@@ -64,7 +64,7 @@ public class Service1AsyncServerImpl implements Service1AsyncServer {
 
 		
 		// Perform the invocations on separate thread...
-		theExecutor.execute( new separateThreadInvoker() );
+		theExecutor.execute( new separateThreadInvoker( input ) );
 
 	} // end method runResponseThread
 
@@ -75,9 +75,11 @@ public class Service1AsyncServerImpl implements Service1AsyncServer {
 	private class separateThreadInvoker implements Runnable {
 		
 		private long pauseTime = 1000;		// Pause interval to allow initiating thread to complete
+		private String input;				// Input parameter
 				
-		public separateThreadInvoker() {
+		public separateThreadInvoker( String input ) {
 			super();
+			this.input = input;
 		} // end constructor
 
 		public void run() {
@@ -89,9 +91,14 @@ public class Service1AsyncServerImpl implements Service1AsyncServer {
 				// Nothing to do here...
 			}
 			
-			// Invoke the reponse dispatch object to return the response
-			responseHandler.sendResponse( serviceName + " operation1 invoked asynchronously");
+			if( "exception".equals(input) ) {
+				// Invoke the response dispatch object to return a an exception
+				responseHandler.sendFault( new BusinessFault1(serviceName + " operation1 invoked asynchronously"));
 
+			} else {
+				// Invoke the response dispatch object to return a response
+				responseHandler.sendResponse( serviceName + " operation1 invoked asynchronously");
+			} // end if 
 		} // end method run
 		
 	} // end class separateThreadInvoker

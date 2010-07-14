@@ -7,6 +7,7 @@
 package org.oasisopen.sca.test;
 
 import org.oasisopen.sca.ResponseDispatch;
+import org.oasisopen.sca.annotation.AsyncFault;
 import org.oasisopen.sca.annotation.AsyncInvocation;
 import org.oasisopen.sca.annotation.Remotable;
 
@@ -31,8 +32,7 @@ public interface Service1AsyncServer {
 	 * @param input - input parameter as a String
 	 * @param handler - the ResponseDispatch<String> handler used to send the response message (a String in this case)
 	 */
+	@AsyncFault( {BusinessFault1.class, BusinessFault2.class} )
 	public void operation1Async( String input, ResponseDispatch<String> handler );
-	
-
 
 } // end interface Service1AsyncServer
