@@ -10,9 +10,9 @@ import org.oasisopen.sca.annotation.Remotable;
 
 /**
  * ServiceOneWay service interface but with the inonly1 operation missing its @OneWay annotation
- * This interface has 2 methods
- * - a OneWay method missing its @OneWay annotation
- * - a Request/Response method
+ * 2 operations
+ * - "inonly1" a OneWay method missing its @OneWay annotation, string input
+ * - "operation1" a Request/Response method, string input, string output
  */
 @Remotable
 public interface ServiceOneWayMissing {

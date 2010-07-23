@@ -11,7 +11,10 @@ import org.oasisopen.sca.test.Constants;
 import org.oasisopen.sca.annotation.PolicySets;
 
 /**
- * A test service interface
+ * Service interface
+ * - 1 operation "operation1", string input, string output
+ * - interface is annotated with policy set PolicySet1
+ * - operation is annotated with policy set PolicySet2
  * @author Dave Booz
  *
  */

@@ -15,7 +15,7 @@ import org.oasisopen.sca.test.Service1;
  * 1 service with interface Service1
  * 0 references
  *
- * @author MikeEdwards
+ * Implementation has constructor with parameter annotated with @Property
  *
  */
 @Service(Service1.class)

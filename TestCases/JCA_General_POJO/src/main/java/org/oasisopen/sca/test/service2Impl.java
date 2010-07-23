@@ -12,7 +12,8 @@ import org.oasisopen.sca.test.Service2;
 
 /**
  * Simple Java component implementation for business interface Service2
- * @author MikeEdwards
+ * 1 service with interface Service2
+ * 0 references
  *
  */
 @Service(Service2.class)

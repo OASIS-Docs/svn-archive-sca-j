@@ -10,9 +10,8 @@ import org.oasisopen.sca.annotation.Callback;
 import org.oasisopen.sca.annotation.Remotable;
 
 /**
- * A bi-directional service interface
- * @author DaveBooz
- *
+ * A bi-directional service interface with callback interface Service3Callback
+ * - 1 operation "operation3", string input, string output
  */
 @Remotable
 @Callback(Service3Callback.class)

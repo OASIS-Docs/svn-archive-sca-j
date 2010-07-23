@@ -15,7 +15,10 @@ import org.oasisopen.sca.test.Service1;
 /**
  * Java component implementation with
  * 1 service with interface Service1
- * 0 references 
+ * 3 references 
+ * - requiredRef (1..1) with interface Service1
+ * - singledRef (0..1) with interface Service1 (intended to be unwired)
+ * - multiRef (0..n) with interface Service1
  * 
  * This implementation performs invocations of the getServiceReference() method of the ComponentContext API and
  * checks that the results conform to a series of specification requirements

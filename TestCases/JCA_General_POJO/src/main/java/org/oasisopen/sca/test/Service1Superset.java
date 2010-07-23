@@ -7,8 +7,7 @@
 package org.oasisopen.sca.test;
 
 /**
- * A superset of the basic test service interface
- * @author MikeEdwards
+ * A superset of the Service1 interface
  *
  */
 import org.oasisopen.sca.annotation.Remotable;

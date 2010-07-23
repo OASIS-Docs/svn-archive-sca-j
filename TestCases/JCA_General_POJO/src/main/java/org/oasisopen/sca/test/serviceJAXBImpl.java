@@ -17,10 +17,11 @@ import org.oasisopen.sca.test.JAXB.JAXB_Class2;
 
 /**
  * Java component implementation
- * 1 service with interface Service1
+ * 1 service with interface ServiceJAXB
  * 0 references
  *
- * @author MikeEdwards
+ * invocation of operation1 causes the implementation to read data from the supplied JAXB_Class1 parameter and
+ * return data in all the fields of the returned JAXB_Class2 parameter
  *
  */
 @Service(ServiceJAXB.class)

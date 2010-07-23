@@ -13,7 +13,7 @@ import org.oasisopen.sca.test.Service1;
 /**
  * Java component implementation with
  * 1 service with interface Service1,
- * 1 reference (1..1) with interface Service5Intents
+ * 1 reference (1..1) with interface Service6PolicySets
  * reference gets called when service1 operation1 is invoked
  * @author Dave Booz
  *

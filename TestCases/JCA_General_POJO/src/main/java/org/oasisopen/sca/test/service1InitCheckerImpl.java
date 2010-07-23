@@ -17,7 +17,7 @@ import org.oasisopen.sca.test.Service1;
  * - invocationCount
  * - expectedResponse
  * 
- * The implementation invokes the  
+ * The implementation invokes the reference invocationCount times and checks for the response expectedResponse
  */
 @Service(Service1.class)
 public class service1InitCheckerImpl implements Service1 {

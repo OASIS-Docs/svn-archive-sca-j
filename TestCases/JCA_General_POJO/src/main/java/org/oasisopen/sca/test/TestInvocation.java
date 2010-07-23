@@ -14,7 +14,8 @@ import org.oasisopen.sca.test.TestException;
 
 /**
  * Basic interface to invoke testcases
- * @author MikeEdwards
+ * 1 operation
+ * - "invokeTest", string input, string output
  *
  */
 @Remotable

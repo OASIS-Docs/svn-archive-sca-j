@@ -12,7 +12,7 @@ import org.oasisopen.sca.test.Service1;
 
 /**
  * Java component implementation
- * 1 service with interface Service5Intents
+ * 1 service with interface Service6PolicySets
  * 0 references
  *
  * @author MikeEdwards

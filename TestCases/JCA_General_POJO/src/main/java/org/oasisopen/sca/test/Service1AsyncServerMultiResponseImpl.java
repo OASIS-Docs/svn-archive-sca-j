@@ -17,7 +17,7 @@ import org.oasisopen.sca.annotation.*;
 /**
  * Java component implementation
  * 1 service with interface Service1AsyncServer
- * 0 references
+ * 1 reference (1..1) with interface DataStore
  *
  * Async server implementation of the Service1 service which invokes ResponseDispatch.sendResponse() method more than once
  *

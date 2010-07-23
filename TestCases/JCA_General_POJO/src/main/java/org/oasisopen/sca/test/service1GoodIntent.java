@@ -14,10 +14,9 @@ import org.oasisopen.sca.test.TestIntent2;
 /**
  * Java component implementation
  * 1 service with interface Service1
- * 1 reference
- * 1 property
+ * 3 references
  *
- * @author Dave Booz
+ * Implementation has all references annotated with TestIntent2
  *
  */
 @Service(Service1.class)

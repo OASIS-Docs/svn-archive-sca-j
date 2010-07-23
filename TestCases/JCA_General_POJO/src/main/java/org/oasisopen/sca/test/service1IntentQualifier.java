@@ -15,7 +15,7 @@ import org.oasisopen.sca.test.Service1;
  * 1 service with interface Service1
  * 0 references
  *
- * @author MikeEdwards
+ * Implementation class is annotated with TestIntent6.qual1
  *
  */
 @Service(Service1.class)

@@ -9,7 +9,8 @@ package org.oasisopen.sca.test;
 import org.oasisopen.sca.annotation.Remotable;
 
 /**
- * A remotable service interface used for a Callback from Service7
+ * Remotable service interface used for a Callback from Service7
+ * - 1 operation "service7Callback1" string input, string output
  *
  */
 @Remotable

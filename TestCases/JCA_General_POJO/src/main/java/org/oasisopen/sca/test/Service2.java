@@ -10,7 +10,7 @@ import org.oasisopen.sca.annotation.Remotable;
 
 /**
  * A test service interface, designed to be incompatible with the Service1 interface
- * @author MikeEdwards
+ * 1 operation "operation2", int input, int output
  *
  */
 @Remotable

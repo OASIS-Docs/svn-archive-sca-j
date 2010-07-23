@@ -13,7 +13,7 @@ import org.oasisopen.sca.test.MultipleService;
 /**
  * Java component implementation with
  * 1 service with interface Service1,
- * 1 reference (1..1) with interface ParallelService
+ * 1 reference (1..1) with interface MultipleService
  * The reference gets called multiple times in parallel when service1 operation1 is invoked
  *
  */

@@ -21,7 +21,9 @@ import org.oasisopen.sca.test.Service1;
 /**
  * Java component implementation with
  * 1 service with interface Service1
- * 0 references 
+ * 2 references
+ * - singleRef (1..1) with interface Service1
+ * - callback3Ref (1..1) with interface Service3WithCallback 
  * 
  * This implementation performs invocations of the RequestContext getServiceName() method of the API and
  * checks that the results conform to a series of specification requirements

@@ -17,8 +17,6 @@ import org.oasisopen.sca.test.Service1;
  * 
  * This implementation refuses to initialize - it throws an exception from its @Init method
  *
- * @author MikeEdwards
- *
  */
 @Service(Service1.class)
 @Scope("COMPOSITE")

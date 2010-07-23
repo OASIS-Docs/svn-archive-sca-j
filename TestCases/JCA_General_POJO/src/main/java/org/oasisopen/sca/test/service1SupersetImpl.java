@@ -12,7 +12,8 @@ import org.oasisopen.sca.test.Service1Superset;
 
 /**
  * Simple Java component implementation for business interface Service1Superset
- * @author MikeEdwards
+ * 1 service with interface Service1Superset
+ * 0 references
  *
  */
 @Service(Service1Superset.class)

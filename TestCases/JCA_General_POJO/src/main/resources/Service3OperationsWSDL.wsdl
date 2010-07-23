@@ -4,7 +4,7 @@
  * Copyright(C) OASIS(R) 2009, 2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.    
  *   
- * WSDL version of the Service1 interface 
+ * WSDL version of the Service3OperationsWSDL interface 
 -->
 <!--
 	WSDL for the Service3OperationsWSDL interface, where the WSDL has a portType deliberately containing only 2 operations

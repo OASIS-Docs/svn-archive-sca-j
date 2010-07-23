@@ -9,9 +9,10 @@ package org.oasisopen.sca.test;
 import org.oasisopen.sca.annotation.Remotable;
 
 /**
- * A test service interface
- * @author Dave Booz
- *
+ * Service interface:
+ * 1 operation "operation1", string input, string output
+ * - entire interface is annotated with TestIntent4
+ * - operation1 is annotated with TestIntent3
  */
 @Remotable
 @TestIntent4

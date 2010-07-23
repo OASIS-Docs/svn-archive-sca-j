@@ -11,9 +11,9 @@ import org.oasisopen.sca.annotation.Remotable;
 
 /**
  * ServiceOneWay service interface
- * This interface has 2 methods
- * - a OneWay method
- * - a Request/Response method
+ * 2 operations:
+ * - "inonly1" a OneWay method, string input
+ * - "operation1" a Request/Response method, string input, string output
  */
 @Remotable
 public interface ServiceOneWay {

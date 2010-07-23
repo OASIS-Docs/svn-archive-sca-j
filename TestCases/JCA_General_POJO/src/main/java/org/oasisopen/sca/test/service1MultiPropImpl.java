@@ -14,8 +14,7 @@ import org.oasisopen.sca.test.Service1;
  * Java component implementation
  * 1 service with interface Service1
  * 0 references
- *
- * @author Dave Booz
+ * 1 property which is multi-valued
  *
  */
 @Service(Service1.class)

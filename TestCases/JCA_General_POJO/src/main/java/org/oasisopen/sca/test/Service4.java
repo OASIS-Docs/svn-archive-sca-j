@@ -10,7 +10,7 @@ import org.oasisopen.sca.annotation.Remotable;
 
 /**
  * A remotable service interface containing 1 operation with a (Java) mutable parameter
- * @author MikeEdwards
+ * 1 operation "operation1" StringBuffer input, string output
  *
  */
 @Remotable

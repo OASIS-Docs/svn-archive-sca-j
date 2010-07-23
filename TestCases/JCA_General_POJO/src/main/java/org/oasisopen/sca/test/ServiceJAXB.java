@@ -12,6 +12,7 @@ import org.oasisopen.sca.test.JAXB.JAXB_Class2;
 
 /**
  * ServiceJAXB service interface
+ * - 1 operation "operation1", JAXB_Class1 input, JAXB_Class2 output
  * This interface has JAXB classes as parameters
  */
 @Remotable
