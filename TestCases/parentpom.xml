@@ -66,8 +66,6 @@
        <!-- End of material for OASIS SVN repo -->
     </repositories>
 
-    </repositories>
-
     <pluginRepositories>
         <!-- Apache repository for artifacts released by Apache TLP projects -->
         <pluginRepository>
