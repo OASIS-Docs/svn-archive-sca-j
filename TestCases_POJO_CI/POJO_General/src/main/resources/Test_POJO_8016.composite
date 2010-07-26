@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that a POJO implementation class with @Service annotation and @Remotable annotation, where the @Service annotation 
+ references an interface which does not contain an @Remotable annotation has a componentType with a <service/> element with 
+ <interface.java/> set with @interface set to the fully qualified name of the interface class in the value attribute of the 
+ @Service annotation and the @remotable attribute set to "true"
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_POJO_8016">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+		<!-- This reference has an interface of Service1 which is @Remotable -->
+        <reference name="reference1" target="TEST_POJO_8016Component1/Service1NoRemotable"/>
+        <property name="testName">POJO_8016</property>
+    </component>
+
+    <!-- Component with an implementation which has a service which is defined by an interface which has no
+         @Remotable annotation but where the implementation class is marked @Remotable - which should result
+         in the service having @remotable="true" in the interface for the service -->
+    <component name="TEST_POJO_8016Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1NoRemotableImpl"/>
+        <service name="Service1NoRemotable"/>
+        <property name="serviceName">service1</property>
+    </component> 
+
+</composite>

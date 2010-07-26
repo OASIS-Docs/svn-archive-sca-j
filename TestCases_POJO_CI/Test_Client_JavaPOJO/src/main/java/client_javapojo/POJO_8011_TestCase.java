@@ -13,12 +13,11 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_8011_TestCase
- * Tests that a POJO implementation with no @Reference annotations and also with no @Property annotations 
- * and which has a public setter method which is not part of a service interface and which has a parameter 
- * typed by an interface which is annotated with @Remotable has a componentType with a <reference/> element 
- * with @name set to the Javabeans property name derived from the setter method name and @multiplicity of 
- * 1..1 and with an <interface.java/> subelement which references the fully qualified name of the interface 
- * class
+ * Tests that a POJO implementation with no @Reference annotations and also with no @Property annotations and 
+ * which has a public setter method which is not part of a service interface and which has a parameter which is not 
+ * typed by an interface annotated with @Remotable or an array or a parameterized java.util.Collection has 
+ * a componentType with a <property/> element with @name set to the Javabeans property name derived from 
+ * the setter method name and @type set to the JAXB mapping of the type of the setter method and with @many set to "false"
  */
 public class POJO_8011_TestCase extends BaseJAXWSTestRunner {
 

@@ -1,6 +1,6 @@
 /*
  *
- * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.    
  *   
  */
@@ -12,8 +12,8 @@ import org.oasisopen.sca.test.Service1;
 
 /**
  * Java component implementation with
- * 1 service with interface Service1,
- * 1 reference (1..1) with interface Service1
+ * 1 service with interface Service1, no @Service annotation
+ * 1 reference "reference1" (1..1) with interface Service1, no @Reference annotation
  * reference gets called when service1 operation1 is invoked
  * 
  * The class has no @Property annotations and no @Reference annotations but it has a setter method

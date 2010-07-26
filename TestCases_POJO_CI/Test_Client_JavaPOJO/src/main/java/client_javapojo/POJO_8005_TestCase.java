@@ -1,5 +1,5 @@
 /*
- * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.    
  */
 package client_javapojo;
@@ -13,10 +13,10 @@ import testClient.TestInvocation;
 
 /**
  * Client for POJO_8005_TestCase
- * Tests that intent annotations can be used to annotate every place that a reference
- * is allowed (setter method, field, or constructor parameter).
- *  
- * This testcase is expected to fail
+ * Tests that where a POJO implementation class has no @Service annotations and does not implement an interface class 
+ * which is annotated with @Remotable, that the componentType of the implementation has a single <service/> element 
+ * with @name set to the simple name of the implementation class and an <interface.java/> sublement with @interface set 
+ * to the fully qualified name of the implementation class
  */
 public class POJO_8005_TestCase extends BaseJAXWSTestRunner {
 

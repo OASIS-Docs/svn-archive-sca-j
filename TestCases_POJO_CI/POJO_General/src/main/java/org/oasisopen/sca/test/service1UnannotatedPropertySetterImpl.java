@@ -15,13 +15,12 @@ import org.oasisopen.sca.test.Service1;
 
 /**
  * Java component implementation with
- * 1 service with interface Service1,
+ * 1 service with interface Service1, no @Service annotation
  * 0 references
  * 1 property with the name "dateProperty"
  * The class has no @Property annotations and no @Reference annotations but it has a setter method
  * which has a parameter which is not typed by an interface which has a @Remotable annotation
  */
-@Service(Service1.class)
 public class service1UnannotatedPropertySetterImpl implements Service1 {
 	
 	private String serviceName = "service1";
