@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that an implementation class with a constructor parameter which has an interface type and is annotated with 
+ @Reference has a componentType with a <reference/> element with an <interface.java/> subelement with @interface 
+ set to the fully qualified name of the interface type
+ 
+ The design principle of this testcase is that the composite declares a component with an intent on a reference which
+ is only satisfied by the policySet which is declared on that reference by the implementation class - if the policySet 
+ is not introspected correctly, the intent will not be satisfied and the test will fail.
+ 
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_POJO_8021">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_8021Component1/Service1"/>
+        <property name="testName">POJO_8021</property>
+    </component>
+
+    <!-- Component with an implementation which has an @Reference field which also has a @PolicySets annotation -->
+    <component name="TEST_POJO_8021Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1ReferencePolicySetsImpl"/>
+        <service name="Service1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <!-- Service is declared with an intent that is satisfied by the policySet declared in the implementation -->
+        <reference name="reference1" target="TEST_POJO_8021Component2/Service1" requires="test:testIntent3"/>
+    </component> 
+    
+    <component name="TEST_POJO_8021Component2">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component> 
+
+</composite>

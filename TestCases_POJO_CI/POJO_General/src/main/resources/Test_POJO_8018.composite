@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that an implementation class with a setter method that takes an interface type parameter and is annotated with 
+ @Reference has a componentType with a <reference/> element with an <interface.java/> subelement with @interface set 
+ to the fully qualified name of the interface type
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_POJO_8018">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_8018Component1/Service1"/>
+        <property name="testName">POJO_8018</property>
+    </component>
+
+    <!-- Component with an implementation which has a setter method typed by an interface parameter and annotated with
+         @Reference -->
+    <component name="TEST_POJO_8018Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1ReferenceSetterImpl"/>
+        <service name="Service1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TEST_POJO_8018Component2/Service1"/>
+    </component> 
+    
+    <component name="TEST_POJO_8018Component2">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component> 
+
+</composite>

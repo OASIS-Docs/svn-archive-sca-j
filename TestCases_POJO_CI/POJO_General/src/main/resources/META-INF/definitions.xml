@@ -37,5 +37,10 @@ Definitions file containing intent definitions for all the testcases
       <!-- This policy intentionally left blank -->
 
    </policySet>
+   
+   <policySet name="PolicySet3" provides="test:testIntent3" appliesTo="//binding.sca">
+      <!-- This policy intentionally left blank -->
+
+   </policySet>
 
 </definitions>
