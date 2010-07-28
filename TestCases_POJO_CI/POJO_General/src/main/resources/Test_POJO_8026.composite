@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that an implementation class with zero @Service, @Reference, @Property annotations, which has a public setter method, 
+ not part of a service interface, with a parameter type which is a java.util.Collection parameterized by an interface class 
+ annotated with @Remotable has a componentType with a <reference/> element with @name set to the JavaBeans property name 
+ from the setter method name, @multiplicity set to 1..n and an <interface.java/> subelement which references the fully 
+ qualified name of the interface class
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_POJO_8026">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_8026Component1/Service1"/>
+        <property name="testName">POJO_8026</property>
+    </component>
+
+    <!-- Component with an implementation which has no @Service, @Reference, @Property annotations and has a public setter
+         method typed by a collection of an interface that is annotated with @Remotable -->
+    <component name="TEST_POJO_8026Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1UnannotatedMultiRefCollSetterImpl"/>
+        <service name="Service1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TEST_POJO_8026Component2/Service1 TEST_POJO_8026Component3/Service1"/>
+    </component> 
+    
+    <component name="TEST_POJO_8026Component2">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component> 
+    
+    <component name="TEST_POJO_8026Component3">
+        <implementation.java class="org.oasisopen.sca.test.service1Impl"/>
+        <service name="Service1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service3</property>
+    </component> 
+
+</composite>

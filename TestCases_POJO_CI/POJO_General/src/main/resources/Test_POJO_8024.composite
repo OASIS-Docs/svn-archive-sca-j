@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that an implementation class has a @PolicySets annotation on the class with one policy set declared, has a componentType 
+ with a <implementation.java/> element with a @policySets attribute present containing the policy set declared in the @PolicySets 
+ annotation
+ 
+ The design principle of this testcase is that the composite declares a component with an intent on the implementation which
+ is only satisfied by the policySet which is declared on the implementation class - if the policySet 
+ is not introspected correctly, the intent will not be satisfied and the test will fail.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_POJO_8024">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_8024Component1/Service1"/>
+        <property name="testName">POJO_8024</property>
+    </component>
+
+    <!-- Component with an implementation which has no @Service annotation, no @Reference annotation, no @Property annotation
+         and a @PolicySets annotation with a policySet -->
+    <component name="TEST_POJO_8024Component1">
+        <!-- Implementation class is declared with an @PolicySets annotation on the class naming a policy set that
+             satisfies the test:testIntent2 intent -->
+        <implementation.java class="org.oasisopen.sca.test.Service1WithImplPolicySetsImpl" requires="test:testIntent2"/>
+        <service name="Service1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component> 
+
+</composite>

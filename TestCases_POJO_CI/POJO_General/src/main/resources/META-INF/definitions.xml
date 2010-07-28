@@ -42,5 +42,10 @@ Definitions file containing intent definitions for all the testcases
       <!-- This policy intentionally left blank -->
 
    </policySet>
+   
+   <policySet name="PolicySet4" provides="test:testIntent2" appliesTo="//implementation.java">
+      <!-- This policy intentionally left blank -->
+
+   </policySet>
 
 </definitions>
