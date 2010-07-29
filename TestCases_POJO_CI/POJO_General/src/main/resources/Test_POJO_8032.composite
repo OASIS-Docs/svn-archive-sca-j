@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that an implementation class with a service method with javax.jws.WebResult annotation on a parameter with the 
+ @header property set to "true", has a component type with a <service/> element with @requires attribute containing 
+ the "sca:SOAP" intent
+ 
+ Testcase design is that an intent mutually exclusive with "sca:SOAP" is declared on the component service - if the
+ @WebResult annotation is correctly interpreted, the SOAP intent on the <service/> in the componentType will be mutually
+ exclusive with this and a failure will result.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_POJO_8032">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_8032Component1/Service1"/>
+        <property name="testName">POJO_8032</property>
+    </component>
+
+    <!-- Component with an implementation which has a @WebResult annotation on a service method -->
+    <component name="TEST_POJO_8032Component1">
+        <!-- Implementation class has a @WebResult annotation on a service method with @header = true -->
+        <implementation.java class="org.oasisopen.sca.test.Service1JWSWebResultImpl"/>
+        <service name="Service1" requires="test:antiSoap" policySets="test:PolicySetAntiSOAP">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component> 
+
+</composite>

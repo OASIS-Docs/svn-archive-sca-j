@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that an implementation class with zero @Service, @Reference, @Property annotations, which has a public setter method, 
+ not part of a service interface, with a parameter type which is a java.util.Collection not parameterized by an interface class 
+ annotated with @Remotable has a componentType with a <property/> element with @name set to the JavaBeans property name from 
+ the setter method name, @type set to the JAXB mapping of the type of the setter parameter and @many set to "true"
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+           name="TEST_POJO_8027">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_8027Component1/Service1"/>
+        <property name="testName">POJO_8027</property>
+    </component>
+
+    <!-- Component with an implementation which has no @Service, @Reference, @Property annotations
+         but has a setter method which has a parameter which is a Collection not typed by an interface -->
+    <component name="TEST_POJO_8027Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1UnannotatedManyPropertySetterImpl"/>
+        <service name="Service1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <property name="dateProperty" type="xsd:dateTime">
+        	<value>2002-09-13T09:00:00</value>
+        	<value>2010-10-28T23:05:13</value>
+        </property>
+    </component>
+</composite>

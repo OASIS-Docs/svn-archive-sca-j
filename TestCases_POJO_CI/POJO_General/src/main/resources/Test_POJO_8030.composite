@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that an implementation class with a javax.jws.WebService annotation and no @Service annotation, where the 
+ @WsdlLocation annotation property is set to a WSDL document, has a component type with a <service/> element with 
+ @name set to the name property on the @WebService annotation and an <interface.wsdl/> subelement with the 
+ @interface attribute set to the portType referenced by the value of the WsdlLocation property
+ 
+ The design principle of this testcase is that the WSDL document has a Service1 portType which has an SCA @requires
+ extension that has the intent SOAP.v1_2 - the using component has a <service/> element that is marked with @requires
+ SOAP.v1_1, which is mutually exclusive with SOAP.v1_2.  In addition, the <service/> element has a <binding.ws/>
+ subelement which MUST satisfy SOAP.v1_1.  IF the runtime operates correctly, the SOAP.v1_2 intent from the WSDL will
+ be introspected and found to clash with the SOAP.v1_1 intent on the <service/> and the runtime should throw an exception.
+ If the WSDL is not handled correctly, then the clash will not be spotted and the test will run without an error.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:sca="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           name="TEST_POJO_8030">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_8030Component1/Service1"/>
+        <property name="testName">POJO_8030</property>
+    </component>
+
+    <!-- Component with an implementation which has a @WebService annotation with its WsdlLocation property set
+         to a WSDL with a Service1 portType that has @requires="sca:SOAP.v1_2" -->
+    <component name="TEST_POJO_8030Component1">
+        <!-- Implementation class has a @WebService annotation only -->
+        <implementation.java class="org.oasisopen.sca.test.Service1JWSWebServiceWSDLImpl"/>
+        <!-- Service is marked to require SOAP.v1_1 which is mutually exclusive with SOAP.v1_2 -->
+        <service name="Service1" requires="sca:SOAP.v1_1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
+        	<!-- binding.ws is required to support the SOAP.v1_1 intent -->
+        	<binding.ws/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component> 
+
+</composite>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="ASCII"?>
 <!--
  *
- * Copyright(C) OASIS(R) 2005,2009. All Rights Reserved.
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
  * OASIS trademark, IPR and other policies apply.    
  *   
 -->
@@ -47,5 +47,14 @@ Definitions file containing intent definitions for all the testcases
       <!-- This policy intentionally left blank -->
 
    </policySet>
+   
+   <!-- An intent that is mutually exclusive with the standard sca:SOAP intent -->
+   <intent name="antiSoap" constrains="sca:binding" intentType="interaction" excludes="sca:SOAP"/>
+   
+   <!-- PolicySet to satisfy the "antiSoap" intent declared here -->
+   <policySet name="PolicySetAntiSOAP" provides="test:antiSoap" appliesTo="//binding.ws">
+      <!-- This policy intentionally left blank -->
+   </policySet>
+   
 
 </definitions>
