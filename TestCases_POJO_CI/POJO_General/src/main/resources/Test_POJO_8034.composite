@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that an implementation class with a javax.xml.ws.WebServiceProvider annotation, has a component type with 
+ a <service/> element with an <interface.java/> subelement set to the fully qualified name of the implementation class
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_POJO_8034">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_POJO_8034Component1/Service1"/>
+        <property name="testName">POJO_8034</property>
+    </component>
+
+    <!-- Component with an implementation which has a @WebServiceProvider annotation with its EndpointInterface property set -->
+    <component name="TEST_POJO_8034Component1">
+        <!-- Implementation class has a @WebService annotation only -->
+        <implementation.java class="org.oasisopen.sca.test.Service1JWSWebServiceProviderImpl"/>
+        <service name="Service1">
+        	<interface.java interface="org.oasisopen.sca.test.Service1JWSWebServiceProviderImpl"/>
+        </service>
+        <property name="serviceName">service1</property>
+    </component> 
+
+</composite>
