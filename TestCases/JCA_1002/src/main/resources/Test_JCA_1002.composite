@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+  Tests that when an <interface/> element of a <component/> <reference/> has an interface that is marked bidirectional,
+  where the forward interface is marked local, then the callback interface is also marked local
+  -->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_1002">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_1002Component1/Service1" />
+        <property name="testName">JCA_1002</property>
+    </component>
+    
+    <!-- Component which has a Java class as implementation, which has Java interface that is bidirectional 
+         which has a local forward interface and a remotable callback interface -->
+    <component name="TEST_JCA_1002Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1LocalRemoteCallbackImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <reference name="reference1" target="TEST_JCA_1002Component2/ServiceLocalRemote" />
+        <property name="serviceName">service1</property>
+    </component> 
+
+    <!-- Component which has a Java class as implementation, which uses a Java bidirectional service 
+         interface which has a local forward interface and a local remotable interface -->
+    <component name="TEST_JCA_1002Component2">
+        <implementation.java class="org.oasisopen.sca.test.service1LocalRemoteImpl"/>
+        <service name="ServiceLocalRemote">
+            <interface.java interface="org.oasisopen.sca.test.ServiceLocalRemote"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component> 
+
+</composite>

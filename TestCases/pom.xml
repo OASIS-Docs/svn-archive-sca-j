@@ -21,6 +21,8 @@
 
     <modules>
         <module>JCA_0000</module>
+        <module>JCA_1001</module>
+        <module>JCA_1002</module>
         <module>JCA_2001</module>
         <module>JCA_2002</module>
         <module>JCA_2003</module>
