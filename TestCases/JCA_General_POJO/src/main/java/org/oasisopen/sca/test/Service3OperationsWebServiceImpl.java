@@ -15,8 +15,10 @@ import org.oasisopen.sca.annotation.Property;
  * 1 service with interface Service3Operations, but declared through an @WebService annotation
  * 0 references 
  *
+ * The service offered by this implementation must be introspected from the @WebService annotation - if this is not
+ * done the wrong service name will result
  */
-@WebService( name="Service3Operations", endpointInterface="org.oasisopen.sca.test.Service3Operations.java")
+@WebService( name="Service3Operations", endpointInterface="org.oasisopen.sca.test.Service3Operations")
 public class Service3OperationsWebServiceImpl {
 
 	@Property

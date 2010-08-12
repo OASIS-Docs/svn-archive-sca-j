@@ -37,7 +37,7 @@
             <interface.java interface="org.oasisopen.sca.test.Service1"/>
         </service>
         <property name="serviceName">service1</property>
-        <reference name="reference1" target="TEST_JCA_11009Component2/Service3OperationsWSDL">
+        <reference name="reference1" target="TEST_JCA_11009Component2/Service3Operations">
             <interface.java interface="org.oasisopen.sca.test.Service3Operations"/>
         </reference>
     </component>     
@@ -46,9 +46,7 @@
  	     @WebService annotation which references a WSDL with a portType with only 2 operations... -->
 	<component name="TEST_JCA_11009Component2">
         <implementation.java class="org.oasisopen.sca.test.Service3OperationsWebServiceImpl"/>
-        <service name="Service3Operations">
-        	<interface.java interface="org.oasisopen.sca.test.Service3Operations"/>
-        </service>
+        <service name="Service3Operations"/>
         <property name="serviceName">service2</property>
     </component>    
 </composite>
