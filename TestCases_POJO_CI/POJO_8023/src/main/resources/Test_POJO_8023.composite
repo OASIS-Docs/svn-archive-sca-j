@@ -30,7 +30,8 @@
         <property name="testName">POJO_8023</property>
     </component>
 
-    <!-- Component with an implementation which has an @Reference field which also has a @PolicySets annotation -->
+    <!-- Component with an implementation which has zero @Service, @Reference, @Property annotations and 
+         a public field typed by an interface annotated with @Remotable, where the field also has a @PolicySets annotation -->
     <component name="TEST_POJO_8023Component1">
         <implementation.java class="org.oasisopen.sca.test.Service1UnannotatedWithRefPolicySetsImpl"/>
         <service name="Service1">

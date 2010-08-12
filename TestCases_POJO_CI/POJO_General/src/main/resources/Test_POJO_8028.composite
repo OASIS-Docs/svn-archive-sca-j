@@ -8,7 +8,7 @@
 <!--
  Tests that an implementation class with a javax.jws.WebService annotation and no @Service annotation has a component type 
  with a <service/> element with @name set to the name property on the @WebService annotation and an <interface.java/> 
- subelement with the @interface attribute set ot the fully qualified name of the implementation class
+ subelement with the @interface attribute set to the fully qualified name of the implementation class
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"

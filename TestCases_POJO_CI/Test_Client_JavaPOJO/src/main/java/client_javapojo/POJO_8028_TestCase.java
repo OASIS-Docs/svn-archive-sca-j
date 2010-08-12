@@ -23,7 +23,7 @@ public class POJO_8028_TestCase extends BaseJAXWSTestRunner {
     	TestConfiguration config = new TestConfiguration();
     	config.testName 		 = "POJO_8028";
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "POJO_8028 request service1 operation1 invoked 2002.09.13 09:00:00 2010.10.28 23:05:13";
+    	config.output[0] 		 = "POJO_8028 request service1 operation1 invoked";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
     	config.contributionNames = new String[] { "POJO_General" };

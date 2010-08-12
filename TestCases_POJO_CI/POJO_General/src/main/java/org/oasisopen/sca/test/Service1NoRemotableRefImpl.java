@@ -33,6 +33,7 @@ public class Service1NoRemotableRefImpl implements Service1 {
 	 * Setter for a property with the name "serviceName"
 	 * @param aServiceName - the service name
 	 */
+	@Property
 	public void setServiceName( String aServiceName ) {
 		serviceName = aServiceName;
 	}
