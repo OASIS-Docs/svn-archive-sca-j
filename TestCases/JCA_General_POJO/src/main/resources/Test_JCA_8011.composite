@@ -36,7 +36,7 @@
 
     <component name="TEST_JCA_8011Component2">
         <implementation.java class="org.oasisopen.sca.test.service6Impl"/>
-        <service name="Service6PolicySets" requires="test:testIntent3 test:testIntent5">
+        <service name="Service6PolicySets" requires="test:testIntent3">
             <interface.java interface="org.oasisopen.sca.test.Service6PolicySets"/>
             <binding.ws/>
         </service>

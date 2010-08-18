@@ -11,6 +11,11 @@
  annotated with @Callback, when the bidirectional service is invoked, a callback reference object is 
  injected into those fields and setter methods which have a type which is the interface for the callback service 
  but null is injected into fields and setter methods which have a different type.
+ 
+ This test is based on one component invoking a bidirectional service on a second component, where that second
+ component has two different bidirectional services.  The test checks for both Field and Setter injection of the
+ callback for the first service - it also checks to see that the Fields & Setters for the second (not invoked) 
+ service are set to null.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
@@ -27,6 +32,7 @@
         <property name="testName">JCA_7001</property>
     </component>
     
+    <!-- Component with a reference which has a callback -->
     <component name="TEST_JCA_7001Component1">
         <implementation.java class="org.oasisopen.sca.test.service1CallbackImpl"/>
         <service name="Service1">
@@ -39,7 +45,7 @@
         <property name="serviceName">service1</property>
     </component> 
 
-<!-- Component which doesn't specify the fully qualified callback interface name -->
+    <!-- Component with an implementation which has multiple services each of which has a callback -->
     <component name="TEST_JCA_7001Component2">
         <implementation.java class="org.oasisopen.sca.test.MultipleCallbacksImpl"/>
         <service name="Service3WithCallback">

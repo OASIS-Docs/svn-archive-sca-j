@@ -27,6 +27,7 @@ public interface Service6PolicySets {
 	 * @param input - input parameter(s) as a String
 	 * @return - output data as a String
 	 */
+	@TestIntent5
 	@PolicySets({Constants.POLICYSET2})
 	public String operation1( String input );
 

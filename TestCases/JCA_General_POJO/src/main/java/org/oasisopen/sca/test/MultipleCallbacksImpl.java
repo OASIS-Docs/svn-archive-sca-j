@@ -23,6 +23,12 @@ import org.oasisopen.sca.annotation.Service;
  *
  * 0 references
  * 0 properties
+ * 
+ * This implementation has both Fields and Setters for the injection of the Callback objects for both
+ * services with callbacks.  When the operation of the callback services is invoked, the operation invokes
+ * the callback twice - once using the Field callback object and once using the Setter callback object.
+ * The operation also checks the status of the callback objects for the other (not invoked) service, which
+ * should be null.
  */
 @Service({Service1.class, Service3WithCallback.class, Service7WithCallback.class})
 public class MultipleCallbacksImpl implements Service1, Service3WithCallback, Service7WithCallback {
@@ -58,7 +64,7 @@ public class MultipleCallbacksImpl implements Service1, Service3WithCallback, Se
 		String otherCallbacks = "other callbacks null";
 		if( callback7 != null || setterCallback7 != null ) otherCallbacks = "other callbacks also set";
 
-		return serviceName + " operation1 invoked" + " " + callbackResult + " " + callbackResult2 + " " + otherCallbacks;
+		return serviceName + " operation3 invoked" + " " + callbackResult + " " + callbackResult2 + " " + otherCallbacks;
 	}
 
 	/**
@@ -70,7 +76,7 @@ public class MultipleCallbacksImpl implements Service1, Service3WithCallback, Se
 		String otherCallbacks = "other callbacks null";
 		if( callback3 != null || setterCallback3 != null ) otherCallbacks = "other callbacks also set";
 
-		return serviceName + " operation1 invoked" + " " + callbackResult + " " + callbackResult2 + " " + otherCallbacks;
+		return serviceName + " operation7 invoked" + " " + callbackResult + " " + callbackResult2 + " " + otherCallbacks;
 	}
 
 	/**
@@ -87,7 +93,7 @@ public class MultipleCallbacksImpl implements Service1, Service3WithCallback, Se
 	 * @param theCallback
 	 */
 	@Callback
-	public void setService3Callback( Service7Callback theCallback ) {
+	public void setService7Callback( Service7Callback theCallback ) {
 		setterCallback7 = theCallback;
 	}
 } // end class

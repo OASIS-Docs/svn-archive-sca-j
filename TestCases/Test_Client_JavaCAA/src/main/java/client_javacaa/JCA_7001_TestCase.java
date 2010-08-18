@@ -24,7 +24,11 @@ public class JCA_7001_TestCase extends BaseJAXWSTestRunner {
     	TestConfiguration config = new TestConfiguration();
     	config.testName 		 = this.getClass().getSimpleName().substring(0, 8);
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "JCA_7001 request service1 operation1 invoked service2 operation1 invoked callback1 invoked other callbacks null";
+    	config.output[0] 		 = "JCA_7001 request service1 operation1 invoked " + 
+    	                           "service2 operation3 invoked " + 
+    	                           "service1 callback1 invoked " + 
+    	                           "service1 callback1 invoked " +
+    	                           "other callbacks null";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
     	config.contributionNames = new String[] { "JCA_General" + _Lang };
