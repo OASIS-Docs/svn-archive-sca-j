@@ -31,7 +31,7 @@
         <service name="Service1">
             <interface.java interface="org.oasisopen.sca.test.Service1"/>
         </service>
-        <reference name="reference1" target="TEST_JCA_8007Component2" />
+        <reference name="reference1" target="TEST_JCA_8007Component2" policySets="test:PolicySet4"/>
         <property name="serviceName">service1</property>
     </component> 
 
