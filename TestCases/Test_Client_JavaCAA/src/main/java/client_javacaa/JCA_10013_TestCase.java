@@ -13,7 +13,7 @@ import testClient.TestInvocation;
 
 /**
  * Client for JCA_10013_TestCase
- * Tests that intent annoations can have qualifiers. 
+ * Tests that intent annotations can have qualifiers. 
  *  
  * This testcase is expected to succeed
  */
@@ -23,7 +23,7 @@ public class JCA_10013_TestCase extends BaseJAXWSTestRunner {
     	TestConfiguration config = new TestConfiguration();
     	config.testName 		 = this.getClass().getSimpleName().substring(0, 9);
     	config.input 		 	 = "request";
-    	config.output[0] 		 = "JCA_10013 request service1 operation1 invoked";
+    	config.output[0] 		 = "exception";
     	config.composite 		 = "Test_" + config.testName + ".composite";
     	config.testServiceName 	 = "TestClient";
     	config.contributionNames = new String[] { "JCA_General" + _Lang };

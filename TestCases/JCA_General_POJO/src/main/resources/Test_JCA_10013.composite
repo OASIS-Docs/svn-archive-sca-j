@@ -7,7 +7,7 @@
 -->
 <!--
  JCA-TA-10016
- Tests that intent annoations can have qualifiers. 
+ Tests that intent annotations can have qualifiers. 
    -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
@@ -26,7 +26,9 @@
     
     <component name="TEST_JCA_10013Component1">
         <implementation.java class="org.oasisopen.sca.test.service1IntentQualifier"/>
-        <service name="Service1">
+        <!-- Service has testIntent6.qual2 attached which will conflict with the intent testIntent6.qual1
+             which is annotated onto the service in the implementation -->
+        <service name="Service1" requires="test:testIntent6.qual2" policySets="test:PolicySet6">
             <interface.java interface="org.oasisopen.sca.test.Service1"/>
         </service>
         <property name="serviceName">service1</property>

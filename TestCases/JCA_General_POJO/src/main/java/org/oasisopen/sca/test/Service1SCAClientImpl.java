@@ -42,20 +42,24 @@ public class Service1SCAClientImpl implements Service1 {
 	@Property
 	public String invalidDomainURIString;
 	@Property(required=false)
-	public String validServiceName = "TEST_JCA_9016Component1/Service1";
+	public String validServiceName = "TEST_JCA_9016Component2/Service1";
 	@Property(required=false)
 	public String invalidServiceName = "FooComponent/BarService";
 
 	public Service1SCAClientImpl() {
 		super();
+	} // end constructor
+	
+	@Init
+	public void initialize() {
+		// Set up the DomainURIs to use from the values of the related Properties
 		try {
-			// FIXME - need a way to set valid & invalid URIs for SCA Domains here - these are just dummy values for now
 			validDomainURI = new URI( validDomainURIString );
 			invalidDomainURI = new URI( invalidDomainURIString );
 		} catch (Exception e) {
 			System.out.println("Received exception creating Domain URIs: " + e.toString());
-		}
-	} // end constructor
+		}		
+	} // end method initialize()
 
 	public String operation1(String input) {
 		responseAccumulator += serviceName + " operation1 invoked SCAClient";
@@ -80,8 +84,10 @@ public class Service1SCAClientImpl implements Service1 {
 		    } else {
 		    	responseAccumulator += " unexpected non-null client factory";
 		    }
+		} catch ( NoSuchDomainException e ) {
+			responseAccumulator += " expected exception received for invalid URI: NoSuchDomainException";
 		} catch ( Exception e ) {
-			responseAccumulator += " expected exception received for invalid URI: " + e.toString();
+			responseAccumulator += " unexpected exception received for invalid URI: " + e.toString();
 		} // end try	
 
 		// Simple Properties object for subsequent invocations
@@ -108,8 +114,10 @@ public class Service1SCAClientImpl implements Service1 {
 		    } else {
 		    	responseAccumulator += " unexpected non-null client factory";
 		    }
+		} catch ( NoSuchDomainException e ) {
+			responseAccumulator += " expected exception received for invalid URI: NoSuchDomainException";
 		} catch ( Exception e ) {
-			responseAccumulator += " expected exception received for invalid URI: " + e.toString();
+			responseAccumulator += " unexpected exception received for invalid URI: " + e.toString();
 		} // end try
 		
 		// Classloader for use in subsequent invocations
@@ -135,8 +143,10 @@ public class Service1SCAClientImpl implements Service1 {
 		    } else {
 		    	responseAccumulator += " unexpected non-null client factory";
 		    }
+		} catch ( NoSuchDomainException e ) {
+			responseAccumulator += " expected exception received for invalid URI: NoSuchDomainException";
 		} catch ( Exception e ) {
-			responseAccumulator += " expected exception received for invalid URI: " + e.toString();
+			responseAccumulator += " unexpected exception received for invalid URI: " + e.toString();
 		} // end try	
 		
 		// JCA-TA-9057 - SCAClientFactory.newInstance(Properties, Classloader, URI) returns a valid client factory for a valid DomainURI
@@ -159,8 +169,10 @@ public class Service1SCAClientImpl implements Service1 {
 		    } else {
 		    	responseAccumulator += " unexpected non-null client factory";
 		    }
+		} catch ( NoSuchDomainException e ) {
+			responseAccumulator += " expected exception received for invalid URI: NoSuchDomainException";
 		} catch ( Exception e ) {
-			responseAccumulator += " expected exception received for invalid URI: " + e.toString();
+			responseAccumulator += " unexpected exception received for invalid URI: " + e.toString();
 		} // end try
 		
 		// JCA-TA-9059 - SCAClientFactory.getService method returns a proxy object for the target component service when

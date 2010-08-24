@@ -23,6 +23,8 @@
  *   by the interfaze parameter returns a reference proxy object which can be used to invoke operations on the identified service
  * o invocation of getService with a serviceURI for which there is no service in the domain throws a NoSuchServiceException
 -->
+<!DOCTYPE sca_javacaa SYSTEM "sca_variables.dtd">
+
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
@@ -47,7 +49,7 @@
         </service>
         <property name="serviceName">service1</property>
         <!-- Valid & invalid Domain URIs for the SCAClient API tests -->
-        <property name="validDomainURIString">http://Domain1</property>
+        <property name="validDomainURIString">&valid_domain_URI;</property>
         <property name="invalidDomainURIString">foo://RandomName</property>
     </component>    
     

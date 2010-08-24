@@ -47,6 +47,17 @@ Definitions file containing intent definitions for all the testcases
       <!-- This policy intentionally left blank -->
    </policySet>
    
+   <policySet name="PolicySet6" provides="test:testIntent6" appliesTo="//binding.sca">
+      <intentMap provides="test:testIntent6">
+         <qualifier name="qual1">
+            <!-- This policy intentionally left blank -->
+         </qualifier>
+         <qualifier name="qual2">
+            <!-- This policy intentionally left blank -->
+         </qualifier>
+      </intentMap>
+   </policySet>
+   
    <!-- PolicySet to satisfy the "antiSoap" intent declared here -->
    <policySet name="PolicySetAntiSOAP" provides="test:antiSoap" appliesTo="//binding.ws">
       <!-- This policy intentionally left blank -->
