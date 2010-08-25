@@ -26,22 +26,22 @@
     </component>
 
     <!-- Component which has a reference with a Java interface with 3 operations -->
-    <component name="TEST_JCA_3016Component1">
+    <component name="TEST_JCA_11016Component1">
         <implementation.java class="org.oasisopen.sca.test.Service1Calls3OperationsImpl"/>
         <service name="Service1">
             <interface.java interface="org.oasisopen.sca.test.Service1"/>
         </service>
         <property name="serviceName">service1</property>
-        <reference name="reference1" target="TEST_JCA_3016Component2/Service3OperationsWSDL">
+        <reference name="reference1" target="TEST_JCA_11016Component2/Service3OperationsWebServiceProviderImpl">
             <interface.java interface="org.oasisopen.sca.test.Service3Operations"/>
         </reference>
     </component>     
 
  	<!-- Component which has a service with a Java interface with 3 operations but which has a
  	     @WebServiceProvider annotation which references a WSDL with a portType with only 2 operations... -->
-	<component name="TEST_JCA_3016Component2">
+	<component name="TEST_JCA_11016Component2">
         <implementation.java class="org.oasisopen.sca.test.Service3OperationsWebServiceProviderImpl"/>
-        <service name="Service3OperationsWSDL"/>
+        <service name="Service3OperationsWebServiceProviderImpl"/>
         <property name="serviceName">service2</property>
     </component>    
 </composite>
