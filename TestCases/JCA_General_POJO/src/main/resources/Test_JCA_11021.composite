@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that where a Java parameter has an @WebParam annotation with the @mode attribute set 
+ that the parameter value is passed in the proper direction. 
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_11021">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_11021Component1/Service1"/>
+        <property name="testName">JCA_11021</property>
+    </component>
+
+    <!-- Component which has a reference with a Java interface with 1 operation -->
+    <component name="TEST_JCA_11021Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1CallsWithModeImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TEST_JCA_11021Component2/ServiceWithMode">
+            <interface.java interface="org.oasisopen.sca.test.ServiceWithMode"/>
+        </reference>
+    </component>     
+
+ 	<!-- Component which has a service with a Java parameter with a @WebParam mode attribute value of OUT
+ 	     so that the parameter value should only be returned -->
+	<component name="TEST_JCA_11021Component2">
+        <implementation.java class="org.oasisopen.sca.test.ServiceWithModeImpl"/>
+        <service name="ServiceWithMode"/>
+        <property name="serviceName">service2</property>
+    </component>    
+</composite>
