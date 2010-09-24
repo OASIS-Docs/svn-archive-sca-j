@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that where a Java interface or class used to define a service has an @WebService annotation
+ with the @name attribute set  and the implementation class has a @Service annotation defining a
+ different name for the service the conflict is detected  
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_11022">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_11022Component1/Service1"/>
+        <property name="testName">JCA_11022</property>
+    </component>
+
+    <!-- Component which has a reference with a Java interface with 1 operation -->
+    <component name="TEST_JCA_11022Component1">
+        <implementation.java class="org.oasisopen.sca.test.Service1CallsWithNameImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TEST_JCA_11022Component2/AnnotationName">
+            <interface.java interface="org.oasisopen.sca.test.ServiceWithName"/>
+        </reference>
+    </component>     
+
+ 	<!-- Component which has a service with a Java interface with 1 operations but which has a
+ 	     @WebService annotation with the name attribute set while the implementation
+ 	     class has a @Service annotation and the service names conflict... -->
+	<component name="TEST_JCA_11022Component2">
+        <implementation.java class="org.oasisopen.sca.test.serviceWithNameImpl2"/>
+        <service name="ServiceWithName"/>
+        <property name="serviceName">service2</property>
+    </component>    
+</composite>

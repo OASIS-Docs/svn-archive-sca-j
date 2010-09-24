@@ -80,6 +80,7 @@
         <module>JCA_11014</module>
         <module>JCA_11015</module>
         <module>JCA_11016</module>
+        <module>JCA_11022</module>
         <module>JCA_General_POJO</module>
         <module>Test_Client_JavaCAA</module>
     </modules>
