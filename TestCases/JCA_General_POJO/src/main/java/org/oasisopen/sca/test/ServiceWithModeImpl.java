@@ -23,7 +23,7 @@ public class ServiceWithModeImpl implements ServiceWithMode {
 	public String serviceName = "service1";
 	
 	public String operation1(String input, Holder<String> outp) {
-		if (outp.value != null & outp.value.equals("xyz"))
+		if (outp.value != null && outp.value.equals("xyz"))
 			outp.value = "bad";
 		else
 			outp.value = "ok";
