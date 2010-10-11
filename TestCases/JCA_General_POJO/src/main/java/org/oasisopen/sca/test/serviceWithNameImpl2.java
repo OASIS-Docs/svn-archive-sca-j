@@ -17,7 +17,7 @@ import org.oasisopen.sca.test.ServiceWithName;
  * ServiceWithName is a variant of Service1 but marked with @WebService with the name
  * attribute set
  */
-@Service(ServiceWithName.class)
+@Service(value={ServiceWithName.class}, names={"ServiceWithName2"})
 public class serviceWithNameImpl2 implements ServiceWithName {
 	
 	@Property

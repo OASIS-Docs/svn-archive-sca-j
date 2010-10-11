@@ -6,9 +6,10 @@
  *   
 -->
 <!--
- Tests that where a Java interface or class used to define a service has an @WebService annotation
- with the @name attribute set  and the implementation class has a @Service annotation defining a
- different name for the service the conflict is detected  
+ Tests that where a Java interface or class used to define a service has an @WebService
+ annotation with the @name attribute set and the implementation class has a @Service
+ annotation with the name attribute specified, that the name for the service specified
+ in the @Service annotation is used.  
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
@@ -32,7 +33,7 @@
             <interface.java interface="org.oasisopen.sca.test.Service1"/>
         </service>
         <property name="serviceName">service1</property>
-        <reference name="reference1" target="TEST_JCA_11022Component2/AnnotationName">
+        <reference name="reference1" target="TEST_JCA_11022Component2/ServiceWithName2">
             <interface.java interface="org.oasisopen.sca.test.ServiceWithName"/>
         </reference>
     </component>     
@@ -42,7 +43,7 @@
  	     class has a @Service annotation and the service names conflict... -->
 	<component name="TEST_JCA_11022Component2">
         <implementation.java class="org.oasisopen.sca.test.serviceWithNameImpl2"/>
-        <service name="ServiceWithName"/>
+        <service name="ServiceWithName2"/>
         <property name="serviceName">service2</property>
     </component>    
 </composite>
