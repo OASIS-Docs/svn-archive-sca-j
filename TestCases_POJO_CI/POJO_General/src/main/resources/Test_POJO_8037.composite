@@ -6,12 +6,13 @@
  *   
 -->
 <!--
- Tests that an implementation class annotated with a javax.xml.ws.BindingType annotation has a component type with 
- a <binding.ws/> element with @requires attribute containing the correct intent
+ Tests that an implementation class annotated with a javax.xml.ws.BindingType annotation, where the value of the 
+ @BindingType annotation is http://www.w3.org/2003/05/soap/bindings/HTTP/, has a component type with a <binding.ws/> 
+ element with an @requires attribute which contains the intent "SOAP.v1_2”
  
  Testcase design is that "sca:SOAP.v1_1" is mutually exclusive with "sca:SOAP.v1_2" - if the
  @BindingType annotation is correctly interpreted, the SOAP.v1_2 intent on the <binding.ws/> in the componentType
- will be mutually exclusive with the SOAP.v1_1 intent on the reference and a failure will result.
+ will be mutually exclusive with the SOAP.v1_1 intent on the service and a failure will result.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
@@ -24,7 +25,7 @@
 			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
             <binding.ws/>
 		</service>
-        <reference name="reference1" target="TEST_POJO_8037Component1/Service1" requires="SOAP.v1_1" />
+        <reference name="reference1" target="TEST_POJO_8037Component1/Service1" />
         <property name="testName">POJO_8037</property>
     </component>
 
@@ -32,7 +33,7 @@
     <component name="TEST_POJO_8037Component1">
         <!-- Implementation class has a @SOAPBinidng annotation -->
         <implementation.java class="org.oasisopen.sca.test.Service1JWSBindingTypeImpl"/>
-        <service name="Service1">
+        <service name="Service1" requires="SOAP.v1_1">
         	<interface.java interface="org.oasisopen.sca.test.Service1"/>
         </service>
         <property name="serviceName">service1</property>
