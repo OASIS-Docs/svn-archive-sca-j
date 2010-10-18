@@ -14,7 +14,8 @@ import testClient.TestInvocation;
 /**
  * Client for JCA_11018_TestCase
  * Tests that  where a Java interface or class has an @WebService annotation with the @name attribute set 
- * the name of an SCA interface defined by the Java interface is the value of the @name attribute
+ * the name of an SCA interface defined by the Java interface for an implementation class with no @Service
+ * annotation is the value of the @name attribute
  */
 public class JCA_11018_TestCase extends BaseJAXWSTestRunner {
 
