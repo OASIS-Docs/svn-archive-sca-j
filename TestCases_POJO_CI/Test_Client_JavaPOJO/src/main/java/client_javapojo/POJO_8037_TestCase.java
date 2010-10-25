@@ -15,7 +15,7 @@ import testClient.TestInvocation;
  * Client for POJO_8037_TestCase
  * Tests that an implementation class annotated with a javax.xml.ws.BindingType annotation, where the value of the 
  * @BindingType annotation is http://www.w3.org/2003/05/soap/bindings/HTTP/, has a component type with a <binding.ws/> 
- * element with an @requires attribute which contains the intent "SOAP.v1_2”
+ * element with an @requires attribute which contains the intent "SOAP.v1_2"
  */
 public class POJO_8037_TestCase extends BaseJAXWSTestRunner {
 

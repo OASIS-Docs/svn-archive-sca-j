@@ -8,7 +8,7 @@
 <!--
  Tests that an implementation class annotated with a javax.xml.ws.BindingType annotation, where the value of the 
  @BindingType annotation is http://www.w3.org/2003/05/soap/bindings/HTTP/, has a component type with a <binding.ws/> 
- element with an @requires attribute which contains the intent "SOAP.v1_2”
+ element with an @requires attribute which contains the intent "SOAP.v1_2"
  
  Testcase design is that "sca:SOAP.v1_1" is mutually exclusive with "sca:SOAP.v1_2" - if the
  @BindingType annotation is correctly interpreted, the SOAP.v1_2 intent on the <binding.ws/> in the componentType
