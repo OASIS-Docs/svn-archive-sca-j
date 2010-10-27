@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that a method annotated @OneWay has a void return type
+-->
+
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_10032">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_10032Component1/Service1"/>
+        <property name="testName">JCA_10032</property>
+    </component>
+
+    <component name="TEST_JCA_10032Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1OneWayNoVoidCallerImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TEST_JCA_10032Component2/ServiceOneWayNoVoid">
+            <interface.java interface="org.oasisopen.sca.test.ServiceOneWayNoVoid"/>
+        </reference>
+    </component>     
+
+	<component name="TEST_JCA_10032Component2">
+        <implementation.java class="org.oasisopen.sca.test.serviceOneWayNoVoidImpl"/>
+        <service name="ServiceOneWayNoVoid">
+        	<interface.java interface="org.oasisopen.sca.test.ServiceOneWayNoVoid"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>    
+</composite>
