@@ -14,7 +14,7 @@ import testClient.TestInvocation;
 /**
  * Client for POJO_8034_TestCase
  * Tests that an implementation class with a javax.xml.ws.WebServiceProvider annotation, has a component type with 
- * a <service/> element with an <interface.java/> subelement set to the fully qualified name of the implementation class
+ * a <service/> element with an <interface.java/> subelement set to the fully qualified name of the interface class
  */
 public class POJO_8034_TestCase extends BaseJAXWSTestRunner {
 

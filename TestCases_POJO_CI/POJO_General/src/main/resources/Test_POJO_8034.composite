@@ -7,7 +7,7 @@
 -->
 <!--
  Tests that an implementation class with a javax.xml.ws.WebServiceProvider annotation, has a component type with 
- a <service/> element with an <interface.java/> subelement set to the fully qualified name of the implementation class
+ a <service/> element with an <interface.java/> subelement set to the fully qualified name of the interface class
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
@@ -24,12 +24,12 @@
         <property name="testName">POJO_8034</property>
     </component>
 
-    <!-- Component with an implementation which has a @WebServiceProvider annotation with its EndpointInterface property set -->
+    <!-- Component with an implementation which has a @WebServiceProvider annotation -->
     <component name="TEST_POJO_8034Component1">
-        <!-- Implementation class has a @WebService annotation only -->
+        <!-- Implementation class has a @WebServiceProvider annotation only -->
         <implementation.java class="org.oasisopen.sca.test.Service1JWSWebServiceProviderImpl"/>
         <service name="Service1">
-        	<interface.java interface="org.oasisopen.sca.test.Service1JWSWebServiceProviderImpl"/>
+        	<interface.java interface="org.oasisopen.sca.test.Service1"/>
         </service>
         <property name="serviceName">service1</property>
     </component> 
