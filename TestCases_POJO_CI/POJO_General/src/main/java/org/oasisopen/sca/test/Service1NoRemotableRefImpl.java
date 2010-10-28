@@ -43,9 +43,7 @@ public class Service1NoRemotableRefImpl implements Service1 {
 	 * @param aReference - the reference proxy
 	 */
 	@Reference
-	// The parameter to this method should be annotated with @Remotable, but this cannot be done at present
-	// since @Remotable cannot be applied to method parameters - OASIS issue raised to address this.
-	public void setReference1( Service1NoRemotable aReference ) {
+	public void setReference1( @Remotable Service1NoRemotable aReference ) {
 		reference1 = aReference;
 	}
 
