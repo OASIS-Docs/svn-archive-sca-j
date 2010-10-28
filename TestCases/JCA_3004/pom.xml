@@ -22,7 +22,7 @@
         <dependency>
             <groupId>org.oasis-open.sca.j</groupId>
             <artifactId>sca-caa-apis</artifactId>
-            <version>1.1-CD04</version>
+            <version>1.1-CD04-rev3</version>
         </dependency>
 	</dependencies>
 
