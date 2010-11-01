@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<!--
+ Tests that a Java interface containing a @org.oasisopen.sca.annotation.OneWay annotation 
+ executed in a non-blocking manner
+-->
+<!--
+ The design principle of this test is that a pair of components are linked via a reference/service pair
+ that uses an interface containing a OneWay method and a request/response method - and that the service
+ implementation is COMPOSITE scoped and has state that remembers whether the OneWay method was ever called
+ - and reports this in the response to the request/response operation. The two methods waite one each
+  other to start before completing.
+-->
+<composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
+           targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
+           name="TEST_JCA_10034">
+           
+    <component name="TestClient">
+		<implementation.composite name="test:TestClient_0002"/>
+		<service name="TestInvocation">
+			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
+            <binding.ws/>
+		</service>
+        <reference name="reference1" target="TEST_JCA_10034Component1/Service1"/>
+        <property name="testName">JCA_10034</property>
+    </component>
+
+    <!-- Component which has a reference with a OneWay method and a request/response method -->
+    <component name="TEST_JCA_10034Component1">
+        <implementation.java class="org.oasisopen.sca.test.service1OneWayCallerImpl"/>
+        <service name="Service1">
+            <interface.java interface="org.oasisopen.sca.test.Service1"/>
+        </service>
+        <property name="serviceName">service1</property>
+        <reference name="reference1" target="TEST_JCA_10034Component2/ServiceOneWay">
+            <interface.java interface="org.oasisopen.sca.test.ServiceOneWay"/>
+        </reference>
+    </component>     
+
+ 	<!-- Component which has a COMPOSITE scope implementation and which implements a service which
+ 	     has both a OneWay method and a request/response method.  The OneWay method waits for the 
+ 	     request/response method to start before completing. The request/response method returns
+ 	     a response which indicates whether the OneWay method has ever been called previously -->
+	<component name="TEST_JCA_10034Component2">
+        <implementation.java class="org.oasisopen.sca.test.serviceOneWayImpl2"/>
+        <service name="ServiceOneWay">
+        	<interface.java interface="org.oasisopen.sca.test.ServiceOneWay"/>
+        </service>
+        <property name="serviceName">service2</property>
+    </component>    
+</composite>
