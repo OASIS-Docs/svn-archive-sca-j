@@ -21,7 +21,7 @@
 			<interface.wsdl interface="http://test.sca.oasisopen.org/#wsdl.porttype(TestInvocation)"/>
             <binding.ws/>
 		</service>
-        <reference name="reference1" target="TEST_JCA_10030Component1/ServiceBadRemotable" />
+        <reference name="reference1" target="TEST_JCA_10030Component1/Service1" />
         <property name="testName">JCA_10030</property>
     </component>
     
