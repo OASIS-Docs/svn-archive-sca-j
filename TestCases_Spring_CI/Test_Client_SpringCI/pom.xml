@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2010. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<project>
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+        <groupId>org.oasis-open.sca.j</groupId>
+        <artifactId>springci-modules</artifactId>
+        <version>1.0-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>Test_Client_SpringCI</artifactId>
+	<name>OASIS Spring CI TestCases - Test Client</name>
+
+	<dependencies>
+        <!-- This is the SCA API bundle: published by OASIS -->
+        <dependency>
+            <groupId>org.oasis-open.sca.j</groupId>
+            <artifactId>sca-caa-apis</artifactId>
+            <version>1.1-CD04-rev3</version>
+        </dependency>
+
+        <!-- The base test client from the SCA Assembly test suite-->
+        <dependency>
+            <groupId>org.oasis-open.sca.assembly</groupId>
+            <artifactId>Test_Client</artifactId>
+            <version>1.0</version>
+        </dependency>
+
+        <!-- The following are dependencies of the Apache Tuscany client -->
+        <dependency>
+            <groupId>org.apache.tuscany.sca</groupId>
+            <artifactId>tuscany-base-runtime</artifactId>
+            <version>2.0-SNAPSHOT</version>
+        </dependency>
+	  <dependency>
+		<groupId>junit</groupId>
+		<artifactId>junit</artifactId>
+		<version>4.5</version>
+  	  </dependency>
+        <!-- End of Apache Tuscany client dependencies -->
+	</dependencies>
+
+   <build>
+      <finalName>${artifactId}</finalName>
+      <!-- section referencing the Tuscany zip plugin -->
+      <plugins>
+         <plugin>
+            <groupId>org.apache.tuscany.maven.plugins</groupId>
+            <artifactId>maven-zip-plugin</artifactId>
+            <extensions>true</extensions>
+            <!-- Don't want dependency JAR files included in the output Contribution -->
+            <configuration>
+               <archive>
+                  <addMavenDescriptor>false</addMavenDescriptor>
+               </archive>
+               <packagingExcludes>*.jar</packagingExcludes>
+               <excludes>
+                  <exclude>*.jar</exclude>
+               </excludes>
+            </configuration>
+         </plugin>
+      </plugins>
+   </build>
+
+</project>
