@@ -6,6 +6,11 @@ package client_springci;
 
 import client.TestConfiguration;
 
+/**
+ * Tests that the @target attribute of a <service/> subelement of a <beans/> element
+ * has the value of the @name attribute of one of the <bean/> subelements 
+ * of the <beans/> element.
+ */
 public class SPR_20002_TestCase extends SpringTestRunner {
 
     protected TestConfiguration getTestConfiguration() {

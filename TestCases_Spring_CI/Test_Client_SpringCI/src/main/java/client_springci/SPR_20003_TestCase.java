@@ -6,6 +6,11 @@ package client_springci;
 
 import client.TestConfiguration;
 
+/**
+ * Tests that the value of the @name attribute of an <sca:reference/> subelement 
+ * of a <beans/> element is unique amongst the @name attributes of the <reference/> 
+ * subelements, <property/> subelements and the <bean/> subelements of the <beans/> element.
+ */
 public class SPR_20003_TestCase extends SpringTestRunner {
 
     protected TestConfiguration getTestConfiguration() {

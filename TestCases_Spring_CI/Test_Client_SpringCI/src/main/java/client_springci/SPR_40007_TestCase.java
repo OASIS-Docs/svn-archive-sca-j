@@ -6,6 +6,10 @@ package client_springci;
 
 import client.TestConfiguration;
 
+/**
+ * Tests that the <implementation.spring> element conforms to the schema defined in 
+ * sca-implementation-spring.xsd.
+ */
 public class SPR_40007_TestCase extends SpringTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
