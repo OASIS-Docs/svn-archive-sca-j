@@ -2,8 +2,6 @@ package client_springci;
 
 import java.net.URI;
 
-import org.oasisopen.sca.client.SCAClientFactory;
-
 import client.BaseJAXWSTestRunner;
 
 public class SpringTestRunner extends BaseJAXWSTestRunner {
@@ -12,7 +10,8 @@ public class SpringTestRunner extends BaseJAXWSTestRunner {
 
 	@Override
     public String invokeTest( String input ) throws Exception {
-		TestService service = SCAClientFactory.newInstance(DOMAIN).getService(TestService.class, testConfiguration.getServiceName());
+//		TestService service = SCAClientFactory.newInstance(DOMAIN).getService(TestService.class, testConfiguration.getServiceName());
+		TestService service = TuscanyRuntimeBridge.instance.node.getService(TestService.class, testConfiguration.getServiceName());
 		return service.testIt(input);
     }
 	

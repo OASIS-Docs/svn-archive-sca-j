@@ -26,9 +26,11 @@ public class TuscanyRuntimeBridge implements RuntimeBridge {
 	
 	static final String CONTRIBUTION_LOCATION_PROPKEY = "OASIS_TESTENV_CONTRIBUTION_LOCATION";
 	
-    protected Node node;
+    public Node node;
     protected Properties expectedErrorMessages;
     TestConfiguration testConfiguration = null;
+    
+    public static TuscanyRuntimeBridge instance; 
     
     public TuscanyRuntimeBridge() {
         // read test error mapping
@@ -39,6 +41,7 @@ public class TuscanyRuntimeBridge implements RuntimeBridge {
         } catch (IOException e) {   
             System.out.println("Unable to read oasis-sca-tests-errors.properties file");
         } 
+        instance = this;
     }
         
 	public boolean startContribution(String compositeName,

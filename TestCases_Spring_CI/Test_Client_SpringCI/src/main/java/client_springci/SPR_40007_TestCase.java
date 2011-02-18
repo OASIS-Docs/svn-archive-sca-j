@@ -10,10 +10,11 @@ public class SPR_40007_TestCase extends SpringTestRunner {
 
     protected TestConfiguration getTestConfiguration() {
     	TestConfiguration config = new TestConfiguration();
-    	config.testName 		 = "SPR_40007";
+    	config.testName 		 = getClass().getName().substring(16, getClass().getName().lastIndexOf('_'));
     	config.output[0] 		 = "exception";
-    	config.composite 		 = "Test_" + config.testName + ".composite";
-    	config.contributionNames = new String[] { "SPR_40007" };
+    	config.composite 		 = "test.composite";
+    	config.contributionNames = new String[] { config.testName };
+    	config.serviceName       = "TEST_COMPONENT/Service1";
     	return config;
     }
     
