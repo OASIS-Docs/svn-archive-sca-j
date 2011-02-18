@@ -8,6 +8,6 @@
 <contribution xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
               xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903">
 
-   <deployable composite="test:TEST_SPR_40007" />
+   <deployable composite="test:test" />
 
 </contribution>

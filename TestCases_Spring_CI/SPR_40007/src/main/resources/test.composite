@@ -11,9 +11,9 @@
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
            xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
-           name="TEST_Spring_2003">
+           name="test">
            
-    <component name="TEST_SPR_40007">
+    <component name="TEST_COMPONENT">
         <implementation.spring oops="bad"/>
     </component> 
 
