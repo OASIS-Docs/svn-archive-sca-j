@@ -6,7 +6,8 @@
  *   
 -->
 <!--
- Tests that an <implementation.spring> element conforms to the schema defined in sca-implementation-spring.xsd 
+ * Tests that the <implementation.spring> element conforms to the schema defined in 
+ * sca-implementation-spring.xsd.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
