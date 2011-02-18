@@ -16,6 +16,10 @@
     <name>OASIS SCA Spring Component Implementation TestCase Suite (1.1) Modules</name>
 
     <modules>
+        <module>SPR_20001</module>
+        <module>SPR_20002</module>
+        <module>SPR_20003</module>
+        <module>SPR_20006</module>
         <module>SPR_40007</module>
         <module>Test_Client_SpringCI</module>
     </modules>
