@@ -11,7 +11,7 @@ import client.TestConfiguration;
  * the value of the @name attribute of one of the <bean/> subelements of the <beans/> element.
  * [SPR20004]
  * 
- * This tests the case where the @default attribute has a correct value
+ * This tests the case where the @default attribute has an incorrect value
  */
 public class SPR_20004_1_TestCase extends SpringTestRunner {
 
