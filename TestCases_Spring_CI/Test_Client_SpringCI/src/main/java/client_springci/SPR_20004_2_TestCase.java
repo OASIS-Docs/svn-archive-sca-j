@@ -21,7 +21,7 @@ public class SPR_20004_2_TestCase extends SpringTestRunner {
     	config.output[0] 		 = "exception";
     	config.composite 		 = "test.composite";
     	config.contributionNames = new String[] { config.testName };
-    	config.serviceName       = "TEST_COMPONENT/Service1";
+    	config.serviceName       = "TEST_COMPONENT/Service1Bean";
     	return config;
     }
     
