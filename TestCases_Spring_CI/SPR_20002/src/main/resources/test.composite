@@ -6,7 +6,9 @@
  *   
 -->
 <!--
- Tests that an <implementation.spring> element conforms to the schema defined in sca-implementation-spring.xsd 
+ * Tests that the @target attribute of a <service/> subelement of a <beans/> element
+ * has the value of the @name attribute of one of the <bean/> subelements 
+ * of the <beans/> element.
 -->
 <composite xmlns="http://docs.oasis-open.org/ns/opencsa/sca/200912"
            targetNamespace="http://docs.oasis-open.org/ns/opencsa/scatests/200903"
