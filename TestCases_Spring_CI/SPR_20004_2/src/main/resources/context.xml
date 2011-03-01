@@ -13,13 +13,12 @@
        http://www.springframework.org/schema/sca http://www.osoa.org/xmlns/sca/1.0/spring-sca.xsd">
 
 
-    <sca:reference name="SCARef"
-        type="test.Service" default="DeoesNotExist"/>
+    <sca:reference name="SCARef" type="test.Service" default="DeoesNotExist"/>
 
     <bean id="Service1Bean" class="test.ServiceImpl1">        
        <property name="ref" ref="SCARef"/>
     </bean>
 
-    <bean id="Ref1Bean" name="DefaultRef" class="test.RefImpl1" />        
+    <bean id="Ref1Bean" class="test.RefImpl1" />        
 
 </beans>
