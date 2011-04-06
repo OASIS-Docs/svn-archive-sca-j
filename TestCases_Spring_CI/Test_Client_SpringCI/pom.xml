@@ -29,6 +29,16 @@
             <groupId>org.oasis-open.sca.assembly</groupId>
             <artifactId>Test_Client</artifactId>
             <version>1.0</version>
+           <exclusions>
+               <exclusion>
+                  <groupId>org.apache.tuscany.sca</groupId>
+                  <artifactId>tuscany-node-launcher-equinox</artifactId>
+               </exclusion>
+               <exclusion>
+                  <groupId>org.apache.tuscany.sca</groupId>
+                  <artifactId>tuscany-node-api</artifactId>
+               </exclusion>
+            </exclusions>
         </dependency>
 
         <!-- The following are dependencies of the Apache Tuscany client -->
