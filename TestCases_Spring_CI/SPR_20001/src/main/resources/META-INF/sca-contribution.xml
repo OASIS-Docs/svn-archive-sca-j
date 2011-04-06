@@ -9,5 +9,6 @@
               xmlns:test="http://docs.oasis-open.org/ns/opencsa/scatests/200903">
 
    <deployable composite="test:test" />
+   <import.java package="org.oasisopen.sca.test"/>
 
 </contribution>

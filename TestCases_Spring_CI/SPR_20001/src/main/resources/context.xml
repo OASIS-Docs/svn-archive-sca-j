@@ -13,15 +13,13 @@
        http://www.springframework.org/schema/sca http://www.osoa.org/xmlns/sca/1.0/spring-sca.xsd">
   
     <sca:service name="Service1"
-        type="test.Service" target="Service1Bean"/>
+        type="org.oasisopen.sca.test.Service" target="Service1Bean"/>
 
     <sca:service name="Service1"
-        type="test.Service" target="Service2Bean"/>
+        type="org.oasisopen.sca.test.Service" target="Service2Bean"/>
 
-    <bean id="Service1Bean" class="test.ServiceImpl1">        
-    </bean>
+    <bean id="Service1Bean" class="org.oasisopen.sca.test.ServiceImpl1" />        
 
-    <bean id="Service2Bean" class="test.ServiceImpl2">        
-    </bean>
+    <bean id="Service2Bean" class="org.oasisopen.sca.test.ServiceImpl2" />        
     
 </beans>
