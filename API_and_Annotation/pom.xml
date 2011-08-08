@@ -8,13 +8,34 @@
 <project>
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.oasis-open.sca.j</groupId>
-    <version>1.1</version>
-    <artifactId>sca-apis</artifactId>
+    <version>1.1-CSD06</version>
+    <artifactId>sca-caa-apis</artifactId>
     <name>OASIS SCA Java CAA - Annotations and APIs</name>
+    <description>The common annotations and APIs JAR for the SCA Java implementations</description>
+    <packaging>jar</packaging>
+    <url>http://www.oasis-open.org/committees/tc_home.php?wg_abbrev=sca-j</url>
+    <licenses>
+       <license>
+          <name>OASIS License</name>
+          <url>http://www.oasis-open.org/committees/download.php/32009/license.txt</url>
+          <distribution>repo</distribution>
+       </license>
+    </licenses>
 
     <dependencies>
 
     </dependencies>
+
+    <!-- ====================================================================== -->
+    <!-- Distribution Management configuration                                  -->
+    <!-- ====================================================================== -->
+    <distributionManagement>
+       <repository>
+          <id>local.release</id>
+          <name>My Local Distribution Repository</name>
+          <url>file:\\C:\Strategy\SCA\OASIS-Java\OASIS_Code\sca-j\Release</url>
+       </repository>
+    </distributionManagement>
 
     <profiles>
 
