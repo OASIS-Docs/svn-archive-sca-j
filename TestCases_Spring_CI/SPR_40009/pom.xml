@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2011. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+-->
+<project>
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+        <groupId>org.oasis-open.sca.j</groupId>
+        <artifactId>springci-modules</artifactId>
+        <version>1.0-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>SPR_40009</artifactId>
+	<name>OASIS Spring CI TestCases - SPR_40009</name>
+
+	<packaging>zip</packaging>
+
+   <build>
+
+      <!-- section referencing the Tuscany zip plugin to support zip packaging-->
+      <plugins>
+         <plugin>
+            <groupId>org.apache.tuscany.maven.plugins</groupId>
+            <artifactId>maven-zip-plugin</artifactId>
+            <extensions>true</extensions>
+            <configuration>
+               <archive>
+                  <addMavenDescriptor>false</addMavenDescriptor>
+               </archive>
+            </configuration>
+         </plugin>
+      </plugins>
+   </build>
+
+</project>
