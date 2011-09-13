@@ -30,12 +30,5 @@ public class JCA_2005_TestCase extends BaseJAXWSTestRunner {
     	return config;
     }
     
-    /**
-     * Dummy method to ensure that things work with JUnit 3 eg within Eclipse Ganymede
-     */
-    @Ignore
-    @Test
-    public void testFoo() throws Exception {  	
-    }
-    
+
 } // end class Test_JCA_2005
