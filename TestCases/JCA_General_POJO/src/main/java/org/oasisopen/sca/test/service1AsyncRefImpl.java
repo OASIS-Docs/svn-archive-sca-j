@@ -56,7 +56,7 @@ public class service1AsyncRefImpl implements Service1 {
 	
 	private CallbackHandler callback = new CallbackHandler();
 	private volatile String asyncResponse = null;
-	private CountDownLatch theLatch = new CountDownLatch(1);
+	private volatile CountDownLatch theLatch = null;
 	
 	private class CallbackHandler implements AsyncHandler<String> {
 
@@ -108,6 +108,8 @@ public class service1AsyncRefImpl implements Service1 {
 			} // end if
 			
 			if( invoke.equals("asyncCallback")) {
+				// Create a new latch to coordinate between this invoking method and the callback method
+				theLatch = new CountDownLatch(1);
 				// Invoke async callback method...
 				Future<?> theFuture = reference1.operation1Async(inputs.next(), callback);
 				if( theFuture == null ) {
