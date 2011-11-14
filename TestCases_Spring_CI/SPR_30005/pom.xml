@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2011. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+ * [SPR30005] Tests that where there are no explicit <sca:service/> elements in the
+ * application context, if a bean class implements two or more java interfaces which
+ * are annotated with @Remotable, this is not allowed and the SCA runtime MUST raise
+ * an error.
+ *
+-->
+<project>
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+        <groupId>org.oasis-open.sca.j</groupId>
+        <artifactId>springci-modules</artifactId>
+        <version>1.0-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>SPR_30005</artifactId>
+	<name>OASIS Spring CI TestCases - SPR_30005</name>
+
+</project>

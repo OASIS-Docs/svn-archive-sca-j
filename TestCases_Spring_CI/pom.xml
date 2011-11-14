@@ -23,16 +23,21 @@
         <module>SPR_20004_1</module>
         <module>SPR_20004_2</module>
         <module>SPR_20006</module>
+        <module>SPR_30005</module>
         <module>SPR_40001_1</module>
         <module>SPR_40001_2</module>
         <module>SPR_40001_3</module>
         <module>SPR_40001_4</module>
         <module>SPR_40001_5</module>
+        <module>SPR_40002</module>
+        <module>SPR_40003</module>
         <module>SPR_40004</module>
+        <module>SPR_40005</module>
         <module>SPR_40006_1</module>
         <module>SPR_40006_2</module>
         <module>SPR_40007</module>
         <module>SPR_40008</module>
+        <module>SPR_40009</module>
         <module>Test_Client_SpringCI</module>
     </modules>
 

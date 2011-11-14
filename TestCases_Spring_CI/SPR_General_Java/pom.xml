@@ -16,4 +16,12 @@
 	<artifactId>SPR_General_Java</artifactId>
 	<name>OASIS Spring CI TestCases - General Java</name>
 
+    <dependencies>
+        <dependency>
+            <groupId>org.apache.tuscany.sca</groupId>
+            <artifactId>tuscany-sca-api</artifactId>
+            <version>2.0-SNAPSHOT</version>
+        </dependency>
+    </dependencies>
+
 </project>

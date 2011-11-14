@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ *
+ * Copyright(C) OASIS(R) 2009,2011. All Rights Reserved.
+ * OASIS trademark, IPR and other policies apply.    
+ *   
+ * [SPR30002] Tests that if two or more beans refer to a bean reference, each bean refernce
+ * identifies a Java interface class, the each interface class has to be either the same as,
+ * or an ancestor of, or a descendent of, each of the interface classes.
+ *
+-->
+<project>
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+        <groupId>org.oasis-open.sca.j</groupId>
+        <artifactId>springci-modules</artifactId>
+        <version>1.0-SNAPSHOT</version>
+	</parent>
+
+	<artifactId>SPR_30002</artifactId>
+	<name>OASIS Spring CI TestCases - SPR_30002</name>
+
+</project>

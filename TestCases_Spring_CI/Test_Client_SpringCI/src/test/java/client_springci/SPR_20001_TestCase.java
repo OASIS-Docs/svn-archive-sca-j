@@ -7,8 +7,8 @@ package client_springci;
 import client.TestConfiguration;
 
 /**
- * Tests that the value of the @name attribute of an <sca:service/> subelement of a <beans/> element 
- * is unique amongst the <service/> subelements of the <beans/> element.
+ * [SPR20001] Tests that the value of the @name attribute of an <sca:service/> subelement of a <beans/> 
+ * element is unique amongst the <service/> subelements of the <beans/> element.
  */
 public class SPR_20001_TestCase extends SpringTestRunner {
 

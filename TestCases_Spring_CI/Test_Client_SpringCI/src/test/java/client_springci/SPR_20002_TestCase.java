@@ -7,7 +7,7 @@ package client_springci;
 import client.TestConfiguration;
 
 /**
- * Tests that the @target attribute of a <service/> subelement of a <beans/> element
+ * [SPR20002] Tests that the @target attribute of a <service/> subelement of a <beans/> element
  * has the value of the @name attribute of one of the <bean/> subelements 
  * of the <beans/> element.
  */
