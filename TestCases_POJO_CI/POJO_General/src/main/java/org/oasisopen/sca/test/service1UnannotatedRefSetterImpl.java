@@ -19,7 +19,6 @@ import org.oasisopen.sca.test.Service1;
  * The class has no @Property annotations and no @Reference annotations but it has a setter method
  * which has a parameter which is typed by an interface which has a @Remotable annotation
  */
-@Service(Service1.class)
 public class service1UnannotatedRefSetterImpl implements Service1 {
 	
 	private String serviceName = "service1";

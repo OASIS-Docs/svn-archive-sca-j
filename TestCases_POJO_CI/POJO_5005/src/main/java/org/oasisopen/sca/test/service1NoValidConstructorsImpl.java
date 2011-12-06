@@ -33,6 +33,7 @@ public class service1NoValidConstructorsImpl implements Service1 {
 		constructorMessage = " unannotated constructor was invoked";
 	}
 
+	@Property(required=true)
 	public String serviceName = "service1";
 	
 	public String operation1(String input) {

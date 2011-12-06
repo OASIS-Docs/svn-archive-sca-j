@@ -22,6 +22,7 @@ public class Service1WithImplPolicySetsImpl implements Service1 {
 	
 	public static final String TEST_NS = "{http://docs.oasis-open.org/ns/opencsa/scatests/200903}";
 	
+	@Property(required=true)
 	private String serviceName = "service1";
 
 	public String operation1(String input) {

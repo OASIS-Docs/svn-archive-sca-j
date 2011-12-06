@@ -22,6 +22,7 @@ import org.oasisopen.sca.test.PropagatesTransaction;
 @Requires(PropagatesTransaction.PROPAGATESTRANSACTION)
 public class service1WithIntentImpl implements Service1 {
 	
+	@Property(required=true)
 	public String serviceName = "service1";
 	
 	public String operation1(String input) {
