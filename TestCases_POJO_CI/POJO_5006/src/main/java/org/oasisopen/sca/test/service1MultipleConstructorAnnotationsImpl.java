@@ -38,6 +38,7 @@ public class service1MultipleConstructorAnnotationsImpl implements Service1 {
 	 */
 	@Constructor
 	public service1MultipleConstructorAnnotationsImpl( @Property(name="serviceName") String serviceName ) {
+		this.serviceName = serviceName;
 		constructorMessage = " fullAnnotated constructor was invoked";
 	}
 

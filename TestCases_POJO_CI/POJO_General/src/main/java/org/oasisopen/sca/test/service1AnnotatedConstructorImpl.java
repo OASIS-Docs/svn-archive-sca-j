@@ -34,7 +34,7 @@ public class service1AnnotatedConstructorImpl implements Service1 {
 	 * @param serviceName
 	 */
 	public service1AnnotatedConstructorImpl( @Property(name="serviceName") String serviceName ) {
-		
+		this.serviceName = serviceName;
 	}
 
 	public String serviceName = "service1";

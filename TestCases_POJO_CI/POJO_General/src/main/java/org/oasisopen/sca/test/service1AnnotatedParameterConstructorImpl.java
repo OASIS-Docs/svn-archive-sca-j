@@ -45,6 +45,7 @@ public class service1AnnotatedParameterConstructorImpl implements Service1 {
 	 * @param serviceName
 	 */
 	public service1AnnotatedParameterConstructorImpl( @Property(name="serviceName") String serviceName ) {
+		this.serviceName = serviceName;
 		constructorMessage = " fullAnnotated constructor was invoked";
 	}
 
