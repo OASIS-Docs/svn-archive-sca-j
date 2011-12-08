@@ -45,12 +45,11 @@ public class service1MultipleAnnotatedConstructorsImpl implements Service1 {
 	 * either @Property or with @Reference
 	 * @param serviceName
 	 */
-	public service1MultipleAnnotatedConstructorsImpl( @Property(name="serviceName") String serviceName,
-			                                          @Property(name="secondProperty") String secondProperty,
+	public service1MultipleAnnotatedConstructorsImpl( @Property(name="secondProperty") String secondProperty,
 			                                          @Property(name="thirdProperty") String thirdProperty ) {
-		this.serviceName = serviceName;
 		constructorMessage = " fullAnnotated constructor 2 was invoked";
 	}
+	
 	public String serviceName = "service1";
 	
 	public String operation1(String input) {
